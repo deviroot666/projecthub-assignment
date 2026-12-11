@@ -16,14 +16,14 @@ SPEC.md §2가 비어 있거나 수정할 파일·폴더나 완료 기준이 없
 1. SPEC.md 전체를 먼저 읽는다. 고치기 전에 관련 파일과 폴더 구조를 읽는다.
 2. §2에 적힌 파일·폴더만 고친다(§3). 범위 밖 파일이 필요하면 고치지 말고 멈추고 보고한다.
 3. 구현이 끝나면 §4 명령과 §2의 작업별 완료 기준으로 검증하고, 명령과 종료 코드를 기록한다.
-   - webui: `cd webui\server` → `.\gradlew.bat test` 종료 코드 0, 실패 0.
+   - webui: `cd backend` → `.\gradlew.bat test` 종료 코드 0, 실패 0.
    - paap: `cd paap` → `py src/paap/run_tests.py evals/scoring`, `py src/paap/run_tests.py evals/evaluation/fixtures/clean` 종료 코드 0. `evals/execution/fixtures/mini`는 종료 코드 1이 정상.
 4. §7(진행 기록)에 시도 횟수, 명령, 종료 코드, 남은 문제를 적는다. SPEC.md에서 고칠 수 있는 절은 §6과 §7뿐이다.
 
 ## 지켜야 할 SPEC 규칙
 §3 수정 허용 범위
 - 허용: 이번 작업 절(§2)에 적힌 파일·폴더만.
-- 금지: `.git`, `.env*`, `secrets/`, `webui/security/` 문서, 원본 repo(`C:/PAAP`, `C:/simhwa`), `paap/.claude`(설정·hooks).
+- 금지: `.git`, `.env*`, `secrets/`, `docs/projecthub/security/` 문서, 원본 repo(`C:/PAAP`, `C:/simhwa`), `paap/.claude`(설정·hooks).
 - 테스트를 통과시키려고 테스트를 고치거나 지우지 않는다.
 
 §5 루프 규칙

@@ -24,7 +24,7 @@ maxTurns: 15
 ## 지켜야 할 SPEC 규칙
 §3 수정 허용 범위
 - 허용: 이번 작업 절(§2)에 적힌 파일·폴더만.
-- 금지: `.git`, `.env*`, `secrets/`, `webui/security/` 문서, 원본 repo(`C:/PAAP`, `C:/simhwa`), `paap/.claude`(설정·hooks).
+- 금지: `.git`, `.env*`, `secrets/`, `docs/projecthub/security/` 문서, 원본 repo(`C:/PAAP`, `C:/simhwa`), `paap/.claude`(설정·hooks).
 - 테스트를 통과시키려고 테스트를 고치거나 지우지 않는다.
 
 §5 루프 규칙

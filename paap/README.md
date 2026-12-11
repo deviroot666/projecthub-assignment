@@ -82,7 +82,7 @@ src/paap/                      형태가 "코드"인 에이전트와 채점 코�
 
 1. 범위 hook v5(`cd`·`Set-Location` 허용) 뒤 Execution 재평가
 2. 확장 12개 중 무엇을 만들지 정하기(아직 시작 전)
-3. ProjectHub(`../webui`) 쪽 남은 일은 저장소 최상위 `SPEC.md`와 `docs/followups-2026-12-08.md`에 있습니다
+3. ProjectHub(`../backend`·`../frontend`) 쪽 남은 일은 저장소 최상위 `SPEC.md`와 `docs/followups-2026-12-08.md`에 있습니다
 
 ## 미검증 항목
 

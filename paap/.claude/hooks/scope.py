@@ -383,7 +383,7 @@ def on_check(data):
 def main(argv):
     role = argv[1] if len(argv) > 1 else ""
     try:
-        data = json.load(sys.stdin)
+        data = json.loads(sys.stdin.buffer.read().decode("utf-8-sig"))  # Claude Code는 UTF-8로 보낸다. Windows 기본 인코딩(cp949)으로 읽으면 한국어 범위가 깨진다
     except Exception:
         return 0
     try:

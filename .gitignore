@@ -1,5 +1,8 @@
-# 하위 폴더(paap/, webui/)의 .gitignore는 원본 그대로 유지한다. 여기는 루트 공통 최소 규칙만.
+# 하위 폴더(paap/)의 .gitignore는 원본 그대로 유지한다. 여기는 루트 공통 최소 규칙만.
 .env
+.env.*
+!.env.example
+**/.env
 **/.claude/settings.local.json
 **/logs/audit*.jsonl
 **/*.pid
@@ -8,6 +11,31 @@
 # 평가 실행기 stderr: 개인 경로가 들어 있어 커밋하지 않는다
 paap/evals/*/results/raw/*.err
 
-# webui 프론트 빌드 산출물
-webui/frontend/node_modules/
-webui/frontend/dist/
+# 빌드·의존성
+**/node_modules/
+**/build/
+**/.gradle/
+frontend/dist/
+
+# 런타임 데이터 (주의: frontend/src/data/ 는 소스라 막지 않는다. 그래서 **/data/ 대신 경로를 적는다)
+backend/data/
+archive/server-node-draft/data/
+**/*.mv.db
+**/*.trace.db
+**/*.log
+**/logs/
+**/*.jsonl
+**/last-run.json
+backend/test-llm-work/
+backend/bin/
+
+# 비밀·키
+*.pem
+*.key
+*.p12
+
+# 임시·브라우저 프로필·편집기
+**/_t*
+**/edge_png_profile/
+**/*.tmp
+**/*.bak

@@ -232,3 +232,13 @@
 ## 12. 읽은 것 / 못 읽은 것
 - 읽음: `docs/design-paap-result-sync.md` 전체, `decisions.md` D-85~D-92, `ProposalController`, `DesignController`, `DesignService` 일부, `HandoffService` 일부, `WebConfig` 인증, `DevAdmin` 일부, `PathRules`, `DesignValidator` 스택 줄, `LlmProps` 상한 줄, `run_eval_case.py` 앞부분·실행부, `scope.py` 앞부분, `guard.py` 앞부분, `paap/.claude/settings.json`, `paap/CLAUDE.md` 1~70행, `agent-prompts/design.txt` 일부, `index.html` 해당 줄.
 - 못 읽음: `build_eval_copy.py`, `ProposalService` 응답 정렬 기준, `POST /projects` 필드 검사, `webui/security/*`, F-6 구현 코드(진행 중).
+
+## 13. D-96 점수별 실행 방식 (2026-12-11 결정, F-15 구현)
+- 점수 8 이상 깊게(고침 회차 최대 3), 5~7 연달아(한 번 실행에 제안 하나, 하루 상한 기본 5·최대 10), 4 이하 건너뜀. 옛 통과 조건은 거르지 않고 보고서 표에만 남김(`JUDGE_MIN=5`, `JUDGE_DEEP=8`).
+- 깊게 모드 회차 입력: 직전 결과 파일의 미충족·미검증 + 실패한 명령 종료 코드 + 사후 검사 지적(모델 문장은 120자·한 줄·데이터 블록, 범위 hook 키 문구 제거). 진전 없음(같은 미충족 항목)이면 멈춤. 회차마다 사후 검사·sync.
+- 구현 때 정한 값: `--fix-rounds` 기본 3, `--max-per-day` 기본은 `--from-news` 5 / 그 밖 1(기존 동작 유지), 깊게 모드는 하루 1개로 셈, 제안 중복은 이름·목표 해시를 `state.json`의 `proposal_seen`(최근 200개)에 기록. 시험 출력 자체는 결과 파일에 없어 명령 종료 코드까지만 넘긴다.
+
+## 14. 후보 부족 시 다시 받기 (2026-12-11, F-16)
+- `--from-news`에서 점수 5 이상이면서 진행 가능한 제안이 없으면, 심사한 제안들의 근거 뉴스 번호를 `POST /api/proposals/created`(서버의 "본 제안" 기록, 서버 수정 없음)로 표시한 뒤 `/api/proposals/generate`를 다시 부른다. 최대 `--judge-rounds`(기본 3, 상한 5)라운드. 생성이 빈 목록이면 즉시 멈추고, 심사 호출 실패는 기존대로 멈춤(HALT). 보고서 심사 표에 라운드 칸이 있다.
+- 이슈 우선순위는 서버가 받는 `높음·중간·낮음`으로 보낸다(기본 `중간`, 영문 high/medium/low는 변환).
+- 프로젝트를 만들지 못한 보고서("적합한 제안 없음")는 프로젝트·설계·되돌리기 줄을 빼고 "프로젝트: 없음"으로 적는다.

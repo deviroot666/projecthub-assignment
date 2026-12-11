@@ -5,7 +5,7 @@
 
 ## 1. 배경
 - 설계는 Claude 채팅에서, 개발은 Claude Code에서 하고 있다. 채팅의 답변을 Claude Code에 복사·붙여넣기하는 일이 반복된다.
-- 대상 프로젝트는 `C:/project_v1`(로컬 개인용, 상용화 없음). `paap/`(Python, 에이전트 명세·평가)와 `webui/`(ProjectHub, Spring Boot + 단일 HTML)로 구성. [확인]
+- 대상 프로젝트는 `C:/project_v1`(로컬 개인용, 상용화 없음). `paap/`(Python, 에이전트 명세·평가)와 `frontend/`·`backend/`·`db/`(ProjectHub, Spring Boot + React)로 구성. [확인]
 
 ## 2. 문제
 - 채팅과 Claude Code를 자동으로 잇는 기능은 없다(제가 아는 한, 미검증). 채팅은 사용자가 메시지를 보내야만 동작해서, 파일이 바뀌어도 스스로 깨어나지 않는다.
@@ -32,7 +32,7 @@
 
 ## 6. 기술 스택
 - Claude Code 서브에이전트(`.claude/agents/*.md`, 형식은 `paap/.claude/agents/planning-planner.md`를 따름) [확인]
-- 검증 명령: `webui/server`에서 `.\gradlew.bat test`, `paap`에서 `py src/paap/run_tests.py evals/scoring` 등 [문서]
+- 검증 명령: `backend`에서 `.\gradlew.bat test`, `paap`에서 `py src/paap/run_tests.py evals/scoring` 등 [문서]
 - 기준 시험 값(269개 통과, `qa run-all` PASS 221): 2026-12-08 문서 기록, 재측정 필요 [문서]
 
 ## 7. 일정

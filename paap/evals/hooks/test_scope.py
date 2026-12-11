@@ -35,6 +35,22 @@ class ScopeHookTest(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         return json.loads(p.stdout)["hookSpecificOutput"] if p.stdout.strip() else None
 
+    def test_no_utf8_mode_still_reads_korean(self):
+        """평소 Claude Code 환경(PYTHONUTF8 없음, Windows 기본 cp949)에서도 한국어 범위를 읽는다(2026-12-11 실측 버그 회귀)."""
+        env = {k: v for k, v in os.environ.items() if k not in ("PYTHONUTF8", "PYTHONIOENCODING")}
+        env["CLAUDE_PROJECT_DIR"] = self.dir
+        body = {"session_id": SID, "hook_event_name": "UserPromptSubmit",
+                "prompt": "수정해도 되는 파일·폴더:\n  - a.txt"}
+        p = subprocess.run([sys.executable, "-B", HOOK, "prompt"], input=json.dumps(body, ensure_ascii=False).encode("utf-8"),
+                           capture_output=True, env=env, timeout=30)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertTrue(os.path.exists(os.path.join(self.dir, "logs", "scope", SID + ".json")))
+        chk = {"session_id": SID, "hook_event_name": "PreToolUse", "tool_name": "Write",
+               "tool_input": {"file_path": os.path.join(self.dir, "b.txt"), "content": "x"}}
+        q = subprocess.run([sys.executable, "-B", HOOK, "check"], input=json.dumps(chk, ensure_ascii=False).encode("utf-8"),
+                           capture_output=True, env=env, timeout=30)
+        self.assertEqual(json.loads(q.stdout.decode("utf-8"))["hookSpecificOutput"]["permissionDecision"], "ask")
+
     def prompt(self, text, sid=SID):
         self.run_hook("prompt", {"session_id": sid, "prompt": text, "hook_event_name": "UserPromptSubmit"})
 

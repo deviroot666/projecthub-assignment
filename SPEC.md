@@ -4,7 +4,7 @@
 표시: [확인] 파일·명령으로 확인함 / [문서] 2026-12-08 문서의 기록, 이번에 재실행 안 함 / [가정] 사용자 확인 필요.
 
 ## 1. 현재 상태 (재확인 기준일 2026-12-09)
-- 구성: `paap/`(Python, 에이전트 명세·평가), `webui/`(ProjectHub: Spring Boot + 단일 HTML). 로컬 개인용, 상용화 없음. [확인: README]
+- 구성: `paap/`(Python, 에이전트 명세·평가), `frontend/`(React+Vite)·`backend/`(Spring Boot)·`db/`(MariaDB 스키마)·`qa/`(ProjectHub, 2026-12-11 F-13 전에는 `webui/` 한 폴더). 로컬 개인용, 상용화 없음. [확인: README]
 - 방식 A 구현 완료: PAAP Planning 규칙 → DesignService 주입(`PaapRules.java`, `design-paap-envelope.txt`). [문서: followups §5]
 - 기준 시험 값: `gradlew test` 269개 통과, `qa run-all` PASS 221 / FAIL 0 / ERROR 0. [문서, 미재실행 — 루프 첫 단계에서 재측정]
 - 알려진 낡음: `webui/server/README.md`와 `paap/README.md`의 일부 수치·상태가 낡았을 수 있음. [문서]
@@ -212,13 +212,56 @@
 - 검증(구조 이전이라 예외적으로 실행 확인): `npm run build` 종료 코드 0, `.\gradlew.bat compileJava compileTestJava` 0, 바뀐 서버 시험(`ApiTest`·`CampRulesSyncTest` 등)만 통과, 그리고 `h2` 프로필로 서버를 띄워 qa `run-ui.mjs` 한 번(화면이 뜨고 기존 확인이 통과하는지; 포트는 3001 말고 31xx 빈 포트). 전체 qa는 통합 검증 때.
 - 수정 허용: `webui/frontend/**`(새), `webui/index.html`(이동 후 삭제), `webui/server/src/**`, `webui/server/scripts/**`, `webui/design/extract.js`·`build.py`(경로만), `webui/qa/**`(경로·실행 인자만, 판정 기준 변경 금지), `.gitignore`, 위 문서, 이 SPEC §6·§7. 금지: `paap/`, `webui/security/`, 3001 서버·`webui/server/data/`, push.
 
+### 작업 F-11: qa run-ui 제안 화면 FAIL 2·ERROR 2 원인 확인과 수정 (2026-12-11 사용자 결정 "프로젝트를 일단 다 완료")
+- 현상(F-10 run-ui 1회, h2 프로필, 3101): U16 "근거 보기"·"물어보기" FAIL, U08·U13 ERROR `main button "이 제안으로 프로젝트 시작"`를 못 찾음. 그 문구는 `webui/frontend/src/App.jsx`의 `ProposalsDemo` 안.
+- 할 일: ① 원인 판정 — 옛 단일 index.html(커밋 `b17a3bf`의 `webui/index.html`, F-8 직전 화면)로 같은 시험을 돌려 기준선을 잡고, F-7("새 프로젝트" 폼, 제안 화면 위)·F-6·F-8 화면 변경 때문인지, F-10 이전 때문인지 가린다. ② 제품 결함이면 `App.jsx`를 고치고, 시험이 새 화면을 모르는 것이면 시험의 **찾는 방법만** 맞춘다(판정 기준·확인 항목 유지, 바꾼 줄을 §7에). ③ `qa/run-ui.mjs` 재실행 FAIL 0·ERROR 0.
+- 검증: `npm run build` 0, run-ui FAIL 0·ERROR 0(포트 31xx, h2 프로필, 끝나면 서버 끔). 3001 서버·MariaDB `projecthub` DB는 건드리지 않는다.
+- 수정 허용: `webui/frontend/src/**`, `webui/qa/run-ui.mjs`(찾는 방법만), 이 SPEC §7. commit하지 않는다.
+
+### 작업 F-12: React 화면을 파일로 나누기 (F-10 ②, F-11 다음)
+- `webui/frontend/src/App.jsx`(약 4,200줄)를 동작 변화 없이 `src/api.js`, `src/store.js`, `src/data/*`, `src/components/*`, `src/pages/*`로 나눈다. `CampRulesSyncTest`·`server/scripts/check-camp-rules.mjs`·`design/extract.js`·`design/build.py`가 읽는 위치를 새 파일로 같이 바꾼다(확인 의도 유지).
+- 검증: `npm run build` 0, `.\gradlew.bat test --tests *CampRulesSyncTest --tests *ApiTest` 0, `node design/extract.js` 0(data.json 불변), run-ui FAIL 0·ERROR 0(31xx, h2). 수정 허용: `webui/frontend/src/**`, 위 읽는 파일들(경로만), 이 SPEC §7. commit하지 않는다.
+
+### 작업 F-14: 화면 시험 chat-ui·proposal-ui·check-ask-ui 실패 원인과 수정 (F-13보다 먼저)
+- 현상(2026-12-11 run-all, F-12 뒤): chat-ui PASS 41/FAIL 18, proposal-ui PASS 40/FAIL 15/ERROR 5(CU01~CU12 등), check-ask-ui PASS 21/FAIL 10(K03~K08). 계약 시험·design-ui·dev-admin-ui는 FAIL 0.
+- 할 일: ① `qa\run-all.ps1 -NoJar -Only chat-ui`처럼 하나씩 돌려 실패 줄을 본다(메모리가 부족하니 **시험 서버는 한 번에 하나**, 끝나면 띄운 서버 프로세스가 남지 않았는지 확인). ② 원인 판정: 화면 결함(F-10 이전·F-12 파일 나누기로 생긴 import 누락·전역 참조 등)이면 `webui/frontend/src/**`를 고친다. 시험이 옛 단일 HTML 구조(예: 페이지 소스에서 문자열 찾기, `/index.html` 직접 읽기, 전역 변수)를 전제한 것이면 시험의 **찾는 방법만** 새 구조에 맞춘다(확인 항목·판정 기준 유지, 바꾼 줄을 §7에). 기준선이 필요하면 커밋 `b17a3bf`의 `webui/index.html`로 비교한다. ③ 세 시험 FAIL 0·ERROR 0.
+- 검증: `npm run build` 0, 세 시험 각각 FAIL 0·ERROR 0, `qa\run-ui.mjs` 회귀 없음(FAIL은 이미 알려진 U06 2건만 허용).
+- 수정 허용: `webui/frontend/src/**`, `webui/qa/*.mjs`(찾는 방법만), 이 SPEC §7. commit하지 않는다.
+
+### 작업 F-13: 폴더 구조를 frontend·backend·db로 (2026-12-11 사용자 결정 "TicketOn식 구성", 저장소 맨 위에 나란히)
+- 목표 구조(저장소 맨 위):
+  - `frontend/` ← `webui/frontend` (React + Vite)
+  - `backend/` ← `webui/server` (Spring Boot)
+  - `db/` ← 새 폴더: `schema.sql`(← `backend/src/main/resources/schema.sql`에서 옮김, 원본은 이것 하나), `init.sql`(DB·계정 만들기: 루트 README의 SQL), `README.md`(MariaDB 준비·H2 이전 `migrateH2`·시험 DB `projecthub_test` 안내)
+  - `qa/` ← `webui/qa`
+  - `docs/projecthub/` ← `webui/docs`, `webui/agent`, `webui/security`, `webui/team`, `webui/research`, `webui/design`, `webui/design-notes`, `webui/components`, `webui/layout.png`, `webui/layout.svg`, `webui/README.md`(→ `docs/projecthub/README.md`)
+  - `archive/server-node-draft/` ← `webui/server-node-draft` (쓰지 않는 옛 초안)
+  - `paap/`, `docs/`(기존), `README.md`, `SPEC.md`는 그대로. `webui/`는 비게 되면 없앤다.
+- 방법: `git mv`로 옮겨 기록을 남긴다. 동작은 바꾸지 않는다.
+- `db/schema.sql`이 유일한 원본이 되게: `backend/build.gradle`의 `processResources`가 `../db/schema.sql`을 클래스패스 루트로 복사(jar 안에도 들어가게). 시험이 `schema.sql`을 클래스패스로 읽는 것도 그대로 동작해야 한다.
+- 경로 갱신: 옛 `webui/...`·`../frontend`·`../index.html`·`../qa` 같은 상대 경로를 쓰는 모든 곳 — `backend` 설정 기본값(`app.index-file` → `../frontend/dist/index.html`은 backend 기준으로 같은 상대 경로가 되는지 확인), `CampRulesSyncTest`, `backend/scripts/check-camp-rules.mjs`, `docs/projecthub/design/extract.js`·`build.py`, `qa/*.ps1`·`qa/*.mjs`(서버 폴더 경로), `paap/tools/afk_pipeline.py`·`paap/tools/README.md`, `.gitignore`, 루트 `README.md`·`backend/README.md`·`docs/projecthub/README.md` 등 문서의 경로·실행 방법. `grep -rn "webui"`로 남은 참조를 찾아 고치되, 결정 기록·과거 보고서 속 역사적 언급은 그대로 둔다.
+- 검증: `cd frontend; npm run build` 0, `cd backend; .\gradlew.bat test` 전체 0(H2 MariaDB 모드), `node docs/projecthub/design/extract.js` 0(data.json 불변), `py -B -m unittest discover -s paap/tools/tests` 0, `qa/api-contract.mjs`를 31xx h2 서버로 PASS 전부(끝나면 서버 끔), `grep -rn "webui/"` 결과에 실행 경로 참조 없음.
+- 수정 허용: 위 옮기는 파일 전부, 경로를 담은 파일, 이 SPEC §7. 3001 서버·MariaDB `projecthub` DB는 건드리지 않는다. commit하지 않는다.
+
+### 작업 F-15: AFK 점수별 실행 방식 (D-96, F-13 다음)
+- 결정(사용자): 실사용 심사 점수 ≥ 8 → 깊게 여러 번 고친다. 5~7 → 하루에 여러 프로젝트를 연달아 한 번씩. ≤ 4 → 건너뜀. 지금의 통과 조건(`JUDGE_PASS=7`·빈도 daily/weekly·`alt_good_enough=false`)은 **거르는 데 쓰지 않고** 보고서 표에만 남긴다(`JUDGE_PASS`→`JUDGE_MIN=5`, `JUDGE_DEEP=8`). 한 번 실행에서 여러 제안이 기준을 넘으면 점수 높은 순.
+- 권고 기본값(구현 때 확정, 바꾸면 §6에 사유): ① **깊게 모드**: 첫 개발 뒤 "고침 회차"를 최대 3회. 각 회차의 입력은 직전 결과 파일의 미충족·미검증 항목 + 사후 검사 지적 + 이번 회차에서 돌린 시험의 실패 출력(자기 판단만으로 고치지 않게). 미충족·미검증이 0이 되거나, 직전 회차와 같은 항목이 그대로 남으면(진전 없음) 멈춘다. 각 회차도 같은 범위 hook·사후 검사·결과 반영을 거친다. ② **연달아 모드**: `--max-per-day` 상한을 3에서 10으로 올리고 기본은 5. 한 번 실행에 제안 하나씩, 이미 진행한 제안·프로젝트는 건너뛴다(`proposal_seen`·state). ③ 한 실행 안에서 깊게 모드 프로젝트는 하루 상한에서 1개로 센다. ④ HALT·STOP·30분 제한·하루 상한은 그대로 우선. ⑤ 보고서에 모드·회차별 변화(충족 수)를 적는다.
+- 검증: `py -B -m unittest discover -s paap/tools/tests` 0(가짜 서버·가짜 claude로 점수 8 → 회차 반복·진전 없음 멈춤, 점수 7 → 단일 실행, 상한 동작 시험 추가). 실제 실행 1회는 통합 검증 때.
+- 수정 허용: `paap/tools/afk_pipeline.py`, `paap/tools/tests/**`, `paap/tools/README.md`, `docs/design-afk-pipeline.md`(결정 추가), 이 SPEC §7. commit하지 않는다.
+
+### 작업 F-16: AFK 후보가 너무 적은 문제 (2026-12-11 실제 실행에서 발견)
+- 현상(실제 실행 `C:\paap-afk\reports\20261211-NA.md`): `/api/proposals/generate`가 제안 1개만 돌려줬고 점수 3이라 "적합한 제안 없음"으로 끝남. 서버 `ProposalService.MAX_PROPOSALS=3`, 이미 쓴 뉴스는 빠짐. 사용자 판단 "7점 미만이면 진행할 게 너무 없다"(D-96)의 취지대로 한 번 실행에서 후보를 더 봐야 한다.
+- 할 일: ① `--from-news`에서 점수 5 이상 후보가 없으면, 심사한 제안들의 근거 뉴스를 "본 것"으로 표시(`POST /api/proposals/created` 또는 서버의 기존 "본 제안" 기록 방식 — 서버 코드를 읽어 맞는 것을 고른다, 서버 수정은 하지 않는 쪽 우선)한 뒤 제안 생성을 다시 부른다. 최대 3라운드(`--judge-rounds`, 기본 3). 라운드마다 심사 표에 행을 추가(라운드 번호 칸). 생성이 빈 목록이면 즉시 멈춤. ② 이슈 우선순위 기본값 버그: `afk_pipeline.py`가 이슈를 만들 때 `priority` 기본 `"medium"`을 보내는데 서버는 `높음·중간·낮음`만 받는다(`V.PRIORITIES`) — 기본을 `"중간"`으로, 영문 high/medium/low가 오면 한국어로 바꾼다. ③ "적합한 제안 없음" 보고서에 `프로젝트: NA (id None)`·`designs/None/revoke` 같은 None 줄이 나온다 — 프로젝트가 없으면 그 줄들을 빼거나 "없음"으로.
+- 검증: `py -B -m unittest discover -s paap/tools/tests` 0(라운드 반복·빈 목록 멈춤·우선순위 변환·None 줄 없음 시험 추가). 실제 실행은 메인이 한다.
+- 수정 허용: `paap/tools/**`, `docs/design-afk-pipeline.md`(결정 추가), 이 SPEC §7. 서버·화면 수정이 꼭 필요하면 하지 말고 §6에 제안. commit하지 않는다.
+
 ## 3. 수정 허용 범위
 - 허용: 이번 작업 절(§2)에 적힌 파일·폴더만.
-- 금지: `.git`, `.env*`, `secrets/`, `webui/security/` 문서, 원본 repo(`C:/PAAP`, `C:/simhwa`), `paap/.claude`(설정·hooks).
+- 금지: `.git`, `.env*`, `secrets/`, `docs/projecthub/security/` 문서(F-13 전 `webui/security/`), 원본 repo(`C:/PAAP`, `C:/simhwa`), `paap/.claude`(설정·hooks).
 - 테스트를 통과시키려고 테스트를 고치거나 지우지 않는다.
 
 ## 4. 완료 기준과 검증 (명령은 실행 후 종료 코드를 기록)
-- webui 시험: `cd webui\server` → `.\gradlew.bat test` 종료 코드 0, 실패 0. [가정: 기준 269개 이상]
+- backend 시험: `cd backend` → `.\gradlew.bat test` 종료 코드 0, 실패 0. [가정: 기준 269개 이상]
 - paap 시험: `cd paap` → `py -B -m unittest discover -s evals/scoring`, `py -B -m unittest discover -s evals/evaluation/fixtures/clean` 종료 코드 0(결과 파일을 쓰지 않는다. `run_tests.py`는 기본으로 대상 폴더에 `test_result.txt`를 써서 추적 중인 fixture를 바꾸므로 여기서 쓰지 않는다. 2026-12-09 사용자 결정). `evals/execution/fixtures/mini`는 종료 코드 1이 정상.
 - 작업별 완료 기준은 §2에 함께 적는다.
 
@@ -350,3 +393,19 @@
 - 명령·종료 코드: `npm run build` 0(js 351KB·css 26KB). `./gradlew.bat compileJava compileTestJava` 0. `gradlew test --tests *ApiTest *CampRulesSyncTest *PathRulesNameTest` 0(ApiTest 13, CampRulesSyncTest 3 모두 통과). `node design/extract.js` 0. `/assets/` 경로 이탈 4종 모두 404, 정상 파일 200 text/javascript. h2 프로필 서버 3101에서 `node run-ui.mjs` 종료 코드 0: PASS 145 / FAIL 2 / ERROR 2 / SKIP 2.
 - run-ui 실패: U16 2건(근거 보기·물어보기)과 U08·U13 ERROR(`main button "이 제안으로 프로젝트 시작"` 없음)는 코드를 옮기기만 했으므로 F-7~F-9 때 바뀐 화면과 qa 시험이 어긋난 것으로 보인다(구현 이전 기준선과 비교하지 못했다, 미확인). 포트 3151로 처음 돌렸을 땐 restart-server.ps1이 3101 고정이라 가입 한도(429)로 연쇄 오류가 났다(포트 문제, 제품 결함 아님).
 - 남은 일(②): 파일 나누기 전부 미착수(`api.js`, `store.js`, `components/*`, `pages/*`, `data/*`). 나누면 `CampRulesSyncTest`·`check-camp-rules.mjs`·`design/extract.js`가 읽는 위치(지금은 App.jsx 한 파일, 줄 시작 `const CHECKS` 등)를 새 파일로 같이 바꿔야 한다. 전체 서버 시험(`gradlew test` 전체)과 전체 qa는 통합 검증 때.
+- 작업 F-11·F-12 (2026-12-11, dev-implementer, 커밋 안 함)
+- F-11 원인: 옛 index.html(b17a3bf)도 서버 모드 제안 화면은 `ProposalsLive`(AI 켜짐일 때 제안 받기)이고 "이 제안으로 프로젝트 시작"은 `ProposalsDemo`(데모 모드) 전용이라 F-10 이전부터 같은 구조였다(F-10 때문이 아님). U16 "근거 보기"는 F-5가 실제 사고 문구를 일반 문장으로 바꿔 시험의 확정 문구가 낡음. U16 "물어보기"는 AI 꺼진 서버에서 버튼이 비활성(옛 화면도 동일 `askReason`)이라 스텁 서버가 필요.
+- F-11 수정: (1) 제품 결함 1건: `frontend/src/pages/proposals.jsx` `NewProjectForm`이 이슈를 `priority: 'medium'`으로 보내 서버(높음·중간·낮음)가 거절해 이슈 0건 → `'중간'`(1줄). (2) `qa/run-ui.mjs`: `startViaForm` 도우미 추가(새 프로젝트 폼으로 프로젝트+이슈 n건 만들고 전환), U08·U13의 "이 제안으로 프로젝트 시작" 클릭 각 1줄을 이것으로 교체(판정 항목 유지, U08의 key 충돌 단계는 시작 가능한 제안이 없어 SKIP), U16 "근거 보기" 확정 문구를 현재 화면 문구로(사고명 없음 검사 유지, 주석 1줄).
+- F-12 나눈 파일(`frontend/src/`): `data/{nav,project,news,proposals}.js`, `api.js`, `store.js`(토스트·인증·내비), `stores/{project,issues,chat,news,proposal,pipe,dev}.js`, `components/{auth,layout,ui,proposal-cards,chat}.jsx`, `pages/{project,issues,docs,news,proposals,design,dev,proposals-demo,prototype,index}.jsx`, `App.jsx`(MIN_WIDTH·useNarrow·App만 남김). 줄 순서대로 자른 조각이라 이어 붙이면 원본과 같다(import·export만 추가, 다른 파일이 쓰는 이름만 export).
+- 읽는 곳 변경: `design/extract.js`(파일을 원래 순서로 이어 import·export 제거 후 같은 구간 추출), `server/scripts/check-camp-rules.mjs`와 `CampRulesSyncTest`(`pages/prototype.jsx`로 경로만).
+- 검증: `npm run build` 0(72 모듈). `gradlew test --tests *CampRulesSyncTest --tests *ApiTest` 0(3개+13개, 실패 0). `node design/extract.js` 0, data.json 변화 없음. run-ui(h2, 스텁 서버 3191): PASS 156 / FAIL 2 / ERROR 0. 3191 서버는 종료·응답 없음 확인.
+- 남은 문제: U06 2건 FAIL("401×5 → 429")은 스텁 서버가 로그인 한도를 1000으로 올려서 생기는 구성 차이다(AI 꺼진 일반 서버에서는 F-10 때 통과). U16 "물어보기"는 스텁 서버, U06은 일반 서버가 필요해 한 서버로 둘 다 통과시킬 수 없음 — 일반 서버 U06 재확인은 이번에 안 함. 설계 제안(§6): run-ui를 U06용 일반 서버와 나머지용 스텁 서버로 나누거나 스텁에서 login-max를 5로.
+- F-14 (dev-implementer, 시도 1회): 원인은 F-12 파일 나누기 때 `HUB_HDR`(`api.js`의 비공개 상수)를 `stores/chat.js`·`stores/dev.js`·`stores/proposal.js`가 import 없이 써서 채팅 전송 `fetch`에서 ReferenceError → 화면이 "응답을 받지 못했어요"(네트워크 오류)로 처리, POST가 0건이었다. chat-ui(H03·H05·H07·H08·H11·H12)·proposal-ui·check-ask-ui 실패가 모두 이 하나에서 나왔다. 수정: `frontend/src/api.js` 7행 `export const HUB_HDR`, `stores/chat.js`·`stores/dev.js` 3행 `import { api, HUB_HDR }`, `stores/proposal.js` 3행 `import { api, errText, HUB_HDR }`. 시험 파일은 고치지 않음. 검증(스텁 서버 3171 하나, 시험마다 서버 종료): `npm run build` 0. chat-ui 종료 0 PASS 59/FAIL 0/ERROR 0(OBS 3, SKIP 4). proposal-ui 종료 0 PASS 74/FAIL 0/ERROR 0(OBS 11). check-ask-ui 종료 0 PASS 31/FAIL 0/ERROR 0(OBS 3). run-ui(스텁 서버) PASS 156/FAIL 2(U06 두 건, 허용)/ERROR 0. 참고: 한도 기본값인 비스텁 서버에서 run-ui를 돌리면 가입 IP 한도(10/시간)로 U15·U08 등이 429·ERROR가 되므로 스텁 서버로 돌려야 한다. 끝난 뒤 3171 응답 없음, 3170~3199 리스너 없음. 남은 문제: 없음(U06 2건은 기존 알려진 항목). 전체 gradlew test·run-all은 이번에 돌리지 않음(프런트만 변경).
+- F-13 (dev-implementer, 시도 1회, 2026-12-11): `git mv`로 `webui/{frontend,server,qa}` → `frontend/`·`backend/`·`qa/`, `webui/server-node-draft` → `archive/server-node-draft/`, `webui/{docs,agent,security,team,research,design,design-notes,components,layout.*,README.md}` → `docs/projecthub/`, `schema.sql` → `db/schema.sql`(+ `db/init.sql`, `db/README.md` 새로 씀). `webui/` 삭제. 경로 수정: `backend/build.gradle`(PAAP 기본 `../paap`, `processResources`가 `db/schema.sql` 복사, 임시 사본 빌드용 환경변수 `DB_DIR`), `qa/*.ps1`(`..\paap`·`..\backend`·`DB_DIR`, gtest 사본 폴더 `backend`), `qa/dev-admin.mjs`(src 경로), `docs/projecthub/design/extract.js`·`build.py`, `CampRulesSyncTest` 주석, `paap/README.md`, `.gitignore`(webui/.gitignore 흡수), 루트·`backend`·`docs/projecthub` README, user-guide·enable-chatbot-guide·api-scenarios·research 스크립트 머리말·overview-chat-code-loop의 실행 경로. `.gitignore`: 옛 `**/data/`가 `frontend/src/data/*.js`(소스, 한 번도 커밋 안 됨)를 막고 있어 `backend/data/` 등 경로로 좁히고 `frontend/src/data`를 `git add`함(이 파일들이 없으면 제출본 빌드가 깨짐).
+- F-13 검증: `cd frontend; npm run build` 0. `cd backend; gradlew test` 0(344개, skipped 1, 실패 0). `py -B -m unittest discover -s paap/tools/tests` 0(25개). `node extract.js`(docs/projecthub/design) 0, data.json 불변. `qa\run-all.ps1 -NoJar -Only api-contract` 0(api-contract PASS 81/FAIL 0, 3174 h2 서버+모의 RSS, 끝난 뒤 3170~3200 리스너 0, gradle 데몬 중지). `qa/summary-latest.md`는 HEAD 내용으로 되돌림.
+- F-13 남은 일: ① `qa/run-ui.mjs`·화면 시험 미실행(`run-all` 전체·`-Stub` 서버) ② `backend/src/main`의 `ExecStore`·`CliGuard`·`HandoffService`·`LlmProps` 주석·검사가 "webui 폴더 안 금지"를 문자열로 검사(동작 불변이라 그대로, 폴더명이 사라져 의미가 낡음 — 설계 판단 필요) ③ `.claude/agents/{dev-implementer,spec-designer}.md`와 SPEC §4의 `cd webui\server` 명령·§3의 `webui/security/` 경로는 설정·SPEC §1~5라 못 고침 → 사용자 갱신 요청(새 명령 `cd backend`, `docs/projecthub/security/`) ④ `docs/projecthub/{security,team,docs(decisions·CHANGELOG 등)}`·`docs/design-*.md`·`docs/precheck-report.md`·`paap/docs/daily-log`·`SPEC.md`의 `webui/...` 언급은 역사 기록·보안 문서(§3 금지)라 그대로 ⑤ `db/README.md`의 `projecthub_test`는 코드에 쓰이는 곳이 없어 선택 안내로만 적음.
+- F-15 (dev-implementer, 시도 1회, 2026-12-11): `paap/tools/afk_pipeline.py`에 점수별 실행 방식(`judge_mode`, 깊게 모드 `deep_rounds`·`run_fix_turn`·`read_result`, `do_sync` 분리, `proposal_seen`, `--fix-rounds`, `--max-per-day` 기본 from-news 5·그 밖 1·최대 10). 옛 통과 조건 `judge_ok`는 이름·동작 그대로 보고서 참고 칸 전용. `fake_claude.py`(FAKE_SCORE·FAKE_UNMET_SEQ 등 환경변수)·`test_afk_pipeline.py`(새 시험 13개: 점수 8 회차 반복, 진전 없음, 최대 3회, `--fix-rounds 0`, 회차 사후 검사 실패 HALT, 점수 7 단일, 점수 4 건너뜀, 점수 5 옛 조건 미달 통과, proposal_seen, 상한 10, 기본 상한 5/1, judge_mode, read_result 등), `paap/tools/README.md`, `docs/design-afk-pipeline.md` §13. 기존 시험 기대값 변경 0.
+- F-15 검증: `py -B -m unittest discover -s paap/tools/tests` 종료 코드 0, 38개(기존 25 + 새 13) OK. 실제 claude·서버 호출 0회.
+- F-15 남은 일: 실제 실행 1회(통합 검증). 고침 회차 입력에 시험 출력 본문은 없음(결과 파일에 명령·종료 코드만 있음). 권고 기본값 중 `--max-per-day` 기본 5는 `--from-news`에만 적용(기존 시험 test_daily_limit이 기본 1을 기대해서). 한 실행에서 여러 제안을 도는 반복은 하지 않고 여러 번 실행으로 연달아 함.
+- F-16 (dev-implementer, 시도 1회, 2026-12-11): `paap/tools/afk_pipeline.py` - ① `--judge-rounds`(기본 3, 1~5) 라운드 반복: 후보 없으면 `mark_seen`(POST /api/proposals/created, 근거 newsId 제안별 최대 5개)으로 표시 후 generate 재호출, 빈 목록이면 즉시 멈춤, 심사 표에 라운드 칸 ② `korean_priority`(high/medium/low -> 높음/중간/낮음, 기본 중간), `--new` 이슈도 `중간` ③ 프로젝트 없는 보고서에서 None 줄·revoke 줄 제거("프로젝트: 없음"). 시험: `tests/test_afk_pipeline.py` 7개 추가(`fake_claude.py`에 FAKE_SCORE_SEQ·FAKE_JUDGE_COUNTER, FakeServer.gen_seq), 문서 `paap/tools/README.md`, `docs/design-afk-pipeline.md` §14. 서버·화면 수정 없음, §6 제안 없음.
+- F-16 검증: `py -B -m unittest discover -s paap/tools/tests` 종료 코드 0, 45개 OK. 실제 claude·서버 호출 0회. 남은 일: 실제 실행 1회(통합 검증).

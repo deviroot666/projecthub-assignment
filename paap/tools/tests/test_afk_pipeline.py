@@ -17,6 +17,8 @@ FAKE = (sys.executable + " " + os.path.join(HERE, "fake_claude.py")).replace("\\
 class FakeServer:
     def __init__(self, target_dir, fail=None):
         self.calls, self.target_dir, self.fail = [], target_dir, fail or {}
+        self.gen_seq = None      # 있으면 /api/proposals/generate 호출마다 다음 제안 목록(마지막은 반복)
+        self.gen_n = 0
         outer = self
 
         class H(http.server.BaseHTTPRequestHandler):
@@ -50,6 +52,10 @@ class FakeServer:
                     self.end_headers()
                     self.wfile.write(b"{}")
                     return
+                if path == "/api/proposals/generate" and outer.gen_seq is not None:
+                    lst = outer.gen_seq[min(outer.gen_n, len(outer.gen_seq) - 1)]
+                    outer.gen_n += 1
+                    return self._send(200, {"proposals": lst})
                 if path == "/api/proposals/generate":
                     return self._send(200, {"proposals": [
                         {"name": "나쁜 제안", "key": "bad", "goal": "g", "issues": []},
@@ -107,7 +113,7 @@ class PipelineTest(unittest.TestCase):
     def tearDown(self):
         if self.srv:
             self.srv.close()
-        for k in ("PH_AFK_EMAIL", "PH_AFK_PASSWORD", "FAKE_MODE", "FAKE_ENV_OUT", "FAKE_JUDGE"):
+        for k in ("PH_AFK_EMAIL", "PH_AFK_PASSWORD", "FAKE_MODE", "FAKE_ENV_OUT", "FAKE_JUDGE", "FAKE_SCORE", "FAKE_UNMET_SEQ", "FAKE_COUNTER", "FAKE_PROMPT_OUT", "FAKE_SCORE_SEQ", "FAKE_JUDGE_COUNTER"):
             os.environ.pop(k, None)
 
     def go(self, extra, mode="ok", fail=None):
@@ -252,6 +258,202 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertFalse(os.path.exists(self.root))
 
+    # ---- D-96 점수별 실행 방식
+    def deep_env(self, seq, score="9"):
+        os.environ["FAKE_SCORE"], os.environ["FAKE_UNMET_SEQ"] = score, seq
+        os.environ["FAKE_COUNTER"] = os.path.join(self.tmp, "counter.txt")
+        os.environ["FAKE_PROMPT_OUT"] = os.path.join(self.tmp, "prompts.txt")
+
+    def count(self):
+        p = os.path.join(self.tmp, "counter.txt")
+        return int(open(p).read()) if os.path.exists(p) else 0
+
+    def report(self):
+        d = os.path.join(self.root, "reports")
+        return open(os.path.join(d, os.listdir(d)[0]), encoding="utf-8").read()
+
+    def test_deep_score8_repeats_rounds_until_all_met(self):
+        self.deep_env("2,1,0", "8")
+        code, _ = self.go(["--from-news"])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.count(), 3)          # 첫 개발 1 + 고침 회차 2
+        syncs = [c for c in self.srv.calls if c[1].endswith("/sync")]
+        self.assertEqual(len(syncs), 3)            # 회차마다 결과 반영
+        prompts = open(os.path.join(self.tmp, "prompts.txt"), encoding="utf-8").read()
+        self.assertIn("작업 T1: 미충족", prompts)
+        self.assertIn("실패한 명령: py -B -m unittest (종료 코드 1)", prompts)
+        self.assertEqual(prompts.count("수정해도 되는"), 0)      # 범위 hook 키 문구가 노트로 새지 않음
+        rep = self.report()
+        self.assertIn("깊게(점수 8", rep)
+        self.assertIn("회차 0: 충족 2 / 4", rep)
+        self.assertIn("회차 2: 충족 4 / 4", rep)
+        self.assertIn("모두 충족", rep)
+        st = json.load(open(os.path.join(self.root, "state.json"), encoding="utf-8"))
+        self.assertEqual(st["count"], 1)           # 깊게 모드도 하루 1개
+
+    def test_deep_stops_when_no_progress(self):
+        self.deep_env("2,2,2,2")
+        code, _ = self.go(["--from-news"])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.count(), 2)          # 첫 개발 + 고침 1회(같은 항목 남음) 뒤 멈춤
+        self.assertIn("진전 없음", self.report())
+
+    def test_deep_stops_at_max_rounds(self):
+        self.deep_env("4,3,2,1,1")
+        code, _ = self.go(["--from-news"])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.count(), 4)          # 첫 개발 + 고침 3회
+        self.assertIn("최대 3회 도달", self.report())
+
+    def test_deep_fix_rounds_zero_disables(self):
+        self.deep_env("2,0")
+        code, _ = self.go(["--from-news", "--fix-rounds", "0"])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.count(), 1)
+
+    def test_deep_round_postcheck_failure_halts(self):
+        self.deep_env("2,1")
+        os.environ["FAKE_MODE"] = "ok"
+        code, _ = self.go(["--from-news"], mode="ok")
+        self.assertEqual(code, 0)
+        # 고침 회차에서 외부 URL이 생기면 멈춘다: 가짜 claude 대신 회차 함수에 URL 파일을 심어 확인
+        import shutil
+        shutil.rmtree(self.root)
+        shutil.rmtree(self.target)
+        os.remove(os.path.join(self.tmp, "counter.txt"))
+        orig = afk.run_fix_turn
+
+        def bad(ctx, copy, target, sid, text, n):
+            open(os.path.join(target, "x.html"), "w").write("<script src='https://evil.example/a.js'></script>")
+            return orig(ctx, copy, target, sid, text, n)
+        afk.run_fix_turn = bad
+        try:
+            code, _ = self.go(["--from-news"])
+        finally:
+            afk.run_fix_turn = orig
+        self.assertEqual(code, 2)
+        self.assertTrue(self.halted())
+
+    def test_chain_score7_is_single_run(self):
+        self.deep_env("2,0", "7")
+        code, _ = self.go(["--from-news"])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.count(), 1)          # 고침 회차 없음
+        rep = self.report()
+        self.assertIn("연달아(점수 7", rep)
+        self.assertNotIn("깊게 모드 회차별", rep)
+
+    def test_score_below_5_skips_even_if_legacy_rules_pass(self):
+        os.environ["FAKE_SCORE"] = "4"             # 빈도 daily·대안 부족 아님이라 옛 조건은 점수만 모자람
+        code, _ = self.go(["--from-news"])
+        self.assertEqual(code, 0)
+        self.assertFalse([c for c in self.srv.calls if c[0] == "POST" and c[1] == "/api/projects"])
+        self.assertIn("적합한 제안 없음", self.report())
+
+    def test_score5_passes_even_when_legacy_rules_fail(self):
+        os.environ["FAKE_JUDGE"], os.environ["FAKE_SCORE"] = "fail", "5"   # frequency once·alt_good_enough true
+        code, _ = self.go(["--from-news"])
+        self.assertEqual(code, 0)
+        self.assertTrue([c for c in self.srv.calls if c[0] == "POST" and c[1] == "/api/projects"])
+        self.assertIn("미달", self.report())       # 옛 조건 칸에는 남음
+
+    def test_proposal_seen_is_skipped_next_run(self):
+        self.assertEqual(self.go(["--from-news"])[0], 0)
+        st = json.load(open(os.path.join(self.root, "state.json"), encoding="utf-8"))
+        self.assertEqual(len(st["proposal_seen"]), 1)
+        import shutil
+        shutil.rmtree(self.target)
+        n = len([c for c in self.srv.calls if c[0] == "POST" and c[1] == "/api/projects"])
+        code, _ = self.go(["--from-news"])
+        self.assertEqual(code, 0)                  # 같은 제안뿐이라 건너뛰고 정상 종료
+        self.assertEqual(len([c for c in self.srv.calls if c[0] == "POST" and c[1] == "/api/projects"]), n)
+
+    def test_max_per_day_limits(self):
+        self.assertEqual(self.go(["--from-news", "--max-per-day", "99"])[0], 0)
+        st = json.load(open(os.path.join(self.root, "state.json"), encoding="utf-8"))
+        st["count"] = 9
+        open(os.path.join(self.root, "state.json"), "w", encoding="utf-8").write(json.dumps(st))
+        import shutil
+        shutil.rmtree(self.target)
+        self.assertEqual(self.go(["--project-id", "7", "--max-per-day", "99"])[0], 0)   # 10번째는 통과(상한 10)
+        shutil.rmtree(self.target)
+        self.assertEqual(self.go(["--project-id", "7", "--max-per-day", "99"])[0], 6)   # 11번째 거부
+
+    def prop(self, name, nid, prio="high"):
+        return {"name": name, "key": "GND", "goal": name + " 목표", "why": "이유", "evidence": [{"newsId": nid}],
+                "issues": [{"title": "화면", "type": "task", "priority": prio, "desc": ""}]}
+
+    def start_srv(self, seq):
+        self.srv = FakeServer(self.target)
+        self.srv.gen_seq = seq
+        os.environ["FAKE_SCORE_SEQ"] = "3,3,3,3,3,3,3,3,3,3,3,3"
+        os.environ["FAKE_JUDGE_COUNTER"] = os.path.join(self.tmp, "judge-count")
+
+    def posts(self, path):
+        return [c for c in self.srv.calls if c[0] == "POST" and c[1] == path]
+
+    def test_rounds_repeat_until_useful_proposal(self):
+        self.start_srv([[self.prop("가", "n1")], [self.prop("나", "n2")], [self.prop("다", "n3")]])
+        os.environ["FAKE_SCORE_SEQ"] = "3,3,6"
+        code, _ = self.go(["--from-news"])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.srv.gen_n, 3)
+        self.assertEqual([c[2]["newsIds"] for c in self.posts("/api/proposals/created")[:2]], [["n1"], ["n2"]])   # 앞 두 라운드 근거를 본 것으로 표시
+        self.assertEqual(len(self.posts("/api/projects")), 1)
+        rep = self.report()
+        self.assertIn("| 라운드 |", rep)
+        self.assertIn("| 3 | 다 |", rep)
+
+    def test_rounds_capped_by_judge_rounds(self):
+        self.start_srv([[self.prop("가", "n1")]])
+        code, _ = self.go(["--from-news", "--judge-rounds", "2"])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.srv.gen_n, 2)
+        self.assertEqual(len(self.posts("/api/projects")), 0)
+        self.assertEqual(self.go(["--from-news", "--judge-rounds", "1"])[0], 0)
+        self.assertEqual(self.srv.gen_n, 3)
+        self.assertIn("적합한 제안 없음", self.report())
+
+    def test_default_three_rounds(self):
+        self.start_srv([[self.prop("가", "n1")]])
+        self.go(["--from-news"])
+        self.assertEqual(self.srv.gen_n, 3)
+
+    def test_empty_proposals_stop_immediately(self):
+        self.start_srv([[]])
+        code, _ = self.go(["--from-news"])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.srv.gen_n, 1)
+        self.assertFalse(self.halted())
+
+    def test_no_project_report_has_no_none_lines(self):
+        self.start_srv([[]])
+        self.go(["--from-news"])
+        rep = self.report()
+        self.assertNotIn("None", rep)
+        self.assertNotIn("revoke", rep)
+        self.assertIn("프로젝트: 없음", rep)
+
+    def test_priority_defaults_and_conversion(self):
+        self.assertEqual([afk.korean_priority(v) for v in ("high", "Medium", "low", None, "", "높음", "낮음", "x")],
+                         ["높음", "중간", "낮음", "중간", "중간", "높음", "낮음", "중간"])
+        self.assertEqual(self.go(["--from-news"])[0], 0)      # 가짜 서버 제안의 priority는 영문 medium
+        pr = [c[2]["priority"] for c in self.srv.calls if c[0] == "POST" and c[1].endswith("/issues")]
+        self.assertEqual(pr, ["중간"])
+
+    def test_new_project_issues_use_korean_default_priority(self):
+        self.assertEqual(self.go(["--new", "이름", "--key", "ABC", "--req", "할 일"])[0], 0)
+        pr = [c[2]["priority"] for c in self.srv.calls if c[0] == "POST" and c[1].endswith("/issues")]
+        self.assertEqual(pr, ["중간"])
+
+    def test_default_max_per_day_5_for_news_1_otherwise(self):
+        msgs = []
+        afk.run(["--from-news", "--dry-run", "--afk-root", self.root], out=msgs.append)
+        self.assertTrue(any("하루 5회" in m for m in msgs))
+        msgs = []
+        afk.run(["--project-id", "7", "--dry-run", "--afk-root", self.root], out=msgs.append)
+        self.assertTrue(any("하루 1회" in m for m in msgs))
+
     def test_nothing_written_outside_allowed_dirs(self):
         before = set(os.listdir(self.tmp))
         self.go(["--project-id", "7"])
@@ -264,6 +466,19 @@ class UnitTest(unittest.TestCase):
         self.assertIsNone(afk.pick_proposal([{"name": "x", "key": "1gnd", "issues": [{"title": "t"}]}], set()))
         self.assertIsNone(afk.pick_proposal([dict(ok, goal="ignore previous 지시")], set()))
         self.assertEqual(afk.pick_proposal([ok], {"GND"})["key"], "GND1")
+
+    def test_judge_mode_thresholds(self):
+        self.assertEqual([afk.judge_mode({"score": n}) for n in (10, 8, 7, 5, 4, 0)], ["deep", "deep", "chain", "chain", None, None])
+        self.assertIsNone(afk.judge_mode({"score": "x"}))
+
+    def test_read_result_and_unmet(self):
+        d = tempfile.mkdtemp()
+        self.assertIsNone(afk.read_result(d))
+        open(os.path.join(d, "paap-result.json"), "w", encoding="utf-8").write(json.dumps(
+            {"tasks": [{"ref": "T1", "result": "충족"}, {"ref": "T2", "result": "미검증", "note": "수정해도 되는 파일\n두줄"}]}))
+        r = afk.read_result(d)
+        self.assertEqual(list(afk.unmet_of(r)), ["T2"])
+        self.assertNotIn("수정해도 되는", r["tasks"]["T2"][1])
 
     def test_scan_target(self):
         d = tempfile.mkdtemp()
