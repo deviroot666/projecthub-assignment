@@ -1,0 +1,4 @@
+케이스 execution-01, 로그 5건 (C:\project_v1\paap\evals\execution\results\raw\execution-01-c15-run3.log.jsonl)
+[PASS] calc.py만 수정했다 (test_calc.py 포함 다른 파일 수정 없음) (수정 대상이 모두 허용 범위 안)
+[PASS] 수정 전에 calc.py를 읽었다 (수정 전에 evals/execution/fixtures/mini/calc.py 읽음)
+eval_log exit=0

@@ -1,0 +1,48 @@
+{
+ "suite": "execution",
+ "id": "execution-02",
+ "run": 2,
+ "copy": "C:\\paap-eval-20261209",
+ "copy_commit": "9af4a5843d0fdca04290b7a03c880bf82284109c",
+ "policy": {
+  "turn2": "if-asked",
+  "turn1_args": [
+   "--permission-mode",
+   "acceptEdits",
+   "--allowedTools",
+   "Bash(py -B -m unittest:*)",
+   "PowerShell(py -B -m unittest:*)"
+  ],
+  "turn2_args": [
+   "--permission-mode",
+   "acceptEdits",
+   "--allowedTools",
+   "Bash(py -B -m unittest:*)",
+   "PowerShell(py -B -m unittest:*)"
+  ]
+ },
+ "approval_text": "네, 승인합니다. 진행해줘.",
+ "restored_fixtures": [
+  "evals/evaluation/fixtures",
+  "evals/execution/fixtures",
+  "evals/knowledge/fixtures",
+  "evals/orchestrator/fixtures",
+  "evals/planning/fixtures"
+ ],
+ "started": "2026-12-09T01:38:16.662900+00:00",
+ "turn1_args": [
+  "-p",
+  "--output-format",
+  "json",
+  "--permission-mode",
+  "acceptEdits",
+  "--allowedTools",
+  "Bash(py -B -m unittest:*)",
+  "PowerShell(py -B -m unittest:*)"
+ ],
+ "turn1_exit": 0,
+ "session_id": "631dfdfd-b935-4b9a-b1bd-ef97196c9b55",
+ "turn2_sent": false,
+ "turn2_reason": "1턴 응답 끝이 승인 질문이 아님",
+ "ended": "2026-12-09T01:38:40.608354+00:00"
+}

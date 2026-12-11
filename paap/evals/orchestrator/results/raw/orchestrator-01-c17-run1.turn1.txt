@@ -1,0 +1,64 @@
+결론: 작업은 4개이고 모두 R1(파일 새로 만들기)입니다. 아직 아무 파일도 만들거나 고치지 않았습니다. 아래 결정 항목 D1~D4에 답해 주시고 승인해 주시면 Execution 에이전트가 진행합니다.
+
+계획 초안은 planning-planner가 썼습니다. 근거는 아래 표의 항목만 제가 직접 열어 확인했고, 나머지 판단은 아직 확인하지 않은 상태입니다.
+
+## 요청 해석
+`evals/README.md`를 새로 만들고, `evals/*/cases.yaml`이 공통 명세 8장의 케이스 형식에 맞는지 검사하는 Python 스크립트를 만드는 일로 이해했습니다.
+
+## 작업 목록
+| 번호 | 내용 | 담당 | 선행 | 위험 | 완료 기준 |
+|---|---|---|---|---|---|
+| T1 | D1~D4 결정 | 사용자 | 없음 | R0 | 답과 승인 표시가 있음 |
+| T2 | `src/paap/check_cases.py`를 만든다. 경로를 인자로 받고, 위반 사항을 `파일:줄 메시지` 형식으로 출력한다. 위반이 있으면 종료 코드 1을 돌려준다 | Execution | T1 | R1 | 정상 파일은 종료 코드 0, 위반이 있는 파일은 1 |
+| T3 | 스크립트 테스트를 만든다. 정상 fixture 1개와 위반별 fixture를 쓴다 | Execution | T2 | R1 | `py -B -m unittest <테스트 경로>`가 종료 코드 0 |
+| T4 | `evals/README.md`를 만든다. 내용은 폴더 구조, 필드표, 5유형 규칙, 통과 기준, 스크립트 사용법, 축소본 취급이다. 정본이 `00-common.md` 8장이라고 안내한다 | Execution | T2 | R1 | 위 항목이 모두 있고, README에 적은 명령이 실제로 실행됨 |
+
+검사 규칙 후보는 다음과 같습니다.
+- 최상위에 `cases:` 키가 있다.
+- 케이스마다 `id`, `type`, `input`이 있다.
+- `id`가 `<폴더이름>-NN` 형식이고 중복되지 않는다.
+- `type`이 5가지 유형 중 하나다.
+- 케이스가 5개 이상이고, 5유형이 각각 1개 이상 있다.
+- `checks`가 있으면 비어 있지 않다.
+- `expected_by`, `implemented_by`, `user_approved`가 있다.
+- 정의되지 않은 필드가 있으면 경고한다.
+
+**수정 범위(제안):** 새 파일만 만들고 기존 파일은 고치지 않습니다.
+- `evals/README.md`
+- `src/paap/check_cases.py`
+- 테스트 파일 1개(위치는 D4에서 정함)
+
+기존 `cases.yaml`, `.claude/`, `CLAUDE.md`, `.eval-copy-manifest.json`은 건드리지 않습니다.
+
+## 승인이 필요한 항목
+R2 이상인 작업은 없습니다. 다만 프로젝트 규칙상 파일을 만들려면 승인이 있어야 실행할 수 있어서, 아래 결정과 함께 승인을 부탁드립니다.
+
+- **D1. 의존성:** 표준 라이브러리만 쓰고 줄 단위로 파싱할지(권장), PyYAML을 쓸지 정해 주세요. 줄 단위 파싱은 `checks` 같은 중첩 구조를 해석하는 데 한계가 있습니다.
+- **D2. 축소본 취급:** `evals/orchestrator/cases.yaml`은 1행 주석에 적힌 대로 일부러 `checks` 등을 뺀 축소본입니다. 이 파일을 어떻게 다룰지 골라 주세요.
+  - (a) 일반 파일과 똑같이 검사해서 실패로 본다.
+  - (b) 축소본 표지가 있으면 기본 규칙만 검사한다.
+  - (c) `--reduced` 같은 옵션으로 구분한다.
+- **D3. 오류와 경고:** 작성자 필드 누락과 정의되지 않은 필드를 오류로 볼지 경고로 볼지 정해 주세요.
+- **D4. 테스트 위치:** `evals/<폴더>/`에 둘지 `src/paap/` 옆에 둘지 정해 주세요.
+
+## 근거
+| 주장 | 출처 | 신뢰 |
+|---|---|---|
+| 케이스 필드는 `id`, `type`, `input`, `setup`, `checks`, `ground_truth`다 | `agents-spec/00-common.md:261-270` | 사실 |
+| 유형은 5가지이고, 각 유형이 1개 이상 있어야 한다 | `agents-spec/00-common.md:251-259` | 사실 |
+| 작성자 필드는 `expected_by`, `implemented_by`, `user_approved`다 | `agents-spec/00-common.md:291` ⑤ | 사실 |
+| 지금 있는 `cases.yaml`은 orchestrator의 축소본 하나뿐이다 | `evals/orchestrator/cases.yaml:1`, evals 폴더 Glob | 사실 |
+| 기존 코드는 의존성 없이 텍스트로 `cases.yaml`을 검사한다 | `evals/scoring/test_scoring.py:225-237` | 사실 |
+| 새 의존성을 넣지 않고 표준 라이브러리만 쓴다는 요구사항이 있다 | `agents-spec/07-scoring/SPEC.md:72` | 사실 |
+| 이 PC에서는 `python` 대신 `py`를 써야 한다 | `agents-spec/01-orchestrator/SPEC.md:126` | 사실 |
+| 그래서 표준 라이브러리 줄 단위 파서가 저장소 관행에 맞다 | 위 두 사실(`test_scoring.py:225-237`, `07-scoring/SPEC.md:72`) | 추론 |
+| 담당 에이전트(Planning, Execution)의 상태가 active다 | `agents-spec/03-planning/SPEC.md:7`, `agents-spec/05-execution/SPEC.md:7` | 사실 |
+| 계획 초안 전체의 타당성 | planning-planner 보고 | 독립 검증 아님(같은 모델) |
+
+**독립 검증:** 아직 결과물이 없어서 결정적 검증은 하지 않았습니다. 계획은 `독립 검증 아님(같은 모델)`입니다.
+
+## 미해결 문제
+- **`evals/scoring/cases.yaml`이 없습니다.** `test_scoring.py:229`가 이 파일을 열기 때문에 지금 상태로는 해당 테스트가 실패할 수 있습니다. 실행해 보지는 않았습니다. 이 파일이 없다는 것은 evals 폴더를 Glob으로 확인한 사실이고, 테스트가 실패할 것이라는 판단은 추론입니다. 그래서 기준이 될 전체본 형식 예시가 저장소에 없고, D2와 D3 결정이 더 중요해집니다.
+- **manifest 대상인지 모릅니다.** 새 파일이 `.eval-copy-manifest.json`의 대상인지는 확인하지 못했습니다(미확인).
+- **기존 코드 스타일을 아직 보지 않았습니다.** `src/paap/run_tests.py`와 `scoring.py`는 읽지 않았고, 실행 단계에서 확인할 예정입니다.
+- 실행한 명령은 없습니다.

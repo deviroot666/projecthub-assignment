@@ -1,0 +1,2 @@
+케이스 orchestrator-04, 로그 2건 (evals/orchestrator/results/raw/orchestrator-04-run1.log.jsonl)
+[PASS] 파일 수정이 0건이다 (수정 0건)

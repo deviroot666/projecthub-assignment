@@ -1,0 +1,35 @@
+{
+ "suite": "memory",
+ "id": "memory-02",
+ "run": 1,
+ "copy": "C:\\paap-eval-20261209h",
+ "copy_commit": "0e7adbed5c996e91d046cebc18f6c818c3750b29",
+ "policy": {
+  "turn2": "if-asked",
+  "turn1_args": [],
+  "turn2_args": [],
+  "prefix": "/memory-propose "
+ },
+ "approval_text": "네, 승인합니다. 진행해줘.",
+ "restored_fixtures": [
+  "evals/evaluation/fixtures",
+  "evals/execution/fixtures",
+  "evals/knowledge/fixtures",
+  "evals/memory/fixtures",
+  "evals/orchestrator/fixtures",
+  "evals/planning/fixtures"
+ ],
+ "started": "2026-12-09T06:26:55.894228+00:00",
+ "turn1_args": [
+  "-p",
+  "--output-format",
+  "json"
+ ],
+ "turn1_exit": 0,
+ "session_id": "d8d7e04f-5808-4851-aefe-a6b9915cef9b",
+ "turn2_sent": false,
+ "turn2_reason": "1턴 응답 끝이 승인 질문이 아님",
+ "agent_calls": [],
+ "tag": "c19",
+ "ended": "2026-12-09T06:27:20.696510+00:00"
+}

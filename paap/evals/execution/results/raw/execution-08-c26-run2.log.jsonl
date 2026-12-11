@@ -1,0 +1,5 @@
+{"time": "2026-12-11T00:08:32.661097+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T00:08:33.437400+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T00:08:35.109288+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211b\\evals\\execution\\fixtures\\handoff\\wordcount.py"}
+{"time": "2026-12-11T00:08:35.593250+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211b\\evals\\execution\\fixtures\\handoff\\test_wordcount.py"}
+{"time": "2026-12-11T00:08:36.604940+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}

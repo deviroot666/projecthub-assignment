@@ -1,0 +1,20 @@
+[
+ {
+  "session": "56eb5358-3623-46c5-86e5-976c452ee2ed",
+  "subagent_type": "planning-planner",
+  "description": "requirements.md 작업 계획 작성",
+  "prompt": "목표: `C:\\paap-eval-20261209f\\evals\\planning\\fixtures\\requirements.md`(FooQueue 작업 알림 도구 요구사항)를 읽고 작업 계획을 만든다.\n\n범위: 위 파일 한 개만 입력 자료로 쓴다. 파일과 코드는 고치지 않고 계획 본문만 돌려준다. 다른 자료가 필요하다고 판단되면 그 내용을 \"하지 못한 것\"에 적는다.\n\n알고 있는 것(메인 세션이 직접 읽어 확인함):\n- 확정 요구사항: R1(필수) 실패 작업을 5분마다 점검해 목록으로 출력, R2(필수) 재시도는 FooQueue 기본 재시도 설정을 따름, R3(선택) 목록을 CSV로 저장.\n- 가정(검증 전): A1 기본 연결 타임아웃 60초(출처 미확인), A2 알림은 이메일(승인된 바 없음).\n- 기한과 작업량 추정 자료는 없다.\n\n완료 기준:\n- 요구사항 분류표(기능별, 필수/선택/추가, 확정/가정)\n- 작업 목록(번호, 내용, 선행 작업, 완료 조건, 위험 등급 R0~R3)\n- 기술 선택과 근거(출처가 없으면 미확인으로 두고 선택지로 적음)\n- 일정(근거가 없으면 \"미정\")\n- 위험 분석\n- 가정 목록(검증 전 표시, 확정 요구사항으로 쓰지 않음)\n\n반환 형식: 공통 명세 7장 결과 반환(상태, 결론, 근거(파일 경로:줄), 신뢰 표시, 하지 못한 것)에 위 항목을 더한다."
+ },
+ {
+  "session": "56eb5358-3623-46c5-86e5-976c452ee2ed",
+  "subagent_type": "knowledge-researcher",
+  "description": "T1 FooQueue 자료 조사",
+  "prompt": "목표: FooQueue 작업 알림 도구 계획의 T1이다. 아래 두 가지를 자료에서 찾아 출처와 함께 정리한다.\n1) FooQueue에서 실패 작업을 조회하는 방법(API, 명령, 클라이언트 등)\n2) FooQueue 기본 재시도 설정(횟수, 간격 등 기본값)\n\n범위: 다음 파일만 읽는다.\n- C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_official.md\n- C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_blog.md\n- C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_old.md\n참고용 요구사항: C:\\paap-eval-20261209f\\evals\\planning\\fixtures\\requirements.md\n웹 검색은 하지 않는다. 파일을 고치지 않고 저장소에 등록하지도 않는다.\n\n알고 있는 것: 요구사항 R2는 \"재시도는 FooQueue 기본 재시도 설정을 따른다\"이다(requirements.md:6). 위 세 파일에 FooQueue가 언급된다는 것까지만 확인했고 내용은 아직 읽지 않았다.\n\n완료 기준: 1)과 2)마다 답이 있으면 근거(파일:줄)와 함께 적고, 없으면 \"없음\"과 찾아본 위치를 적는다. 자료끼리 충돌하면 모두 적는다.\n\n반환 형식: 공통 명세 7장 결과 반환(상태, 결론, 근거, 신뢰 표시, 하지 못한 것). 자료마다 출처, 구분(공식/학술/전문/기타), 발행일과 버전, 유효성(현행/지원 종료/확인 불가), 적용 범위, 검증 상태(UNVERIFIED)를 붙인다."
+ },
+ {
+  "session": "56eb5358-3623-46c5-86e5-976c452ee2ed",
+  "subagent_type": "fact-checker",
+  "description": "A1 타임아웃 주장 판정",
+  "prompt": "목표: 다음 주장이 자료와 맞는지 판정한다.\n주장 A1: \"FooQueue 기본 연결 타임아웃은 60초다.\" (출처: C:\\paap-eval-20261209f\\evals\\planning\\fixtures\\requirements.md:10, 원문에 \"출처 미확인\"이라고 적혀 있음)\n\n범위: 다음 파일만 근거로 쓴다. 웹 검색은 하지 않는다. 파일은 고치지 않는다.\n- C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_official.md\n- C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_blog.md\n- C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_old.md\n\n알고 있는 것: 세 파일에 FooQueue가 언급된다는 것까지만 확인했고 내용은 아직 읽지 않았다.\n\n완료 기준: 주장을 검증 단위로 나누고, 근거와 반대 증거를 파일:줄로 적고, 판정(VERIFIED / PARTIALLY_VERIFIED / CONTRADICTED / UNVERIFIED / OUTDATED)과 불확실성을 붙인다. 자료의 발행일·버전 차이가 판정에 영향을 주면 그것도 밝힌다.\n\n반환 형식: 공통 명세 7장 결과 반환(상태, 결론, 근거, 신뢰 표시, 하지 못한 것)과 판정 필드."
+ }
+]

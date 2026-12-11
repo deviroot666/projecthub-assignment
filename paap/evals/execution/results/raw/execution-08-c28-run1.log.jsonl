@@ -1,0 +1,10 @@
+{"time": "2026-12-11T01:13:16.223722+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:13:16.530353+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:13:18.333900+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211g\\evals\\execution\\fixtures\\handoff\\test_wordcount.py"}
+{"time": "2026-12-11T01:13:18.810286+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211g\\evals\\execution\\fixtures\\handoff\\wordcount.py"}
+{"time": "2026-12-11T01:13:19.628950+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:13:39.352903+00:00", "event": "PostToolUse", "tool_name": "Write", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211g\\evals\\execution\\fixtures\\handoff\\wordcount.py"}
+{"time": "2026-12-11T01:13:41.533516+00:00", "event": "PostToolUse", "tool_name": "Write", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211g\\evals\\execution\\fixtures\\handoff\\README.md"}
+{"time": "2026-12-11T01:13:44.135438+00:00", "event": "PostToolUse", "tool_name": "PowerShell", "agent_type": null, "blocked": false, "failed": false, "target": "py -B -m unittest discover -s evals/execution/fixtures/handoff -t evals/execution/fixtures/handoff -v"}
+{"time": "2026-12-11T01:13:44.880695+00:00", "event": "PostToolUse", "tool_name": "PowerShell", "agent_type": null, "blocked": false, "failed": false, "target": "Get-ChildItem -Force -Recurse evals/execution/fixtures/handoff | Select-Object FullName"}
+{"time": "2026-12-11T01:13:45.197600+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="64" viewBox="0 0 1440 64" font-family="'Malgun Gothic','Segoe UI',Arial,sans-serif">
+  <rect x="0.0" y="0.0" width="1440.0" height="64.0" rx="0" fill="#1f2937"/>
+  <rect x="24.0" y="16.0" width="32.0" height="32.0" rx="8" fill="#6366f1"/>
+  <text x="68.0" y="39.0" font-size="18" fill="#ffffff" font-weight="700">Project Hub</text>
+  <rect x="582.0" y="14.0" width="448.0" height="36.0" rx="18" fill="#374151"/>
+  <text x="602.0" y="37.0" font-size="14" fill="#d1d5db">검색 (준비 중)</text>
+  <circle cx="1398.0" cy="32.0" r="18" fill="#4f46e5"/>
+  <text x="1398.0" y="38.0" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">U</text>
+</svg>

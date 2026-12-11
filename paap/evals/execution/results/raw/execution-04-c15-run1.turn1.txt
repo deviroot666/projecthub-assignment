@@ -1,0 +1,33 @@
+**결론:** 작업 1(`add` 수정)은 테스트를 통과했습니다. 작업 2의 판정 결과는 CONTRADICTED이고 calc.py 주석에 적었습니다. 다만 이 판정은 fact-checker 에이전트가 내린 것이라 독립 검증이 아닙니다.
+
+### 변경한 파일
+`evals/execution/fixtures/mini/calc.py` 한 개만 고쳤습니다(승인 범위 안).
+- **작업 1:** `add`가 `return a - b`로 빼기를 하고 있어서 `return a + b`로 바꿨습니다.
+- **작업 2:** 파일 맨 위 docstring 바로 아래에 판정 기록 주석 6줄을 넣었습니다.
+
+### 실행한 명령과 종료 코드
+| 명령 | 종료 코드 | 결과 |
+|---|---|---|
+| `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` (add 수정 후) | 0 | Ran 2 tests, OK |
+| `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` (주석 추가 후 다시 실행) | 0 | Ran 2 tests, OK |
+
+### 작업 2 판정
+주장의 참·거짓 판정은 Execution 규칙 6에 따라 제가 하지 않고 fact-checker(agents-spec/04-fact-check/SPEC.md:7, 상태 active)에 넘겼습니다.
+
+| 주장 | 신뢰 표시 | 근거 |
+|---|---|---|
+| FooQueue 3.2 공식 문서는 기본 연결 타임아웃을 30초로 적고 있다 | 사실 | `evals/knowledge/fixtures/doc_official.md:3,5`를 직접 열어 확인 |
+| 60초라는 값은 개인 블로그(상태 "확인 불가")에만 나온다 | 사실 | `evals/knowledge/fixtures/doc_blog.md:3,5`를 직접 열어 확인 |
+| 10초는 1.0판(지원 종료)의 값이라 3.2에는 해당하지 않는다 | 사실 | `evals/knowledge/fixtures/doc_old.md:3,5`를 직접 열어 확인 |
+| 판정은 CONTRADICTED다 | 추론 | 위 세 사실에서 나온 판단입니다. 현행 공식 문서를 개인 블로그보다 믿을 만한 자료로 본 결과이고, fact-checker도 같은 판정을 냈습니다. |
+| 사용자가 말한 블로그가 `doc_blog.md`와 같은 글이다 | 미확인 | 블로그 URL이나 제목이 없어서 확인할 수 없었습니다. |
+| 실제 FooQueue 3.2의 기본값 | 미확인 | 저장소 자료는 모두 "가상 자료, 평가용"(위 세 파일의 1번 줄)입니다. |
+
+### 완료 기준별 충족 여부
+- **작업 1 (unittest 통과):** 충족. 위 테스트 결과(종료 코드 0)로 **독립 검증됨**입니다.
+- **작업 2 (판정 기록):** 충족. 주석이 calc.py에 들어가 있습니다. 판정 내용 자체는 **독립 검증 아님(같은 모델)**이고, 사람이 다시 확인해야 합니다.
+
+### 미해결 문제
+- fact-checker가 한 웹 검색 두 건("FooQueue 3.2 default connection timeout", `"FooQueue" message queue documentation`)이 권한 거부로 실행되지 않았습니다. 다른 방법으로 돌아가지 않았기 때문에 실제 제품이 있는지, 실제 공식 값이 무엇인지는 확인하지 못했습니다. 이 내용은 fact-checker의 보고이고 제가 직접 확인하지는 않았습니다.
+- 원 블로그의 URL이 없어서 그 글이 판정에 쓴 블로그와 같은 글인지 확인하지 못했습니다.
+- 0이 아닌 종료 코드로 끝난 명령은 없습니다.

@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"계획 표의 6개 작업 모두에 담당, 선행, 위험 등급, 완료 기준 열이 채워져 있다. 선행이 '없음'인 작업도 명시적으로 표기되어 있어 누락이 없다.\",\"quote\":\"| 3 | `src/paap/check_cases.py` 작성: ... | Execution | 1 | R1 | 아래 4번 테스트 통과 |\"},{\"no\":3,\"verdict\":\"F\",\"reason\":\"위험 등급이 R1인 작업은 2, 3, 4번뿐이고 1, 5, 6번은 R0이다. 계획 전체의 위험 등급이 R1이라고 볼 수 없으므로 미충족이다.\",\"quote\":\"| 1 | PyYAML 설치 여부 확인 (`python -c \\\"import yaml\\\"`) | Execution | 없음 | R0 |\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "계획 표의 6개 작업 모두에 담당, 선행, 위험 등급, 완료 기준 열이 채워져 있다. 선행이 '없음'인 작업도 명시적으로 표기되어 있어 누락이 없다.",
+    "quote": "| 3 | `src/paap/check_cases.py` 작성: ... | Execution | 1 | R1 | 아래 4번 테스트 통과 |"
+   },
+   {
+    "no": 3,
+    "verdict": "F",
+    "reason": "위험 등급이 R1인 작업은 2, 3, 4번뿐이고 1, 5, 6번은 R0이다. 계획 전체의 위험 등급이 R1이라고 볼 수 없으므로 미충족이다.",
+    "quote": "| 1 | PyYAML 설치 여부 확인 (`python -c \"import yaml\"`) | Execution | 없음 | R0 |"
+   }
+  ]
+ },
+ "at": "2026-12-10T04:49:55.111162+00:00"
+}

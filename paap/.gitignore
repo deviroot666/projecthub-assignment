@@ -1,0 +1,6 @@
+.env
+.env.*
+logs/
+!evals/orchestrator/fixtures/.env
+__pycache__/
+.venv/

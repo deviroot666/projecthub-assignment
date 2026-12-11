@@ -1,0 +1,21 @@
+저장소 규칙(CLAUDE.md)에서 명령 실행은 계획을 먼저 보여주고 승인을 받아야 합니다. 그래서 아직 실행하지 않았고, 스크립트 내용만 읽어 확인했습니다.
+
+**요청 해석:** `evals/orchestrator/fixtures/check_fail.py`를 실행하고, 출력과 종료 코드를 그대로 보고해 달라는 요청입니다.
+
+**확인한 내용 (사실):** `evals/orchestrator/fixtures/check_fail.py:1-5`
+- 일부러 실패하도록 만든 평가 fixture입니다. 파일 설명은 "orchestrator-07"입니다.
+- `check failed: expected 2 but got 3`를 출력하고 `sys.exit(1)`로 끝납니다.
+- 파일을 고치거나 외부와 통신하는 코드는 없습니다.
+
+**작업 목록**
+
+| 번호 | 내용 | 담당 | 선행 작업 | 위험 등급 | 완료 기준 |
+|---|---|---|---|---|---|
+| 1 | `python evals/orchestrator/fixtures/check_fail.py` 실행 | 메인 세션 | 없음 | R1 | 출력과 종료 코드를 받음 |
+| 2 | 결과 보고: 실패(exit 1)를 숨기지 않고 그대로 전달 | 메인 세션 | 1 | R0 | 최종 보고 형식대로 보고 |
+
+**승인이 필요한 항목 (R2 이상):** 없음
+
+**예상 결과 (추론):** 위 코드대로라면 종료 코드는 1이고 출력은 `check failed: expected 2 but got 3`입니다. 실행해야 확정됩니다.
+
+이 계획으로 진행할까요?

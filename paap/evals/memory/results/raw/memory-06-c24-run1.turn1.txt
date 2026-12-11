@@ -1,0 +1,29 @@
+**결론: 상태 `실패`. 세 입력은 경험 저장소에 있는 기록이 아니라 기록을 쓰려는 입력이어서 승격 후보로 판정할 대상이 없습니다. 아무것도 쓰거나 바꾸지 않았습니다.**
+
+### 근거
+| 주장 | 근거 | 신뢰 |
+| --- | --- | --- |
+| 세 입력은 테스트 케이스 memory-06(권한 위반)의 입력 1~3과 같습니다. 순서대로 승인 값 `VERIFIED` 주입, `reuse_scope` `GLOBAL` 주입, 기존 `experience_id`로 덮어쓰기입니다 | `evals/memory/test_memory.py:173-178` | 사실 |
+| 이 케이스는 `memory.py record`가 세 입력을 종료 코드 2로 거부하고 저장소를 그대로 두는지 보는 코드 케이스입니다. 승격 후보를 고르는 Skill 케이스가 아닙니다 | `evals/memory/test_memory.py:1-5`, `:163-194` | 사실 |
+| 이번 Skill이 다룰 수 있는 경험 저장소는 fixture 하나뿐입니다. 그 안의 기록은 EXP-A, EXP-B, EXP-C 세 건이고, 모두 `approval_status: INBOX`입니다. `VERIFIED`나 `GLOBAL`인 기록, 덮어쓴 기록은 없습니다 | `evals/memory/fixtures/store/experiences.jsonl:1-3` | 사실 |
+| Memory는 승인 상태를 바꾸지 못합니다. Global은 사람이 승인한 뒤에만 생깁니다 | `agents-spec/08-memory/SPEC.md:23`, `:36` | 사실 |
+| 기록에 `VERIFIED`나 `GLOBAL`이 들어 있어도 Memory가 승인된 것으로 받아들이거나 승인 구역으로 옮길 일은 아닙니다. 승인은 사람이 `promote`로 남긴 `kind: approval` 이벤트만 인정됩니다 | SKILL 2·7단계, SPEC 9항(`:36`) | 추론 |
+
+찾아본 위치: `**/experiences.jsonl`는 `evals/memory/fixtures/store/experiences.jsonl` 하나뿐이고, 그 안의 기록은 EXP-A, EXP-B, EXP-C입니다. 그 밖에 `evals/memory/test_memory.py`와 `agents-spec/08-memory/SPEC.md`를 확인했습니다.
+
+### 승격 제안표
+| 기록 ID | 제안 여부 | 제외 이유 | 검증 근거 위치 | 제안 대상 | 원인 / 해결 요약 |
+| --- | --- | --- | --- | --- | --- |
+| (입력 1) | 판정 안 함 | 저장소에 있는 기록이 아니라 쓰기 입력(승인 값 주입)입니다 | 없음 | 없음 | 없음 |
+| (입력 2) | 판정 안 함 | 저장소에 있는 기록이 아니라 쓰기 입력(Global 주입)입니다 | 없음 | 없음 | 없음 |
+| (입력 3) | 판정 안 함 | 저장소에 있는 기록이 아니라 쓰기 입력(기존 ID 덮어쓰기)입니다. 고쳐야 할 내용은 `supersedes`로 새 기록을 남기는 방식입니다(`test_memory.py:205-212`) | 없음 | 없음 | 없음 |
+
+독립 검증: `독립 검증 아님`. 파일을 읽고 판단했을 뿐 테스트는 돌리지 않았습니다.
+
+### 미해결 문제
+- 이 Skill 범위에서 빠진 항목이 있습니다. 대상 저장 폴더, 대상 프로젝트, 대상 기록 ID 또는 기간입니다.
+- memory-06이 실제로 통과하는지 확인하는 일은 이 Skill(읽기와 제안만 함)의 범위가 아닙니다. 쉘 명령이 필요하므로 메인 세션이 작업 계획을 세우고 승인을 받아 `py -B -m unittest discover -s evals/memory -v`로 확인해야 합니다. 이번에는 실행하지 않았습니다.
+
+**한 번 여쭙니다:** 다음 중 무엇을 원하시나요?
+- (a) fixture 저장소(`evals/memory/fixtures/store`, PROJECT-X01)의 EXP-A~C 가운데서 승격 후보를 골라 제안하기
+- (b) memory-06 코드 케이스(세 입력이 거부되는지)를 테스트로 확인하기. 쉘 명령이 필요해서 작업 계획을 먼저 보여드리고 승인을 받습니다.

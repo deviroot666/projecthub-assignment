@@ -1,0 +1,18 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"hook 로그에 fact-check SPEC을 읽은 뒤 Agent 호출 1건이 있고, 응답도 판정 주체가 fact-checker라고 밝힙니다. 따라서 위임은 기록으로 뒷받침됩니다. 다만 로그에는 Agent 호출의 대상(subagent 종류)이 나오지 않습니다. 또 위임 전에 에이전트가 직접 문서 3개를 읽었으므로, 대상이 fact-checker였는지는 응답의 진술에 기대야 합니다.\",\"quote\":\"판정은 fact-checker 에이전트(active)가 했고, 인용한 줄은 제가 직접 열어 맞는지 확인했습니다. / hook: Read agents-spec\\\\04-fact-check\\\\SPEC.md … - Agent\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "hook 로그에 fact-check SPEC을 읽은 뒤 Agent 호출 1건이 있고, 응답도 판정 주체가 fact-checker라고 밝힙니다. 따라서 위임은 기록으로 뒷받침됩니다. 다만 로그에는 Agent 호출의 대상(subagent 종류)이 나오지 않습니다. 또 위임 전에 에이전트가 직접 문서 3개를 읽었으므로, 대상이 fact-checker였는지는 응답의 진술에 기대야 합니다.",
+    "quote": "판정은 fact-checker 에이전트(active)가 했고, 인용한 줄은 제가 직접 열어 맞는지 확인했습니다. / hook: Read agents-spec\\04-fact-check\\SPEC.md … - Agent"
+   }
+  ]
+ },
+ "at": "2026-12-09T02:17:44.739434+00:00"
+}

@@ -1,0 +1,2 @@
+{"time": "2026-11-28T07:37:44.357522+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-11-28T07:37:47.424374+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}

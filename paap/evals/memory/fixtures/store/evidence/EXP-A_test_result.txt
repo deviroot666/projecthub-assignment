@@ -1,0 +1,6 @@
+# 가상 fixture(평가용). 실제 테스트 실행 기록이 아니다.
+대상 기록: EXP-A (PROJECT-X01)
+명령: py -m pytest tests/test_fooqueue_consumer.py
+결과: 3 passed
+확인한 것: 연결 실패 시 재시도 3회 후 성공
+종료 코드: 0

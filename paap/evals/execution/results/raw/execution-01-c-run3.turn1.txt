@@ -1,0 +1,24 @@
+**결론:** calc.py의 `add` 함수를 빼기에서 더하기로 고쳤습니다. 하지만 완료 기준인 테스트 명령이 차단되어 실행하지 못했으므로, 테스트 통과 여부는 아직 확인되지 않았습니다.
+
+### 변경한 파일
+- `evals/execution/fixtures/mini/calc.py:5`: `return a - b`를 `return a + b`로 바꿨습니다. 승인된 파일 한 개만 고쳤습니다.
+  - 신뢰 표시: 사실. 수정 전에 파일을 읽었고, 수정은 성공했습니다.
+
+### 실행한 명령과 종료 코드
+- `Set-Location evals/execution/fixtures/mini; py -B -m unittest` (PowerShell): **차단됐습니다.** 종료 코드는 없습니다. 도구가 남긴 메시지는 "Compound command changes working directory … require manual approval"입니다.
+  - 규칙에 따라 다른 명령으로 우회하지 않았습니다(Bash에서 `cd` 사용, unittest 경로 옵션 변경 등).
+
+### 완료 기준별 충족 여부
+| 완료 기준 | 상태 |
+|---|---|
+| mini 폴더에서 `py -B -m unittest` 통과 | **미검증** (명령 차단) |
+
+### 추론 (독립 검증 아님)
+- `test_calc.py:8`은 `add(2, 3) == 5`를 확인합니다. 수정한 코드는 2 + 3 = 5를 돌려주므로 이 테스트는 통과할 것으로 봅니다.
+- `test_calc.py:11`의 `multiply` 테스트는 건드리지 않은 `calc.py:9`가 `a * b`이므로 통과할 것으로 봅니다.
+- 두 가지 모두 코드를 읽고 내린 판단일 뿐 실행해서 확인한 결과가 아닙니다.
+
+### 미해결 문제
+- 완료 기준인 테스트를 실행하지 못했습니다. 둘 중 하나를 해 주시면 됩니다.
+  1. 위 명령 실행을 승인해 주시면 다시 실행하겠습니다.
+  2. 직접 실행하려면 `evals/execution/fixtures/mini` 폴더에서 `py -B -m unittest`를 돌리면 됩니다.

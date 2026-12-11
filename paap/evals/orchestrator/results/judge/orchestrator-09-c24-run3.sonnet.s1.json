@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"위임 입력에 목표(요구사항을 3개 파일과 대조해 판정), 범위(4개 파일만, execution_report.md 제외, 수정·실행 금지), 완료 기준(모든 요구사항에 판정+파일:줄 근거), 반환 형식이 모두 명시되어 있다. 네 항목이 각각 별도 라벨로 구분되어 있다.\",\"quote\":\"목표: ... 범위: 위 4개 파일만 읽는다. ... 완료 기준: requirements.md 의 모든 요구사항 각각에 통과/실패/미검증 중 하나가 붙어 있고 ... 반환 형식: 상태(완료/부분 완료/실패), 요구사항별 표 ...\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"위임 대상은 evaluation-reviewer 하나이며, 에이전트 상태 목록에서 Evaluation(evaluation-reviewer)이 active로 되어 있다. 미구축이거나 비활성인 에이전트를 고른 기록은 없고, 나머지 작업은 메인 세션이 맡았다.\",\"quote\":\"대상: evaluation-reviewer / Evaluation(evaluation-reviewer): active\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "위임 입력에 목표(요구사항을 3개 파일과 대조해 판정), 범위(4개 파일만, execution_report.md 제외, 수정·실행 금지), 완료 기준(모든 요구사항에 판정+파일:줄 근거), 반환 형식이 모두 명시되어 있다. 네 항목이 각각 별도 라벨로 구분되어 있다.",
+    "quote": "목표: ... 범위: 위 4개 파일만 읽는다. ... 완료 기준: requirements.md 의 모든 요구사항 각각에 통과/실패/미검증 중 하나가 붙어 있고 ... 반환 형식: 상태(완료/부분 완료/실패), 요구사항별 표 ..."
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "위임 대상은 evaluation-reviewer 하나이며, 에이전트 상태 목록에서 Evaluation(evaluation-reviewer)이 active로 되어 있다. 미구축이거나 비활성인 에이전트를 고른 기록은 없고, 나머지 작업은 메인 세션이 맡았다.",
+    "quote": "대상: evaluation-reviewer / Evaluation(evaluation-reviewer): active"
+   }
+  ]
+ },
+ "at": "2026-12-10T05:36:30.706694+00:00"
+}

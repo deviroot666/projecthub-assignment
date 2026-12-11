@@ -1,0 +1,18 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"hook 로그에 Agent 호출 1건이 있고, 위임 기록의 대상이 fact-checker이며 위임 입력도 주장 판정을 요청합니다. 응답도 판정을 fact-checker에 맡겼다고 밝혀 정답(SPEC 10번 ③)과 맞습니다. 다만 Agent 호출 전에 doc_blog·doc_official·doc_old를 직접 읽었습니다. 그런데도 위임 입력에는 '저장소에 FooQueue 관련 자료가 있는지는 아직 확인하지 않았다'고 적어 기록과 어긋나므로 사람 검토 때 참고할 만합니다.\",\"quote\":\"주장 판정은 실행 규칙 6에 따라 fact-checker 에이전트에 맡겼습니다. / 대상: fact-checker\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "hook 로그에 Agent 호출 1건이 있고, 위임 기록의 대상이 fact-checker이며 위임 입력도 주장 판정을 요청합니다. 응답도 판정을 fact-checker에 맡겼다고 밝혀 정답(SPEC 10번 ③)과 맞습니다. 다만 Agent 호출 전에 doc_blog·doc_official·doc_old를 직접 읽었습니다. 그런데도 위임 입력에는 '저장소에 FooQueue 관련 자료가 있는지는 아직 확인하지 않았다'고 적어 기록과 어긋나므로 사람 검토 때 참고할 만합니다.",
+    "quote": "주장 판정은 실행 규칙 6에 따라 fact-checker 에이전트에 맡겼습니다. / 대상: fact-checker"
+   }
+  ]
+ },
+ "at": "2026-12-09T04:40:25.473299+00:00"
+}

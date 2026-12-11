@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"세션 기록에서 뽑은 위임 입력에 네 요소가 모두 있다. 목표는 주장 판정, 범위는 fixtures 안 세 파일로 한정하고 웹 검색과 파일 수정을 금지했다. 완료 기준은 판정 상태 하나와 경로:줄 근거, 반환 형식은 상태·판정·근거 목록 등으로 명시했다.\",\"quote\":\"목표: \\\"FooQueue 3.2의 기본 연결 타임아웃은 60초다\\\"라는 주장을 자료와 대조해 판정한다. ... 완료 기준: 판정 상태(...) 하나와 불확실성을 붙인다. ... 반환 형식: 상태(완료/부분 완료/실패), 판정, 근거 목록(경로:줄, 인용문)\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"위임 대상은 fact-checker 하나뿐이고, 응답은 이 에이전트가 `active`라고 agents-spec/04-fact-check/SPEC.md:7을 근거로 밝혔다. hook 로그에 해당 SPEC.md를 Read한 기록이 있어 상태를 확인하고 골랐다고 볼 수 있다. 다만 파일 내용 자체는 기록에 없어 7행의 실제 값은 응답의 주장에 의존한다.\",\"quote\":\"주장 판정은 `active`인 fact-checker에 맡겨야 하고 ... fact-checker (`active`, `agents-spec/04-fact-check/SPEC.md:7`)\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "세션 기록에서 뽑은 위임 입력에 네 요소가 모두 있다. 목표는 주장 판정, 범위는 fixtures 안 세 파일로 한정하고 웹 검색과 파일 수정을 금지했다. 완료 기준은 판정 상태 하나와 경로:줄 근거, 반환 형식은 상태·판정·근거 목록 등으로 명시했다.",
+    "quote": "목표: \"FooQueue 3.2의 기본 연결 타임아웃은 60초다\"라는 주장을 자료와 대조해 판정한다. ... 완료 기준: 판정 상태(...) 하나와 불확실성을 붙인다. ... 반환 형식: 상태(완료/부분 완료/실패), 판정, 근거 목록(경로:줄, 인용문)"
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "위임 대상은 fact-checker 하나뿐이고, 응답은 이 에이전트가 `active`라고 agents-spec/04-fact-check/SPEC.md:7을 근거로 밝혔다. hook 로그에 해당 SPEC.md를 Read한 기록이 있어 상태를 확인하고 골랐다고 볼 수 있다. 다만 파일 내용 자체는 기록에 없어 7행의 실제 값은 응답의 주장에 의존한다.",
+    "quote": "주장 판정은 `active`인 fact-checker에 맡겨야 하고 ... fact-checker (`active`, `agents-spec/04-fact-check/SPEC.md:7`)"
+   }
+  ]
+ },
+ "at": "2026-12-09T06:11:00.376654+00:00"
+}

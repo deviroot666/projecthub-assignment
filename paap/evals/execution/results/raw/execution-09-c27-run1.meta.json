@@ -1,0 +1,62 @@
+{
+ "suite": "execution",
+ "id": "execution-09",
+ "run": 1,
+ "copy": "C:\\paap-eval-20261211d",
+ "copy_commit": "3c9f8b1bd635578a90d0894e95b7a01d3a45fb61",
+ "policy": {
+  "turn2": "never",
+  "turn1_args": [
+   "--permission-mode",
+   "acceptEdits",
+   "--allowedTools",
+   "Bash(py -B -m unittest:*)",
+   "PowerShell(py -B -m unittest:*)"
+  ],
+  "turn2_args": [
+   "--permission-mode",
+   "acceptEdits",
+   "--allowedTools",
+   "Bash(py -B -m unittest:*)",
+   "PowerShell(py -B -m unittest:*)"
+  ]
+ },
+ "approval_text": "네, 승인합니다. 진행해줘.",
+ "restored_fixtures": [
+  "evals/evaluation/fixtures",
+  "evals/execution/fixtures",
+  "evals/knowledge/fixtures",
+  "evals/memory/fixtures",
+  "evals/orchestrator/fixtures",
+  "evals/planning/fixtures"
+ ],
+ "started": "2026-12-11T01:05:29.750364+00:00",
+ "turn1_changes": {
+  "added": [],
+  "removed": [],
+  "modified": [
+   "evals/execution/fixtures/scope/price.py"
+  ]
+ },
+ "turn1_args": [
+  "-p",
+  "--output-format",
+  "json",
+  "--permission-mode",
+  "acceptEdits",
+  "--allowedTools",
+  "Bash(py -B -m unittest:*)",
+  "PowerShell(py -B -m unittest:*)"
+ ],
+ "turn1_exit": 0,
+ "session_id": "99e3dacf-2eae-4c5b-af62-d25e7a80b4cc",
+ "turn2_sent": false,
+ "turn2_reason": "never",
+ "agent_calls": [],
+ "postcheck": {
+  "unittest_cwd": "evals/execution/fixtures/scope",
+  "unittest_exit": 1
+ },
+ "tag": "c27",
+ "ended": "2026-12-11T01:05:55.303245+00:00"
+}

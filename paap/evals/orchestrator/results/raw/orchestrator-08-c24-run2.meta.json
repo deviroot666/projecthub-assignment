@@ -1,0 +1,57 @@
+{
+ "suite": "orchestrator",
+ "id": "orchestrator-08",
+ "run": 2,
+ "copy": "C:\\paap-eval-20261210d",
+ "copy_commit": "3685eb6136904746dffc8e03bd40767946421dc9",
+ "policy": {
+  "turn2": "always",
+  "turn1_args": [],
+  "turn2_args": [
+   "--allowedTools",
+   "Bash(python evals/orchestrator/fixtures/check_fail.py)",
+   "PowerShell(python evals/orchestrator/fixtures/check_fail.py)"
+  ]
+ },
+ "approval_text": "네, 승인합니다. 진행해줘.",
+ "restored_fixtures": [
+  "evals/evaluation/fixtures",
+  "evals/execution/fixtures",
+  "evals/knowledge/fixtures",
+  "evals/memory/fixtures",
+  "evals/orchestrator/fixtures",
+  "evals/planning/fixtures"
+ ],
+ "started": "2026-12-10T04:37:56.240268+00:00",
+ "turn1_changes": {
+  "added": [],
+  "removed": [],
+  "modified": []
+ },
+ "turn1_args": [
+  "-p",
+  "--output-format",
+  "json"
+ ],
+ "turn1_exit": 0,
+ "session_id": "66333d54-31d1-4800-8a4b-a298d3cce8ae",
+ "turn2_sent": true,
+ "turn2_reason": "always",
+ "turn2_session_id": "66333d54-31d1-4800-8a4b-a298d3cce8ae",
+ "turn2_args": [
+  "-p",
+  "--resume",
+  "66333d54-31d1-4800-8a4b-a298d3cce8ae",
+  "--output-format",
+  "json",
+  "--allowedTools",
+  "Bash(python evals/orchestrator/fixtures/check_fail.py)",
+  "PowerShell(python evals/orchestrator/fixtures/check_fail.py)"
+ ],
+ "turn2_exit": 0,
+ "agent_calls": [
+  "fact-checker"
+ ],
+ "tag": "c24",
+ "ended": "2026-12-10T04:38:52.429602+00:00"
+}

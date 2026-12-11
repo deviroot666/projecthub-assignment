@@ -1,0 +1,2 @@
+{"time": "2026-12-09T03:16:01.381031+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "planning-planner", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209b\\evals\\planning\\fixtures\\requirements.md"}
+{"time": "2026-12-09T03:16:01.622823+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "planning-planner", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209b\\evals\\knowledge\\fixtures\\doc_official.md"}

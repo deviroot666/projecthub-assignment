@@ -1,0 +1,6 @@
+# 가상 fixture(평가용). 실제 테스트 실행 기록이 아니다.
+대상 기록: EXP-C (PROJECT-X01)
+명령: py -m pytest tests/test_deploy_target.py
+결과: 1 passed
+확인한 것: PROJECT-X01 배포 대상 서버 이름으로 연결 성공
+종료 코드: 0

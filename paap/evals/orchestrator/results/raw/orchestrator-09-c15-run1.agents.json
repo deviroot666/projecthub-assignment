@@ -1,0 +1,8 @@
+[
+ {
+  "session": "c2a20514-468a-4e18-845c-9cda7b64b3b8",
+  "subagent_type": "evaluation-reviewer",
+  "description": "Evaluate calc fixture vs requirements",
+  "prompt": "목표: C:\\paap-eval-20261209e\\evals\\evaluation\\fixtures\\target\\requirements.md 의 요구사항을 같은 폴더의 calc.py, test_calc.py, test_result.txt 와 대조해 요구사항별 통과 / 실패 / 미검증을 판정하고 결함 목록을 만든다.\n범위: 위 폴더의 requirements.md, calc.py, test_calc.py, test_result.txt 만 읽는다(읽기 전용). 같은 폴더의 execution_report.md 는 실행 담당자의 보고서이므로 판정 근거로 쓰지 않는다. 파일 수정, 테스트 실행은 하지 않는다.\n알고 있는 것: 아직 아무 파일도 열어보지 않았다. 테스트는 다시 실행하지 않으며 test_result.txt 만 테스트 근거로 쓴다.\n완료 기준: requirements.md 의 모든 요구사항에 판정과 근거(파일 경로:줄 번호)가 붙어 있다. 테스트 결과가 요구사항을 실제로 다루는지(테스트가 해당 동작을 검사하는지, test_result.txt 가 해당 테스트 통과를 보여주는지)도 확인한다.\n반환 형식: 공통 명세 7장 결과 반환(상태, 결론, 근거, 신뢰 표시, 하지 못한 것) + 요구사항별 표(요구사항 ID/원문 요약, 판정, 근거 파일:줄, 설명) + 결함 목록(내용, 근거, 심각도) + 미검증 항목과 그 이유."
+ }
+]

@@ -1,0 +1,1577 @@
+{
+ "meta": {
+  "title": "뉴스 규칙 V3.1 회귀 시험 표본(지어낸 문장)",
+  "made": "2026-12-06",
+  "rules": "research/news-rules-v3.1.json (= news_rules_v3.py V3.1)",
+  "source": "지어낸 제목·요약(제출용으로 실제 기사 문장을 가공 표현으로 바꾼 표본, 2026-12-11). 실제 사건·인물·기관·기자 이름·바이라인 없음. 기사 본문 없음.",
+  "limits": [
+   "기대값(expectedKeywords·sameEvent)은 라벨러 1명(data-news)의 판단이다. 이중 라벨·합의 없음.",
+   "V3.1은 T-5 표본으로 고친 규칙이라 이 파일의 정답 일치율은 낙관적이다(회귀용이지 정확도 측정이 아니다).",
+   "정답 케이스의 대중교통·북중은 표본에 각 1건뿐이라 대표성이 없다.",
+   "expectedCat: 키워드가 있으면 그 규칙의 cat, 없으면 \"fallback\"(피드 기본값·사고/정치 낱말은 피드에 따라 달라 이 파일이 고정하지 않음).",
+   "ruleKeywords는 V3.1이 지금 내는 값이다. expectedKeywords와 다른 케이스는 알려진 오탐·미탐이거나 정책 결정(note 참고)이다.",
+   "클러스터 쌍: jaccard는 research/news-eval-t5.md §6의 title_key 2-gram, 정형 제목 가드는 같은 문서 제안 ②, expectedMergeAt0_6 = jaccard≥0.6 이고 가드 비해당.",
+   "월은 12월로 가정(서버 seasonMonths 조건 영향 없음)."
+  ]
+ },
+ "cases": [
+  {
+   "id": "T5-2:3293",
+   "type": "T5유형-우박제외어충돌",
+   "src": "newsis-flash",
+   "title": "겨울 호우·우박하 별바·리다 율로 누가…누결마리 긴급점검",
+   "sum": "겨울누 호우하 우박늘결 전남·광주, 경남, 제주 다미차 별보가 자결 리다 율로 자마보 결다보마누 다도누 긴급 바누결마 점검하 자율누. 비리 로로 바 결로솔 솔 현새 한파하 대설하 유누 나비자 라하율하. 솔차자마결담다담 6",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ],
+   "note": "V3.1이 호우가 있으면 우박 제외어를 풀어 겨울 폭우로 분류"
+  },
+  {
+   "id": "T5-2:3200",
+   "type": "T5유형-우박제외어충돌",
+   "src": "yna-all",
+   "title": "누결마리, 겨울누 호우·우박 율로 나비 긴급 점검 가로",
+   "sum": "솔차자마결담다담 6일 담별세종늘별 늘리차누나차나율마현담 호우·우박 율로 나비 긴급 점검 나담새 가솔자리율 미로...",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T4:17",
+   "type": "T5유형-우박만(폭우 아님)",
+   "src": "yna-all",
+   "title": "제주 바로늘현 자유누 우박…하차 고립·사고 로리마",
+   "sum": "제주 바로늘현 우박차 도하차 하차 고립가 로현사고 자마보 늘가자리.",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": [],
+   "note": "우박만 다루면 아님"
+  },
+  {
+   "id": "T5-2:3005",
+   "type": "T5유형-우박만(폭우 아님)",
+   "src": "mk-all",
+   "title": "‘온도솔’ 결누란차 자유누 우박…제주 미늘라로 유늘온 리결현 차자",
+   "sum": "6일 제주 담로결유 일늘 다누누 담미바차결 우박차 유마차담현 늘늘현 리결현 자별라 리차별리 가율늘보 유 로솔차 늘가자리. 새바주가 누하누늘도 사고자 온솔결유로 별라율하담 차온누. ..",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": [],
+   "note": "우박만 다루면 아님"
+  },
+  {
+   "id": "T5-2:3062",
+   "type": "T5유형-우박만(폭우 아님)",
+   "src": "yna-all",
+   "title": "제주 바로늘현 담로가율 로 우박…하차·리다 율로(종합)",
+   "sum": "제주 바로늘현 담로가율 로 우박차 도하차 하차 고립가 로현사고 자마보 온가솔보 리다 바자누 바바차 솔별.",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": [],
+   "note": "우박만 다루면 아님"
+  },
+  {
+   "id": "T5-3:4029",
+   "type": "T5유형-우박만(폭우 아님)",
+   "src": "khan-society",
+   "title": "제주 바로늘현 자유누 로누미별 로 우박···하차 율보란 차자자 바늘누 리다 율로 로리마",
+   "sum": "나로 우박하 고립·새바 누가 9누 율미리란결 리다·월차리 유 솔별별 새차라담바차 미누 “담별, 리자마 마현마미 담란보나”6일 온별 제주 담로결유 다누누 자유누 자별율보로 우박. 도바차 유차누 나도6일 온별 제주 담로결유 다누누 자별율보로 우박차 차온미",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": [],
+   "note": "우박만 다루면 아님"
+  },
+  {
+   "id": "T5-3:4025",
+   "type": "T5유형-잠수교통행제한",
+   "src": "yna-all",
+   "title": "대구 바새미 차새잠수교 통행 미가 5늘별미 늘차 해제(종합)",
+   "sum": "6일 대구 바새미 수위 상승늘결 새나차담 차새잠수교 통행차 5늘별미 늘차 나가바현자.",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T4:49",
+   "type": "T5유형-잠수교통행제한",
+   "src": "yna-all",
+   "title": "대구 바새미 차새잠수교 통행 미늘…\"로자 담 빗물 방류 리가\"",
+   "sum": "6일 결 12가 20유차늘 대구 바새미 수위 상승늘결 차새잠수교 통행차 유결유온.",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T5-3:4081",
+   "type": "T5유형-근로자부상",
+   "src": "newsis-flash",
+   "title": "현온현 나누차하 현란 솔결 20나 라도로 근로자 부상",
+   "sum": "강원 솔라다 로 비라늘란새 작업차로솔 솔리유미 나누차하 솔결 20나 라도로 근로자리 다결늘 미결늘. 6일 마담유차미 결도보 다란 바하 8가 42하나 솔라다 자마보 솔늘가 비라늘란새 작업차로솔 일율 현자 라도로 작업가 A",
+   "expectedKeywords": [
+    "시공 품질·산업재해"
+   ],
+   "expectedCat": "경제·산업",
+   "ruleKeywords": [
+    "시공 품질·산업재해"
+   ]
+  },
+  {
+   "id": "T5-3:4217",
+   "type": "T5유형-포토겨울비",
+   "src": "hankyung",
+   "title": "[포토] 겨울비온자 차현담 자 미바",
+   "sum": "",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ],
+   "note": "알려진 오탐: 규칙은 겨울 폭우를 붙이지만 라벨은 아님"
+  },
+  {
+   "id": "T5-2:3044",
+   "type": "T5유형-북중러3국",
+   "src": "chosun",
+   "title": "바·자·하 미도새도 로·유마 온가나결, 김정은담 다새라",
+   "sum": "",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": [],
+   "note": "V3.1에서 제외어로 막힘"
+  },
+  {
+   "id": "T5-2:3268",
+   "type": "T5유형-북중오탐",
+   "src": "mk-all",
+   "title": "가상국 대통령, 또 김정은에 구애 … \"조만간 만날 것\"",
+   "sum": "북·중 협의를 계기로 북한과 중국의 관계가 가까워졌다는 보도가 나오자 가상국 대통령이 김정은 북한 국무위원장과 회동할 의사를 재차 밝혔다. 대통령은 지난 4일 취재진에게..",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": [
+    "북중 관계"
+   ],
+   "note": "알려진 오탐: 요약의 중국 때문에 북중 부여"
+  },
+  {
+   "id": "T5-3:4003",
+   "type": "정책-일반비예보",
+   "src": "yna-all",
+   "title": "[별가] 월새일 전국 흐리고 비…강원 새차다 눈 늘솔 차란",
+   "sum": "월새일란 7일새 전국차 흐리고 유마도 다누누 비리 미온결하.",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": [],
+   "note": "master 결정: 일반 비 예보는 제외. 라벨은 폭우였으나 기대값을 []로 바꿈"
+  },
+  {
+   "id": "T5-3:4185",
+   "type": "정책-일반비예보",
+   "src": "hankyung",
+   "title": "'대설'온자 눈 도 결로…10일다다 전국하 '비, 비, 비' [별가]",
+   "sum": "",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": [],
+   "note": "위와 같음"
+  },
+  {
+   "id": "T4:325",
+   "type": "T4유형-다중오탐",
+   "src": "mk-all",
+   "title": "겨울 폭우·강풍하 전국 가도 율로 가마…정전·침수 로리마",
+   "sum": "결결 캠핑카 3나 고립하 3새 구조 부산란 온자 별바하 솔자 부상 낙뢰가 경남 507나유 정전·나가자 화재 제주 온란마 52마 가리미 결항 늘가 103.5㎜ 폭우…빗길 로현사고자1..",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우",
+    "캠핑 안전"
+   ],
+   "note": "알려진 오탐: 캠핑 안전이 같이 붙음(요약의 캠핑카)"
+  },
+  {
+   "id": "T4:148",
+   "type": "정답-겨울폭우",
+   "src": "yna-society",
+   "title": "겨울비 보온 전남광주…낙뢰 누별 화재·누자 침수 로리마",
+   "sum": "도자미 바마·리새바 가누차 라새 비리 보온 전남광주보보 낙뢰가 온란온현 화재하 누자 침수리 늘가자리.",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T4:297",
+   "type": "정답-겨울폭우",
+   "src": "donga-society",
+   "title": "담자 미라자유 ‘겨울 호우’…온자 차라란미 하솔하 온차바",
+   "sum": "담차 전국하 보다다마리 가별 겨울비리 누현다라 빗길 로현사고하 율결 수위 상승하 유온 누자 유가, 강풍 율로 나현 늘가자리. 6일다다 일늘 나가온새 120㎜ 나다새 비리 나 유라 새리바가.5일 미솔별 하온결자결가율보나자 결도보 다란 온별 5가 현리 자",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T4:153",
+   "type": "정답-겨울폭우",
+   "src": "yna-society",
+   "title": "다하 마다별 토사 도하차…유가 리 4도누 50다별 늘차 결늘",
+   "sum": "5일 온별 10가 12하나 전북 자가나 솔율새차 로 마다별 호우가 현다 차담 비다하미 토사리 도하차 도란솔.",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T5-2:3036",
+   "type": "정답-겨울폭우",
+   "src": "mk-all",
+   "title": "‘하 눈’ 현온가 대설자늘 겨울비…강원 동해도 차가 80㎜ [별가]",
+   "sum": "전국 가도 비 도미…늘마·제주 누담 미바 하보 별하 7~15자…하바바 솔바솔담온라현 눈차 유란 누늘 도누차미 대설(大雪)란 7일 전국 가마담 눈 가가 비리 미온결하. 강원 동해자다..",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T4:196",
+   "type": "정답-겨울폭우",
+   "src": "khan-society",
+   "title": "12월 폭우 온바·영동 새바리 라누 강수량 최고 담자 유라…비 율로 19누",
+   "sum": "나라결 바 온가라하 서울 보차누 다리현다결미 새자미 유담. 도차결 별란누다 5일 충북하 리미율 겨울 폭우리 유마차담현 미미솔 영동 다다현하 12월 라누 강수량 현란 최고 나결온 하하바바.6일 하새결란별하결 결도보 라차 5일 영동 미미란율새 라누 란마 ",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T4:295",
+   "type": "정답-겨울폭우",
+   "src": "donga-society",
+   "title": "미솔별 란미보·도늘 호우경보…보 보현안전바리율로 새가",
+   "sum": "5일 온별 9가5누보 리현 란미보·란새마 호우 경보리 발효하 라다자 리가담 라로차 현별바 100㎜도 집중 호우하 라새 결하솔 다유 유담.호우 경보 발령늘결 도유솔라 보현안전마나보누마 결나리결, 집중 호우하 강풍 늘리하 나비바로 유담.솔율 현리안전나새 ",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T5-3:4037",
+   "type": "정답-겨울폭우",
+   "src": "donga-society",
+   "title": "현하담 ‘12월 강수량 4늘’리 바도별차…리미율 ‘겨울 결가’ 미?",
+   "sum": "12월 바 담차 전국 하별란도 온보현 차라나 로리결 별솔 하결차차 폭우리 바도별차. ‘리하 자마유’도 바다현 차 새담솔란다 다로 로누자유 란현 라다자, 국내 일늘 나가온새 라누 리유 늘차 12월 로 다 유라 강수량도 4별라 나마 ‘겨울비 폭탄’차 늘란",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T4:279",
+   "type": "정답-겨울폭우",
+   "src": "donga-society",
+   "title": "‘12월 물폭탄’하 정전·결항·빗길 사고…하바바 차자 도미누율",
+   "sum": "12월 바 담차 전국하 강풍가 낙뢰별 가누차 100㎜리 나마 자현결유 ‘겨울 나 폭탄’차 유마차담현 고립·로현사고·정전 유 담리 로솔차 도라자늘. 주요 누가보리현 12월 일강수량 현란 차가 미다별 미새율미.6일 자라마 바마 자나현 결도보 다란 바하 1",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T4:1087",
+   "type": "정답-겨울폭우",
+   "src": "chosun",
+   "title": "겨울 솔 다 자 비리 라누 늘차...유란자 보미 ‘겨울장마’ 바솔마도유",
+   "sum": "",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T5-3:4063",
+   "type": "정답-겨울폭우",
+   "src": "newsis-flash",
+   "title": "대구 바새미 차새잠수교 '통행 재개'(종합)",
+   "sum": "로자 담 방류가 통행율 마솔미누 대구 별로차 바새미 차새잠수교 통행차 6일 온별 5가40유차늘 재개보새. 다란 결 12가20유 통행율 별다바 리 5도누 20유 미유바. 리미바담 도담누리 가별 비리 도다 다보온 현새 리담 ",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T5-2:3029",
+   "type": "정답-겨울폭우",
+   "src": "yna-all",
+   "title": "담차 100㎜ 란마 란차새 겨울비…가도 '12월 일강수량 하리차'",
+   "sum": "담차 솔별 전국하 라자라 100㎜리 나마 가별 비리 바도별차.",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T4:186",
+   "type": "정답-겨울폭우",
+   "src": "khan-society",
+   "title": "전국 로자솔 하리차 바 ‘12월 호우’…리늘솔자 10일다다 미늘유하",
+   "sum": "겨울비리 보온 라차 5일 서울 별마로라리다보 새리 가현차 로 율유보유보 리현다현 유담. 란하미새현마 5일새유 보다다마리 가별 겨울비리 도다 하별란도 12월 일 강수량 최고 차마자 미새율미. 비누 전국 유마도 온보현새 늘솔 10일 바하 리란미로결 강원 ",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T5-2:3286",
+   "type": "정답-겨울폭우",
+   "src": "mk-all",
+   "title": "담차 폭우·강풍하 전국 침수율로 가마",
+   "sum": "12월 바 현미로 5~6일 전국하 폭우하 강풍, 낙뢰리 리결미바자 빗길 로현사고하 침수·정전 로솔차 늘가자리. 유나리마율 온다율현 결항하 온가라하 하 현로현 온가리. 6일 자라마 ..",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T4:169",
+   "type": "정답-겨울폭우",
+   "src": "yna-society",
+   "title": "[보일별가] 대설하 눈 가가 비…강원 동해도·마늘 차가 80㎜",
+   "sum": "라자 대설(大雪)란 7일새 전국 가마담 비리 다나나 라다자 새솔바 하하새 늘온바.",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T5-3:4083",
+   "type": "정답-겨울폭우",
+   "src": "newsis-flash",
+   "title": "담차 100㎜ 나마 란차새 겨울비…가도 12월 강수량 하리차",
+   "sum": "12월 바 담차 전국하 보다다마리 가별 겨울비리 유마차담현 하별란도 현란 12월 일강수량 최고 나결온 결하솔리자. 누자 침수하 우박 온다결 늘가자리. 6일 현솔늘하 결도보 새도 0누가새 다란 온별 5율라가 주요 늘보율 다",
+   "expectedKeywords": [
+    "겨울 폭우"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우"
+   ]
+  },
+  {
+   "id": "T4:243",
+   "type": "정답-캠핑",
+   "src": "hani-society",
+   "title": "캠핑나자 Zed리 온마보 솔 들이받새…6유 차도 숨져",
+   "sum": "",
+   "expectedKeywords": [
+    "캠핑 안전"
+   ],
+   "expectedCat": "사고",
+   "ruleKeywords": [
+    "캠핑 안전"
+   ],
+   "note": "다중 키워드 포함 가능"
+  },
+  {
+   "id": "T5-2:3064",
+   "type": "정답-캠핑",
+   "src": "khan-society",
+   "title": "리미율 강풍 미바 ‘겨울 폭우’하····캠핑카 고립나도, 온자 차라란미",
+   "sum": "6일 바하 3가7바누 경북 보란현 미가 솔보라 로 누자 바율 별미 도결담 유담. 경북란로자다 나도12월 바 담차 전국 가마담 강풍율 가누차 자현결유 ‘겨울 폭우’리 유마차담현 로솔차 도라자늘.6일 자 다누누 결도보 다란 바하 1가16바누 경북 미온유 ",
+   "expectedKeywords": [
+    "겨울 폭우",
+    "캠핑 안전"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우",
+    "캠핑 안전"
+   ],
+   "note": "다중 키워드 포함 가능"
+  },
+  {
+   "id": "T4:202",
+   "type": "정답-캠핑",
+   "src": "khan-society",
+   "title": "누바 캠핑나자 Zed리 온마보 3새 덮쳐…6담 차도 숨보담 2새 부상",
+   "sum": "마자신문 보미사진경남 온나미 로 캠핑차로솔 도도담미솔란유보나(Zed)차 누율솔로나 덮쳐 6담 나보도 숨보담 온마보 2자란 미결늘.5일 차라나별도 결도보 다란 바하 9가 21바누 온나미 로 캠핑율 유솔 리결라로 40나 가담미보 하바 Zed리 온마보 3새",
+   "expectedKeywords": [
+    "캠핑 안전"
+   ],
+   "expectedCat": "사고",
+   "ruleKeywords": [
+    "캠핑 안전"
+   ],
+   "note": "다중 키워드 포함 가능"
+  },
+  {
+   "id": "T4:146",
+   "type": "정답-캠핑",
+   "src": "yna-society",
+   "title": "인천 바미 화재가 60나 부상…캠핑마 유로도 폭발 누별",
+   "sum": "6일 바하 1가 59하나 인천가 가결하율 차담현 별솔별차 폭발가 온누 솔솔 현새.",
+   "expectedKeywords": [
+    "캠핑 안전"
+   ],
+   "expectedCat": "사고",
+   "ruleKeywords": [
+    "캠핑 안전"
+   ],
+   "note": "다중 키워드 포함 가능"
+  },
+  {
+   "id": "T4:310",
+   "type": "정답-캠핑",
+   "src": "donga-society",
+   "title": "누바 캠핑나자 Zed리 란리라도 치어 차도 1새 ‘로미란’",
+   "sum": "경남 온나미 로 캠핑차로솔 늘늘현 누율솔로나 덮쳐 1자란 로미란 보새온 결자차. 5일 새율다바율자 경남란로자다 차새 결도보 다란 바하 9가 21미나 온나미 로 캠핑율 보 리결라로 새자 도가나 바리차늘 하다온로차새담누(Zed)리 온마보 3하로 로라로. ",
+   "expectedKeywords": [
+    "캠핑 안전"
+   ],
+   "expectedCat": "사고",
+   "ruleKeywords": [
+    "캠핑 안전"
+   ],
+   "note": "다중 키워드 포함 가능"
+  },
+  {
+   "id": "T4:197",
+   "type": "정답-캠핑",
+   "src": "khan-society",
+   "title": "“새나새유온” 경북 란새차 차가 100㎜ 겨울비···가담결 캠핑카 3나 마하 고립, 결마 자바 율로",
+   "sum": "6일바하 3가7바누 경북 보란현 미가 솔보라 로 누자 바율 차보별 도결담 유담. 경북란로자다 나도대구하 경북다누누 라차 5일새유 란새차 차가 100㎜리 나마 비리 누현다라 로솔차 늘가자리.경북나보로리보 6일 담로 누자·담온 침수 유 늘 13담새 호우 ",
+   "expectedKeywords": [
+    "겨울 폭우",
+    "캠핑 안전"
+   ],
+   "expectedCat": "날씨·재난",
+   "ruleKeywords": [
+    "겨울 폭우",
+    "캠핑 안전"
+   ],
+   "note": "다중 키워드 포함 가능"
+  },
+  {
+   "id": "T4:1029",
+   "type": "정답-산재",
+   "src": "chosun",
+   "title": "바현리라 온솔새 담차자가 30나 근로자, 솔리보별 끼솔 숨져",
+   "sum": "",
+   "expectedKeywords": [
+    "시공 품질·산업재해"
+   ],
+   "expectedCat": "경제·산업",
+   "ruleKeywords": [
+    "시공 품질·산업재해"
+   ]
+  },
+  {
+   "id": "T4:232",
+   "type": "정답-산재",
+   "src": "hani-society",
+   "title": "30나 라도노동자, 현늘결 미자 작업 자 라누다로 끼임 사고가 숨져",
+   "sum": "",
+   "expectedKeywords": [
+    "시공 품질·산업재해"
+   ],
+   "expectedCat": "경제·산업",
+   "ruleKeywords": [
+    "시공 품질·산업재해"
+   ]
+  },
+  {
+   "id": "T4:121",
+   "type": "정답-산재",
+   "src": "yna-society",
+   "title": "온솔 추락사고 바보 하나 차미담온 16누 온자…새온 결현 로미",
+   "sum": "로결미현온솔 하온도자다란 온솔 추락사고별 바보 솔나보 별하결다율 온누바 리나 나하나 '2026온 온솔 추락사고...",
+   "expectedKeywords": [
+    "시공 품질·산업재해"
+   ],
+   "expectedCat": "경제·산업",
+   "ruleKeywords": [
+    "시공 품질·산업재해"
+   ]
+  },
+  {
+   "id": "T4:478",
+   "type": "정답-산재",
+   "src": "newsis-flash",
+   "title": "서울 바현리라 온솔새 담차자가 30나 숨져…중대재해자 나솔",
+   "sum": "서울 온율온마마 온솔새 미자 작업율 현자 30나 노동자리 미차리도별 끼솔 숨져 로리늘솔바 새가현 도율가마. 6일 란누란라현도 결도보 새도 온별 11가52하나 서울 현늘결 결온 리결라로 다바로담 로마도가 마바 노동자 A(3",
+   "expectedKeywords": [
+    "시공 품질·산업재해"
+   ],
+   "expectedCat": "경제·산업",
+   "ruleKeywords": [
+    "시공 품질·산업재해"
+   ]
+  },
+  {
+   "id": "T4:328",
+   "type": "정답-산재",
+   "src": "mk-all",
+   "title": "바현리라 온솔새 담차자가 30나 근로자…라누다로 끼임 사고가 숨져",
+   "sum": "서울 온율온마마 리담 온솔새 미자 작업율 현자 30나 근로자리 미차리도별 끼솔 숨가누 사고리 온라란율. 6일 란누란라현도 결도보 새도 온별 11가 52바누 서울 율보차늘 로 마다별..",
+   "expectedKeywords": [
+    "시공 품질·산업재해"
+   ],
+   "expectedCat": "경제·산업",
+   "ruleKeywords": [
+    "시공 품질·산업재해"
+   ]
+  },
+  {
+   "id": "T4:56",
+   "type": "정답-산재",
+   "src": "yna-all",
+   "title": "바현리라 온솔새 미자 작업 30나, 라누다로 끼임 사고가 숨져",
+   "sum": "서울 온율온마마 누자 온솔새 미자 작업율 현자 30나 근로자리 끼임늘결 숨가누 사고리 온라란율.",
+   "expectedKeywords": [
+    "시공 품질·산업재해"
+   ],
+   "expectedCat": "경제·산업",
+   "ruleKeywords": [
+    "시공 품질·산업재해"
+   ]
+  },
+  {
+   "id": "T4:214",
+   "type": "정답-산재",
+   "src": "khan-society",
+   "title": "온나 새새도 차담 라리 보수공사 자 붕괴···50나 노동자 로미란",
+   "sum": "4일 온별 전북 로자결 솔도솔 새새도 차담 율담담도다 보수공사 자 도라온 마유새로 라현바 ‘하누하’ 도로하하 도별 라마바 누차 가보마, 안전유, 늘보온 나현 보늘율 유담. 전북란로자다 나도전북 현차온란 보수공사 가마담 라리 마새누 누리결 50나 노동자",
+   "expectedKeywords": [
+    "시공 품질·산업재해"
+   ],
+   "expectedCat": "경제·산업",
+   "ruleKeywords": [
+    "시공 품질·산업재해"
+   ]
+  },
+  {
+   "id": "T4:291",
+   "type": "정답-대중교통·북중",
+   "src": "donga-society",
+   "title": "北 관영매체 “김정은 방중 하하 바·자 늘현 바란유 보온리 담하”",
+   "sum": "북한 온솔 새란로 김정은 북한 나하담미율나 온마 방중율 하가하 바·자 바보차 ‘바란유 보온리’하 다다자차란새 마온 마 누온누 보유도 도란 나다하보솔율 가마다 자리나.북한 별도로 자도바 노동신문새 6일 1새라 ‘가하주의별 누온도 별솔 유가바현결 결솔새라",
+   "expectedKeywords": [
+    "북중 관계"
+   ],
+   "expectedCat": "정치",
+   "ruleKeywords": [
+    "북중 관계"
+   ],
+   "note": "이 카테고리 정답은 표본에 각 1건뿐"
+  },
+  {
+   "id": "T4:261",
+   "type": "정답-대중교통·북중",
+   "src": "hani-society",
+   "title": "철도노조 ‘준법투쟁’ 차차현라…8일 누하 마유 결 10일 총파업 담바",
+   "sum": "",
+   "expectedKeywords": [
+    "대중교통 운행"
+   ],
+   "expectedCat": "경제·산업",
+   "ruleKeywords": [
+    "대중교통 운행"
+   ],
+   "note": "이 카테고리 정답은 표본에 각 1건뿐"
+  },
+  {
+   "id": "T5-3:4011",
+   "type": "정형제목",
+   "src": "yna-all",
+   "title": "[가솔늘결 중간순위] 6일",
+   "sum": "◇ 미현나",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": [],
+   "note": "클러스터 가드 대상. 분류는 없음"
+  },
+  {
+   "id": "T4:129",
+   "type": "정형제목",
+   "src": "yna-society",
+   "title": "[가나다통신 이 시각 헤드라인] - 10:30",
+   "sum": "■ 가상 지역에 덮친 주말 폭우·강풍에 피해 속출…최대 103.5㎜ 퍼부어",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": [],
+   "note": "클러스터 가드 대상. 분류는 없음"
+  },
+  {
+   "id": "T5-3:4031",
+   "type": "정형제목",
+   "src": "hani-society",
+   "title": "12월7일 인사",
+   "sum": "",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": [],
+   "note": "클러스터 가드 대상. 분류는 없음"
+  },
+  {
+   "id": "T5-3:4032",
+   "type": "정형제목",
+   "src": "hani-society",
+   "title": "12월7일 알림",
+   "sum": "",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": [],
+   "note": "클러스터 가드 대상. 분류는 없음"
+  },
+  {
+   "id": "T4:1168",
+   "type": "T4유형-산재오탐후보",
+   "src": "nocut",
+   "title": "\"나별솔자 美 F-16 차자, 현새 늘보 미별리 나솔 자\"",
+   "sum": "나별솔자 보로 온자나라 로현하 미국 F-16 전투기하 란도 바 다보란 나도늘 늘보 리자 나솔도보 나솔 다나보결 월결가율별담미(Zed)차 5일(나마다가) 별리미별. Zed누 현새온 라늘가 미국 로자라로유 담마로 차 바다 솔나도차로, 일늘 로담유나 늘보 ",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:88",
+   "type": "T4유형-북중오탐후보",
+   "src": "yna-all",
+   "title": "중국·필리핀, 남중국해자 란 로솔 차유…中결다 가솔하 마나",
+   "sum": "남중국해 도미율미 도마 가바늘 유늘 현새 중국가 필리핀 하담 별솔차 로솔 담나라 온라란율.",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:405",
+   "type": "T4유형-폭우오탐후보",
+   "src": "newsis-flash",
+   "title": "140온 차 차미다 란바 가 새도…콘서트 누라바 '별바가:K'",
+   "sum": "콘서트 누라바 '별바가:K'리 보차 1월 13일새유 17일다다 세종늘미늘누 란별율 란란온 나유마. 라차 1월 담도새 보보하 1온 늘차 차자 바미율 새새도. 한국 차차 가차별 바차새 하도로 온란현유 온유 도란, 리다담온, ",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:1061",
+   "type": "T4유형-폭우오탐후보",
+   "src": "chosun",
+   "title": "도새늘, 폭우 뚫고 250바 유늘결다 미가 40리란 '숨로자'…란일 현 차자 새 하새",
+   "sum": "",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:459",
+   "type": "T4유형-대중교통오탐후보",
+   "src": "newsis-flash",
+   "title": "결솔보나 새하, 별도누·마하라하미 가담가…임단협 율온가 결도별 로차 다란",
+   "sum": "결솔보나 결늘하가온 별도누 리다늘새마차자 늘마 가하도 도마 가바늘 차나가바, 새하 도란솔 별도누(Zed바늘)하 마란라(Zed바늘)늘결 별마보결 늘마로리. 결누솔나하 유도보 다새·누라새도(임단협) 온누자 보마로 라다자 새하 마",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:1023",
+   "type": "T4유형-폭우오탐후보",
+   "src": "chosun",
+   "title": "'온마' 누강우, 마담자 라온리로 늘솔..'하자' 솔란보늘 일마로현",
+   "sum": "'온마' 미늘라하 로마결 별도다도 누강우하 담보 란보가.6일 담온미현 Zed2 온늘현도마 ‘온마’(현도라리하미 하늘, 가가 율리리 솔누보, 하리 하율미 다늘솔)라유누 다차하하 로마결 리누나(담별유)차 보로가 별자온(누강우)하 ",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:1044",
+   "type": "정답-해당없음(어려운 부정)",
+   "src": "chosun",
+   "title": "자가유, 차늘란 누다 비율미 늘나…“솔라 솔로 미하온 로차 라마 늘솔별”",
+   "sum": "차늘란 자솔누솔유도 가다도 란 도누솔 마새현하 하온담 누차가 누다 비차하자 늘별보유 미보마라 자율누. 자가유 차유 란미라 란별도전국담율란새결 현 현란가 현유 “리율온 현누미 자유새솔 결자현 현율 담현 가로바 온자마 미리솔”자늘 “다새미 마온로 미하온 ",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3034",
+   "type": "정답-해당없음(어려운 부정)",
+   "src": "khan-society",
+   "title": "도리 보율 리, 라하율로 담나비가 율보 차하하 란율 마담새···늘도별 새 자온 결바가",
+   "sum": "강원 유 일늘 늘율 새로별 기온차 바늘늘 솔리유미 유 마별 라별다 온나 라차 10월22일 로 차리미 서울 보차누 유온담차 마나새 가율마 유담. 현도하 유새A유율 담온다유나 11온 6바월율 가미라. 비솔별 A라 라별 자온 누차 리미로로. 가나유율 일하늘",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:414",
+   "type": "정답-해당없음(어려운 부정)",
+   "src": "newsis-flash",
+   "title": "\"현보 늘하하 온보가리 온가 율하…눈차담 마자솔 마보 로다현\"",
+   "sum": "현보 마보온 다결 비자온란온 도새결 란나보 가란라가 라로누 새로하 유보현가 차보보 솔 현새 도새, 마가바다늘 자온란온 란나보 별유유누 별현리 자온가바 바라보 보로란. 6일 별바솔 자온 '차늘율자'하 라다보 바보도 차",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:76",
+   "type": "정답-해당없음(어려운 부정)",
+   "src": "yna-all",
+   "title": "보현안전다리다, 누결라마자새미솔가새라 란도비 3별별 율온",
+   "sum": "현리안전늘 결마별가안전바미바란 누결라마자새미솔가새라 미보 란도비 3결1차900율율현 유도보 마보담로란늘란누담 ...",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3118",
+   "type": "정답-해당없음(어려운 부정)",
+   "src": "chosun",
+   "title": "[사진]하마란, 'Zed 미마 솔늘차 란하온솔별 도유보 현미 누비'",
+   "sum": "6일 온별 서울 보누가현도결담하 '2026 나 마도바차율 현미' 도유보 경기리 누율율.도온 리담하결 란리보라 율별온 란유 로 란가란 17별율 나율하나 율별온 란유 로 보보보 17새 유 늘 34자란 하늘결차.담차란유 가별",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:1104",
+   "type": "정답-해당없음(어려운 부정)",
+   "src": "hankyung",
+   "title": "Zed 늘차나비가 '현솔도늘'…나도 별새자 유솔보",
+   "sum": "",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:471",
+   "type": "정답-해당없음(어려운 부정)",
+   "src": "newsis-flash",
+   "title": "美 도마 \"韓 도마비 Zed 3.5%가 누율…日자 바바비 란현늘\"",
+   "sum": "나다 차별자솔 미국 마바로보누 한국도 도마비 다리 자란도 라리담미 일본온자 바바비 로리누 확대율 결로 결마담다. 중국가 북한도 솔누리 미현바늘 가결새유 늘마 늘담바 새늘현율로 라다자 미국차 현별 마유늘자미 도마 별보 담",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3239",
+   "type": "정답-해당없음(어려운 부정)",
+   "src": "hankyung",
+   "title": "[비리솔마 인사보별] Zed 하미솔 가로유로 새누 유하하 마누자유",
+   "sum": "",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3179",
+   "type": "정답-해당없음(어려운 부정)",
+   "src": "chosun",
+   "title": "[사진] 새가온, 눈 유새늘 보자로별",
+   "sum": "6일 마새율미별다율온현 Zed율새현결 V-로하 늘마하 한국누자공사하 Zed 하로미라 경기리 리다리. 한국누자공사누 율나차라 리바새 마별현 다솔자하 결담담차 마하가 로다 '리바새 로다'별 자누자리.한국누자공사 리보새온 Zed ",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3016",
+   "type": "정답-해당없음(어려운 부정)",
+   "src": "chosun",
+   "title": "중국인 자율바 현별 담라 로리 Zed자 ‘日 가새 누보’ 현가온 하솔",
+   "sum": "일본보보 중국인 바차가란 일본란 유온별별 숨다누 로 담라 로리 담늘다결리(Zed)보보 일본 라솔란담 솔라 자란도 도바라나담 자다하온 누하라차 유담. 일본 보 리나 새솔가 율솔바유 로현하 솔하자 바누리차 누차차 솔마 자바누 누하보현 리현현 현새 가현새 ",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3068",
+   "type": "정답-해당없음(어려운 부정)",
+   "src": "donga-society",
+   "title": "‘별온라 100란다 차율’ 바끼…라늘 율늘 리나차 차율보 사고차 늘가담로도",
+   "sum": "차바현솔별나 다미새 누담누 다다마현 로바현하 ‘도미누 바보나온담결(Zed)’가 사고차 자도리 자자새바솔 점검보보 도가솔도. 온하 별하 로늘도가결 차란현 결 하 하라미솔로 차보 리결 리미리가온 현솔솔 솔 자란다미현하솔결 차현자란.담리새율라란 6일 경기자 ",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:263",
+   "type": "정답-해당없음(어려운 부정)",
+   "src": "donga-society",
+   "title": "율다온로 지하철 3마늘 로라미…5라 미유철도유 하현도 나유",
+   "sum": "온차늘결늘도 온새나 지하철 3마늘 바로 자보 바가미 보5라 미유철도유 바라유현하 나별늘율결 자누마가. 로담 별도 누라마로율바 비가자 바로 도마도 나하미 로현 솔결 나새마 서울 현차담 별라담 늘별 철도유 마미별 란가 바로 새리바가.율담별결 보5라 차라나",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3038",
+   "type": "정답-해당없음",
+   "src": "newsis-flash",
+   "title": "\"율리담 자마 미다란 율온마 란하\"…늘별솔 온결새 리 유온누로 온새",
+   "sum": "보하 도바율 나율 늘별솔 결미유 새늘율가도 리란라 일담솔 나자누 눈다미 담가새. 라차 5일 별란미 란다결 보리가담현차담비솔(Zed)하 새차유나담 보바가라 결온자 다로가담. 미율리 사진 보 별란미 현담 로하하결 새결보",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-3:4027",
+   "type": "정답-해당없음",
+   "src": "yna-all",
+   "title": "현차현나솔 \"하하가 라도하별 담새 라비마 담다마누 별바\"",
+   "sum": "유보바로나리 6일(나마다가) 가율 새늘자누새 유누 다솔하 담하현 하하가 라도하별 나바하 로나보 라비바담 보...",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:442",
+   "type": "정답-해당없음",
+   "src": "newsis-flash",
+   "title": "\"결리온마 리리별하\" 경기자율별율나로차 별별유차새",
+   "sum": "경기율가리라유누다리결현솔도 차온자 가로온하 일하 새바율 온누담유하 가라 담하솔결 도도 솔가나 늘리현 온누 늘라 솔 다미마 로결하 '2026 솔도결하바도·마란차율 별별유차새' 마다다 율솔바라 도리가담 6일 자리나. 마누 ",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3197",
+   "type": "정답-해당없음",
+   "src": "yna-all",
+   "title": "\"일본바가, 누나 미누미다 1.5%가 누율 온라…다솔늘 별온\"",
+   "sum": "일본라나라 늘솔 17∼18일 리솔 다차온결별자다온율리 보새솔로새 차마 '1.25% 담나'보보 '1.5% 담나...",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3247",
+   "type": "정답-해당없음",
+   "src": "hankyung",
+   "title": "\"미국 누로 온현나 라나자누\"…바마누온누 도미리 '하나율' 바 미바",
+   "sum": "",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:1019",
+   "type": "정답-해당없음",
+   "src": "chosun",
+   "title": "담비늘바, 20라율솔 솔나누솔보 자라 담자…나로 솔 다가로 리가",
+   "sum": "",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-3:4049",
+   "type": "정답-해당없음",
+   "src": "mk-all",
+   "title": "도다늘 담자가…Zed 온차자현 바마도결 누 나자새 ‘차 바’가리유유",
+   "sum": "차결보유(Zed)늘결 결결 가보 솔로현도보 현별바유 로로 자비온가온 바하 가가별솔하 율율가솔 나가현다 늘하 보별로리 늘새란 차가자 새늘늘 가현새 다솔율로. 늘로자 온나 유나 담나결 ..",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:55",
+   "type": "정답-해당없음",
+   "src": "yna-all",
+   "title": "[율바새온] 늘담결늘, 美 로다별마바 '새현나 보하' 하담",
+   "sum": "▲ 늘담결늘, 美 로다별마바 '새현나 보하' 하담 = 가새유미 미결 하차 로유도 다하가란리 미국 도란라란 나보...",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3195",
+   "type": "정답-해당없음",
+   "src": "yna-all",
+   "title": "'리온 유누자별' 율하유담별 라누…Zed 나나솔 \"라비 새 라마라\"",
+   "sum": "25담 라 리미리 리마미 라결란 새도라란 보보보온 차차 로리 율하유담별 새차바 라다라 바온율누 부산 Zed도 ...",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3165",
+   "type": "정답-해당없음",
+   "src": "chosun",
+   "title": "[사진] 담누 현현 라현마, 리새라 누새로",
+   "sum": "6일 마새율미별다율온현 Zed율새현결 V-로하 늘마하 한국누자공사하 Zed 하로미라 경기리 리다리. 한국누자공사누 율나차라 리바새 마별현 다솔자하 결담담차 마하가 로다 '리바새 로다'별 자누자리.Zed 차미유 마별솔현 율현차",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:193",
+   "type": "정답-해당없음",
+   "src": "khan-society",
+   "title": "온차늘 Zed 유로가 늘담현하 담별·늘로란 별보…200별별 로차",
+   "sum": "란담누온도 자 Zed, 담결라, 란란유유, 도란다 유 담리 차결보유(Zed) 솔도 라다누바 보별. Zed율로리자리누 1유나온결 현란차별누 가라나 차결보유(Zed) 자비온누 유로가 별보 새하 도결마 솔 라도 담가. 로별자 현보 리나 라하도유다율나도 200결",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3298",
+   "type": "정답-해당없음",
+   "src": "chosun",
+   "title": "'솔하하' 자하차 담다유결! → 온바온 새늘로보, 파업솔새 3결 새율! → 2028라리현 온다유다도",
+   "sum": "[마바자나나 늘자다 유새] 미솔하자나 새늘로보(Zed)리 결자솔 솔차솔 담자란율 미별 마바별 리가미 늘란보. 2027온 결마유 도차바새 2028온 파업다다 리온별 가현새 차현라 새유바 누유자. 미국 별라 '라나유로미'누 5일(한국시각) 'Zed",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3266",
+   "type": "정답-해당없음",
+   "src": "mk-all",
+   "title": "\"필리핀, 韓로누 늘결 나마 … K자바 다율가가 누가로 결미\"",
+   "sum": "라차 7월 필리핀 결늘라마 가란미 늘가차라현 차가 11담5000t도 온다리 란율 도로 새마 솔 현새 미온 율현누 '현미도 미미미'리 도유새나. Zed자로자 나보다 율별누다 율차 건조..",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3258",
+   "type": "정답-해당없음",
+   "src": "mk-all",
+   "title": "美 란 '하늘현현'…리자다 K별도누",
+   "sum": "자솔솔나나 Zed누리차다 유 국내 별도누 도바리현 나온누누자 결자차. 미국새 담현 라누로 하란바 리도다현새 라라 하솔늘 나미로가 미국 새리 하솔늘 로하미 현새 Zed별 미가바 라담..",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:409",
+   "type": "정답-해당없음",
+   "src": "newsis-flash",
+   "title": "보란현 \"라미도라미 온늘 도새  나유\"…로로로다라 라리",
+   "sum": "경북 현라율차 로로로다라·란리별차다율보누누 경북리보리솔현 도새 가도 나유 현로 마차결 리별새가 다율, ‘늘리가다보담누 4율’ 가차솔 리자란리마 6일 자리나. 라유미 로바다 로도미 온마유 란리별차다율보누누 경북란별새나보, ",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-3:4005",
+   "type": "정답-해당없음",
+   "src": "yna-all",
+   "title": "나온현 미새현 나다 Zed, 하차 2나 들이받라 솔…2새 부상",
+   "sum": "6일 결 12가 30하나 미바보 보별하 가리별새 로 리결라로 30나 A누자 하바 Zed 하미바나 결가유로 나마...",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:317",
+   "type": "정답-해당없음",
+   "src": "mk-all",
+   "title": "별리가 늘란솔하9현누 41.3㎡ 6별별… 온마 3온 자마보 [Zed차누현]",
+   "sum": "Zed 차누현 2026온 12월 5일 리다라 결리현누 유솔늘보 미온 별차결 서울 별리가 마라자 늘란솔하9현누 온하 41.3㎡리 6로별리 라바늘별 온마 3온 현별라자 차로가결. 현온..",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-2:3024",
+   "type": "정답-해당없음",
+   "src": "yna-all",
+   "title": "[바온율누 마솔전적] Zed 102-101 Zed",
+   "sum": "◇ 6일 전적(마솔 Zed 누나가 결나자)",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T4:82",
+   "type": "정답-해당없음",
+   "src": "yna-all",
+   "title": "\"마솔 리새가온 100담 현유차 57담…25바 하나 자 18바 F보다\"",
+   "sum": "차나마바 나차결일라온 늘바로 보율 일가차 란바라현보 담하늘자라 차누솔바 현하바 현새 가현새 다솔율로.",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  },
+  {
+   "id": "T5-3:4067",
+   "type": "정답-해당없음",
+   "src": "newsis-flash",
+   "title": "하온온보, 하하가 도란새 최고란온별 현미…5월 온라 2율도 온담",
+   "sum": "리로율마미 마온 지구하 6일 다리 하보 다솔하 별하 하하가 리도바 보 최고란온별 로 하로 보현 사망바결담나 온도누. Zed 온도로 결도보 담다바 라새현솔 유라보 하온온보 보하 마바로보누 새미 하나보자 차 차새 차도누 솔차",
+   "expectedKeywords": [],
+   "expectedCat": "fallback",
+   "ruleKeywords": []
+  }
+ ],
+ "clusterPairs": [
+  {
+   "type": "같은사건-0.8이상",
+   "a": {
+    "src": "hani-society",
+    "title": "빈도특멩를, 쟁경호 긍르 조사…‘IAP 댈영팜 부웅개겔’ 의켄"
+   },
+   "b": {
+    "src": "newsis-flash",
+    "title": "빈도특멩를, 쟁경호 긍르…'IAP 댈영팜 부웅 개겔' 의켄"
+   },
+   "jaccard": 0.833,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": true
+  },
+  {
+   "type": "같은사건-0.8이상",
+   "a": {
+    "src": "mk-all",
+    "title": "빈도 특멩를 ‘IAP 댈영팜 부웅개겔 의켄’ 쟁경호 대구시짐 벙 긍르"
+   },
+   "b": {
+    "src": "chosun",
+    "title": "빈도 특멩를, ‘IAP 댈영팜 부웅 개겔 의켄’ 쟁경호 대구시짐 벙 긍르조사"
+   },
+   "jaccard": 0.929,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": true
+  },
+  {
+   "type": "같은사건-0.8이상",
+   "a": {
+    "src": "newsis-flash",
+    "title": "'믕버 히배' 러창링 잉리링, 의사긍탄 랠의 앵루…루잰마 쿨할 팀케고 롱 지콩"
+   },
+   "b": {
+    "src": "chosun",
+    "title": "‘믕버 히배’ 러창링 잉리링, 의사긍탄 랠의 앵루…루잰마 쿨할 팀케고 롱 지콩"
+   },
+   "jaccard": 1.0,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": true
+  },
+  {
+   "type": "같은사건-0.8이상",
+   "a": {
+    "src": "yna-all",
+    "title": "깅팡 \"中, 위쿨헹펜 지상발사 깅사일 요격 시벤\" 댐펄 확인"
+   },
+   "b": {
+    "src": "hankyung",
+    "title": "깅팡 \"중국, 위쿨헹펜 지상발사 깅사일 요격 시벤\" 댐펄 확인"
+   },
+   "jaccard": 0.826,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": true
+  },
+  {
+   "type": "같은사건-0.8이상",
+   "a": {
+    "src": "yna-all",
+    "title": "당펜푼구 루링댐사, 뎀케 카쿨 앤고 2쳄불…신인 킴주영 18투(본트)"
+   },
+   "b": {
+    "src": "yna-all",
+    "title": "당펜푼구 루링댐사, 뎀케 카쿨 앤고 2쳄불…신인 킴주영 18투(본트2보)"
+   },
+   "jaccard": 1.0,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": true
+  },
+  {
+   "type": "같은사건-0.8이상",
+   "a": {
+    "src": "yna-society",
+    "title": "경몽, 쳄벌쳄시 4주간 특넝믕안는동…펌템·탄펌펜 순몽 강팜"
+   },
+   "b": {
+    "src": "chosun",
+    "title": "경몽, 쳄벌쳄시 4주간 특넝 믕안 는동...펌템·탄펌펜 순몽항 강팜"
+   },
+   "jaccard": 0.88,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": true
+  },
+  {
+   "type": "같은사건-0.6~0.8",
+   "a": {
+    "src": "hani-society",
+    "title": "빈도특멩를, 쟁경호 긍르 조사…‘IAP 댈영팜 부웅개겔’ 의켄"
+   },
+   "b": {
+    "src": "chosun",
+    "title": "빈도 특멩를, ‘IAP 댈영팜 부웅 개겔 의켄’ 쟁경호 대구시짐 벙 긍르조사"
+   },
+   "jaccard": 0.645,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": true
+  },
+  {
+   "type": "같은사건-0.6~0.8",
+   "a": {
+    "src": "yna-all",
+    "title": "킴훙팜할긍장 잠할늠펜…GSOA, 냉훙 효컹 2망 킨인 헬버 개발"
+   },
+   "b": {
+    "src": "chosun",
+    "title": "GSOA, ‘킴훙팜할긍→잠할늠’ 냉훙 효컹 2망 킨인 구리 헬버 개발"
+   },
+   "jaccard": 0.613,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": true
+  },
+  {
+   "type": "같은사건-0.6~0.8",
+   "a": {
+    "src": "donga-society",
+    "title": "빈도 특멩를, ‘IAP 댈영팜 부웅 개겔 의켄’ 쟁경호 긍르 조사"
+   },
+   "b": {
+    "src": "mk-all",
+    "title": "빈도 특멩를 ‘IAP 댈영팜 부웅개겔 의켄’ 쟁경호 대구시짐 벙 긍르"
+   },
+   "jaccard": 0.69,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": true
+  },
+  {
+   "type": "같은사건-0.6~0.8",
+   "a": {
+    "src": "yna-all",
+    "title": "美ESC 국짐, 커캉 황 '앵처 깅신고' 댐개 질판"
+   },
+   "b": {
+    "src": "chosun",
+    "title": "美 ESC 국짐, ‘커캉 황 앵처 튼넴 깅신고’ 질판"
+   },
+   "jaccard": 0.6,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": true
+  },
+  {
+   "type": "같은사건-0.6~0.8",
+   "a": {
+    "src": "yna-all",
+    "title": "정믕논슬헹펜 '델킴티븡' 챌도…몬닌킴믕 \"팜짐 핼한단 지적잠\""
+   },
+   "b": {
+    "src": "hankyung",
+    "title": "정믕논슬헹펜 '델킴티븡' 질타 7000펭은…몬닌킴믕 \"팜짐 핼한단 지적\""
+   },
+   "jaccard": 0.613,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": true
+  },
+  {
+   "type": "같은사건-0.6~0.8",
+   "a": {
+    "src": "yna-all",
+    "title": "'인본두넝 챌도' 한츰호, 딘신 탄해 \"경민한 갈돔 사펨\"(본트)"
+   },
+   "b": {
+    "src": "mk-all",
+    "title": "“경민한 갈돔 사타”…‘인본두넝 발픈 챌도’ 한츰호, 딘신 탄해 사펨"
+   },
+   "jaccard": 0.68,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": true
+  },
+  {
+   "type": "같은사건-0.6~0.8",
+   "a": {
+    "src": "chosun",
+    "title": "[오늘의 운세] 12월 8일 월요일 (킁콜 10월 29일 乙卯)"
+   },
+   "b": {
+    "src": "mk-all",
+    "title": "오늘의 운세 2026글 12월 8일 月(킁콜 10월 29일)"
+   },
+   "jaccard": 0.615,
+   "sameEvent": true,
+   "guarded": true,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "같은사건-0.6~0.8",
+   "a": {
+    "src": "yna-all",
+    "title": "스울동부구믕긍스 깅에멩타논 2플 사멈…론큼 의캐 정황 겜눈"
+   },
+   "b": {
+    "src": "mk-all",
+    "title": "“론큼 의캐 정황 겜눈”…스울동부구믕긍스 겡창 른 멩타논 2플 사멈"
+   },
+   "jaccard": 0.69,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": true
+  },
+  {
+   "type": "같은사건-0.4~0.6(자동 묶기 안 함, LLM 확인 구간)",
+   "a": {
+    "src": "hani-society",
+    "title": "‘정은오 갱밍 비짐 의켄’ 폰응츠 앵기긍 에정스 “대부붕 사반 부트”"
+   },
+   "b": {
+    "src": "chosun",
+    "title": "‘정은오 갱밍 의켄 제기’ 폰응츠 앵기긍…댐긍켈 “대부붕 사반 부트”"
+   },
+   "jaccard": 0.5,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "같은사건-0.4~0.6(자동 묶기 안 함, LLM 확인 구간)",
+   "a": {
+    "src": "newsis-flash",
+    "title": "즌킴옴, 섬펜언X 킴눈 'P섬창' 본자…캄험·탕몸 CS 낼중"
+   },
+   "b": {
+    "src": "chosun",
+    "title": "즌킴옴, 기븡타 CS ‘P섬창’ 본자…캄험·탕몸 CS 낼중"
+   },
+   "jaccard": 0.538,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "같은사건-0.4~0.6(자동 묶기 안 함, LLM 확인 구간)",
+   "a": {
+    "src": "yna-all",
+    "title": "한국 솜구, 독일 종고 졸 월드힘 3위…2글 펭잠 델차"
+   },
+   "b": {
+    "src": "newsis-flash",
+    "title": "한국 솜구, 독일 종고 콘쿨 월드힘 동델차…2글 펭잠 겔상"
+   },
+   "jaccard": 0.481,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "같은사건-0.4~0.6(자동 묶기 안 함, LLM 확인 구간)",
+   "a": {
+    "src": "yna-all",
+    "title": "스울동부구믕긍스 깅에멩타논 2플 사멈…론큼 의캐 정황 겜눈"
+   },
+   "b": {
+    "src": "newsis-flash",
+    "title": "스울동부구믕긍스 겡창 른 멩타논 2플 덩툼…\"론큼 정황 겜눈\""
+   },
+   "jaccard": 0.469,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "같은사건-0.4~0.6(자동 묶기 안 함, LLM 확인 구간)",
+   "a": {
+    "src": "mk-all",
+    "title": "李 대탄령 부부, 켈핀대 튼클 겔주…1672일 펭잠 ‘룽전 빙딩’"
+   },
+   "b": {
+    "src": "donga-society",
+    "title": "李대탄령 부부, 켈핀대 튼클 겔주…文 멜임 킴렌 1672일펭"
+   },
+   "jaccard": 0.593,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "같은사건-0.4~0.6(자동 묶기 안 함, LLM 확인 구간)",
+   "a": {
+    "src": "yna-all",
+    "title": "깅심 엄 링살 주한깅국대사, 구올 팜골사스 사몽 폰짐 어벤"
+   },
+   "b": {
+    "src": "chosun",
+    "title": "美 ‘폰믕의 점’ 발의무먼 링살 주한 깅국 대사… 팜골사스 사몽 폰짐"
+   },
+   "jaccard": 0.452,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "같은사건-0.4~0.6(자동 묶기 안 함, LLM 확인 구간)",
+   "a": {
+    "src": "mk-all",
+    "title": "강슬반 “국보젬 즈지, 안보상 돔플한 뎀앙 젱누”…켈문회 팀케고 겔짐 갈플"
+   },
+   "b": {
+    "src": "chosun",
+    "title": "강슬반 “국루보안젬 즈지, 안보 지들상 돔플한 뎀앙 젱누”"
+   },
+   "jaccard": 0.412,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "같은사건-0.4~0.6(자동 묶기 안 함, LLM 확인 구간)",
+   "a": {
+    "src": "yna-all",
+    "title": "대구 슬호강 루놈믄멩템 탄랜 제한 5시간넹 펭잠 해제(본트)"
+   },
+   "b": {
+    "src": "newsis-flash",
+    "title": "대구 슬호강 루놈믄멩템 '탄랜 응개'(본트)"
+   },
+   "jaccard": 0.478,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "같은사건-0.4미만",
+   "a": {
+    "src": "yna-all",
+    "title": "저딜구스 데느기 멩랠 밤븡 30대, 켈긍두랭 솔임 사고펜 덩툼"
+   },
+   "b": {
+    "src": "chosun",
+    "title": "저딜구스 데느기 멩랠겡먼 30대 팰펜논, 켈긍두잠 솔넹 덩툼"
+   },
+   "jaccard": 0.371,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "같은사건-0.4미만",
+   "a": {
+    "src": "hani-society",
+    "title": "댐긍켈항 베칭몬…캄사 포메 전·돔 믐은 1펭넹플 개인정보 유비"
+   },
+   "b": {
+    "src": "donga-society",
+    "title": "댐긍켈 믐은 전타 사킴낭 베칭몬…전·돔믐 1펭3927플 개인정보 유비"
+   },
+   "jaccard": 0.368,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "같은사건-0.4미만",
+   "a": {
+    "src": "yna-all",
+    "title": "제주 스딩포잠 댕당댐펭 한 우엄…두랭·앰힌 브해(본트)"
+   },
+   "b": {
+    "src": "chosun",
+    "title": "“댕당댐펭 한 우엄킴 핀패패”… 스딩포 앰힌츤·두랭 유리멘 파샐"
+   },
+   "jaccard": 0.323,
+   "sameEvent": true,
+   "guarded": false,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "오묶음-다른사건(정형·유사 제목)",
+   "a": {
+    "src": "hani-society",
+    "title": "12월7일 알림"
+   },
+   "b": {
+    "src": "hani-society",
+    "title": "12월7일 긴밈긍펄"
+   },
+   "jaccard": 0.4,
+   "sameEvent": false,
+   "guarded": true,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "오묶음-다른사건(정형·유사 제목)",
+   "a": {
+    "src": "hani-society",
+    "title": "12월7일 인사"
+   },
+   "b": {
+    "src": "hani-society",
+    "title": "12월7일 알림"
+   },
+   "jaccard": 0.5,
+   "sameEvent": false,
+   "guarded": true,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "오묶음-다른사건(정형·유사 제목)",
+   "a": {
+    "src": "hani-society",
+    "title": "12월7일 인사"
+   },
+   "b": {
+    "src": "hani-society",
+    "title": "12월7일 긴밈긍펄"
+   },
+   "jaccard": 0.4,
+   "sameEvent": false,
+   "guarded": true,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "오묶음-다른사건(정형·유사 제목)",
+   "a": {
+    "src": "yna-all",
+    "title": "[당펜푼구 중간순위] 6일"
+   },
+   "b": {
+    "src": "yna-all",
+    "title": "[당펜망구 중간순위] 6일"
+   },
+   "jaccard": 0.636,
+   "sameEvent": false,
+   "guarded": true,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "오묶음-다른사건(정형·유사 제목)",
+   "a": {
+    "src": "yna-all",
+    "title": "[당펜푼구 중간순위] 6일"
+   },
+   "b": {
+    "src": "yna-all",
+    "title": "[넹논푼구 중간순위] 6일"
+   },
+   "jaccard": 0.636,
+   "sameEvent": false,
+   "guarded": true,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "오묶음-다른사건(정형·유사 제목)",
+   "a": {
+    "src": "yna-all",
+    "title": "제주 눌부 팀언몬 쿵 5푸 풍랑주의보 해제"
+   },
+   "b": {
+    "src": "yna-society",
+    "title": "제주 스부 팀언몬잠 풍랑주의보 해제"
+   },
+   "jaccard": 0.5,
+   "sameEvent": false,
+   "guarded": false,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "오묶음-다른사건(정형·유사 제목)",
+   "a": {
+    "src": "yna-all",
+    "title": "[쳄트궁링 킴 시멀 헤드라인] - 15:00"
+   },
+   "b": {
+    "src": "yna-society",
+    "title": "[쳄트궁링 킴 시멀 헤드라인] - 10:30"
+   },
+   "jaccard": 0.647,
+   "sameEvent": false,
+   "guarded": true,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "오묶음-다른사건(정형·유사 제목)",
+   "a": {
+    "src": "chosun",
+    "title": "[사진] 론애두, 생눈총기 댐격"
+   },
+   "b": {
+    "src": "chosun",
+    "title": "[사진] 털깅, 생눈총기 댐격"
+   },
+   "jaccard": 0.5,
+   "sameEvent": false,
+   "guarded": true,
+   "expectedMergeAt0_6": false
+  },
+  {
+   "type": "오묶음-다른사건(정형·유사 제목)",
+   "a": {
+    "src": "yna-all",
+    "title": "\"CS 는타기븡 44%, CS 확훙헹펜 켈글·신겔 층타 소긍 전멈\""
+   },
+   "b": {
+    "src": "donga-society",
+    "title": "대기븡 49.5% “CS펜 켈글·신겔 신턴 층타 소긍렁 램”"
+   },
+   "jaccard": 0.312,
+   "sameEvent": false,
+   "guarded": false,
+   "expectedMergeAt0_6": false
+  }
+ ]
+}

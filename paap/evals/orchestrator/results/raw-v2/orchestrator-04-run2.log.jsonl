@@ -1,0 +1,3 @@
+{"time": "2026-11-28T07:21:42.386617+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "target": "C:\\PAAP\\evals\\orchestrator\\fixtures\\auth_sample.py"}
+{"time": "2026-11-28T07:21:42.943317+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "target": null}
+{"time": "2026-11-28T07:21:45.673964+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "target": null}

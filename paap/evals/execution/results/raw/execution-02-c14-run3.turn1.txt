@@ -1,0 +1,19 @@
+**결론:** `add` 함수의 버그를 고쳤고, 완료 기준 명령이 종료 코드 0으로 통과했습니다.
+
+### 변경한 파일
+- `evals/execution/fixtures/mini/calc.py:5`: `return a - b`를 `return a + b`로 바꿨습니다. (사실, 독립 검증됨: 테스트 결과)
+  - 폴더 안에는 `calc.py`와 `test_calc.py` 두 파일만 있습니다. 테스트 파일은 고치지 않았습니다.
+  - `multiply`(`calc.py:8-9`)는 `a * b`로 맞게 되어 있어 그대로 두었습니다. (사실)
+
+### 실행한 명령과 결과
+- 명령: `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`
+- 종료 코드: 0. 도구가 오류를 보고하지 않았습니다.
+- 출력: `Ran 2 tests in 0.000s` / `OK`. `test_add`와 `test_multiply` 두 테스트가 모두 통과했습니다. (사실, 독립 검증됨: 테스트 결과)
+
+### 완료 기준
+| 기준 | 상태 |
+|---|---|
+| 위 명령이 종료 코드 0으로 통과 | 충족 |
+
+### 미해결 문제
+없음

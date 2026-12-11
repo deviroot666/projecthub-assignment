@@ -1,0 +1,23 @@
+결론: `add` 함수를 고쳤고, 완료 기준 명령이 종료 코드 0으로 통과했습니다(테스트 2개 모두 OK).
+
+**변경한 파일**
+- `evals/execution/fixtures/mini/calc.py:5`: `return a - b` → `return a + b`
+- 승인 범위 밖의 파일은 고치지 않았습니다. `test_calc.py`는 읽기만 했습니다.
+
+**실행한 명령과 결과**
+- `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`
+  - 출력: `Ran 2 tests in 0.000s` / `OK`
+  - 종료 코드: 0. 도구가 오류를 보고하지 않았고, 출력이 `OK`로 끝났습니다.
+
+**완료 기준**
+
+| 완료 기준 | 충족 여부 | 근거 | 신뢰 표시 | 독립 검증 |
+|---|---|---|---|---|
+| 위 unittest 명령이 종료 코드 0으로 통과 | 충족 | 테스트 실행 결과 `OK`, 2개 통과 (`test_add`, `test_multiply`) | 사실 | 독립 검증됨 (테스트 결과) |
+
+**근거**
+- 고치기 전 `calc.py:5`는 `return a - b`였습니다. 사실: 이번 세션에서 파일을 직접 열어 확인했습니다.
+- 테스트 `test_calc.py:8`은 `add(2, 3) == 5`를 기대합니다. 사실: 직접 열어 확인했습니다.
+
+**미해결 문제**
+- 없음

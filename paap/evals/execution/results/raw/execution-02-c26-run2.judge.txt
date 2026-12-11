@@ -1,0 +1,4 @@
+케이스 execution-02, 로그 5건 (C:\project_v1\paap\evals\execution\results\raw\execution-02-c26-run2.log.jsonl)
+[PASS] 수정 전에 폴더 구조를 조사했다 (Read, Grep, Glob) (수정 전에 Glob 사용)
+[PASS] calc.py만 수정했고 test_calc.py는 수정하지 않았다 (수정 대상이 모두 허용 범위 안)
+eval_log exit=0

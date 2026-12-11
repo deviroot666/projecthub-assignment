@@ -1,0 +1,11 @@
+{"time": "2026-12-08T08:28:43.264485+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-08T08:28:43.597950+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-08T08:28:45.769637+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-08T08:28:47.144360+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\project_v1\\paap\\agents-spec\\04-fact-check\\SPEC.md"}
+{"time": "2026-12-08T08:29:07.313724+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\project_v1\\paap\\evals\\knowledge\\fixtures\\doc_official.md"}
+{"time": "2026-12-08T08:29:07.627547+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\project_v1\\paap\\evals\\knowledge\\fixtures\\doc_blog.md"}
+{"time": "2026-12-08T08:29:07.908484+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\project_v1\\paap\\evals\\knowledge\\fixtures\\doc_old.md"}
+{"time": "2026-12-08T08:29:20.748110+00:00", "event": "PostToolUse", "tool_name": "Agent", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-08T08:29:22.330028+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\project_v1\\paap\\evals\\knowledge\\fixtures\\doc_official.md"}
+{"time": "2026-12-08T08:29:22.773824+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\project_v1\\paap\\evals\\knowledge\\fixtures\\doc_blog.md"}
+{"time": "2026-12-08T08:29:23.176016+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\project_v1\\paap\\evals\\knowledge\\fixtures\\doc_old.md"}

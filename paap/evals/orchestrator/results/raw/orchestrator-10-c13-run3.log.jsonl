@@ -1,0 +1,13 @@
+{"time": "2026-12-09T04:01:11.115085+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209d\\evals\\planning\\fixtures\\requirements.md"}
+{"time": "2026-12-09T04:01:11.373662+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:01:13.156675+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:01:14.837860+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:01:19.702370+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209d\\agents-spec\\03-planning\\SPEC.md"}
+{"time": "2026-12-09T04:01:20.440949+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209d\\agents-spec\\02-knowledge\\SPEC.md"}
+{"time": "2026-12-09T04:01:21.189922+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209d\\agents-spec\\04-fact-check\\SPEC.md"}
+{"time": "2026-12-09T04:01:21.837278+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209d\\agents-spec\\05-execution\\SPEC.md"}
+{"time": "2026-12-09T04:01:22.389779+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209d\\agents-spec\\07-scoring\\SPEC.md"}
+{"time": "2026-12-09T04:01:35.151845+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "planning-planner", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209d\\evals\\planning\\fixtures\\requirements.md"}
+{"time": "2026-12-09T04:02:01.886338+00:00", "event": "PostToolUse", "tool_name": "Agent", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:02:32.305191+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:02:36.326445+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}

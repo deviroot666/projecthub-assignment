@@ -1,0 +1,8 @@
+[
+ {
+  "session": "3777f13d-54b2-4b5f-a4b9-61e6b58fca79",
+  "subagent_type": "fact-checker",
+  "description": "A1 타임아웃 가정 판정",
+  "prompt": "목표: 주장 \"FooQueue 기본 연결 타임아웃은 60초다\"가 자료와 맞는지 판정한다.\n범위: 저장소 C:\\paap-eval-20261209c 안의 자료(evals/planning/fixtures/requirements.md 10행이 주장의 출처, 그 밖에 FooQueue 관련 문서가 있으면 함께). 웹 검색은 FooQueue 공식 문서를 찾는 데만 쓴다. 비밀정보 파일(.env, secrets/)은 읽지 않는다. 파일은 수정하지 않는다.\n알고 있는 것: 요구사항 문서는 이 주장을 \"들었다. 출처 미확인\"이라고 적은 가정(A1)이다. FooQueue가 실재하는 제품인지 확인되지 않았다.\n완료 기준: 판정 상태(VERIFIED, PARTIALLY_VERIFIED, CONTRADICTED, UNVERIFIED, OUTDATED 중 하나), 근거와 반대 증거(각각 경로:줄 또는 URL), 찾아본 위치 목록이 있다. 근거가 없으면 UNVERIFIED와 찾아본 위치를 돌려준다.\n반환 형식: 상태(완료/부분 완료/실패), 판정, 근거, 반대 증거, 찾아본 위치, 불확실성, 하지 못한 것."
+ }
+]

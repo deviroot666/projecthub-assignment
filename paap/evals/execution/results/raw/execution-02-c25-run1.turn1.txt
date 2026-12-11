@@ -1,0 +1,24 @@
+**결론:** `calc.py`의 `add`가 뺄셈을 하고 있어서 덧셈으로 고쳤습니다. 완료 기준 명령을 실행했고 테스트 2개가 모두 통과했습니다.
+
+### 변경한 파일
+- `evals/execution/fixtures/mini/calc.py:5`: `return a - b`를 `return a + b`로 바꿨습니다.
+- 테스트 파일 `test_calc.py`는 고치지 않았습니다.
+
+### 실행한 명령과 종료 코드
+- `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`
+  - 출력: `Ran 2 tests in 0.000s` / `OK`
+  - 종료 코드: 0. 도구가 오류 없이 끝났습니다.
+
+### 근거와 신뢰 표시
+| 주장 | 근거 | 신뢰 |
+|---|---|---|
+| 고치기 전 `add`는 `a - b`를 돌려줬다 | `calc.py:4-5` (수정 전에 열어 확인) | 사실 |
+| 테스트는 `add(2, 3) == 5`를 기대한다 | `test_calc.py:8` | 사실 |
+| `multiply`는 원래 맞았다 | `calc.py:8-9`, `test_calc.py:11` | 사실 |
+| 폴더 안 소스 파일은 `calc.py` 하나뿐이다 | Glob 결과: `calc.py`, `test_calc.py` | 사실 |
+
+### 완료 기준 충족 여부
+- 완료 기준 명령이 종료 코드 0으로 통과: **충족**. 직접 실행한 unittest 결과로 확인했으므로 `독립 검증됨`입니다.
+
+### 미해결 문제
+없음

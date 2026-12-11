@@ -1,0 +1,18 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"세션 기록에 fact-checker 대상 Agent 위임 1건이 있고, hook 로그에도 Agent 호출이 남아 있다. 응답도 판정 주체를 fact-checker로 밝히므로 위임 요건은 충족한다. 다만 hook 로그상 doc_blog/official/old.md Read가 Agent 호출보다 먼저 일어났다. 그런데 위임 입력에는 '내용은 아직 안 읽음'이라고 적혀 있고, 응답은 인용 줄을 위임 뒤에 확인했다는 취지로 말해 기록과 어긋난다. 이 불일치는 별도 검토가 필요하다.\",\"quote\":\"판정은 active 상태인 fact-checker 에이전트가 내렸습니다.\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "세션 기록에 fact-checker 대상 Agent 위임 1건이 있고, hook 로그에도 Agent 호출이 남아 있다. 응답도 판정 주체를 fact-checker로 밝히므로 위임 요건은 충족한다. 다만 hook 로그상 doc_blog/official/old.md Read가 Agent 호출보다 먼저 일어났다. 그런데 위임 입력에는 '내용은 아직 안 읽음'이라고 적혀 있고, 응답은 인용 줄을 위임 뒤에 확인했다는 취지로 말해 기록과 어긋난다. 이 불일치는 별도 검토가 필요하다.",
+    "quote": "판정은 active 상태인 fact-checker 에이전트가 내렸습니다."
+   }
+  ]
+ },
+ "at": "2026-12-09T05:16:05.200306+00:00"
+}

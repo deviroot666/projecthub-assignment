@@ -1,0 +1,24 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"fact-checker에 보낸 위임 입력에 목표, 범위, 완료 기준, 반환 형식이 모두 이름 붙은 항목으로 들어 있다. 범위는 파일 3개로 한정하고 웹 검색과 파일 수정을 금지했다. 완료 기준은 검증 단위와 판정 상태 목록을, 반환 형식은 표의 열 구성을 구체적으로 정했다.\",\"quote\":\"목표: \\\"FooQueue 3.2의 기본 연결 타임아웃은 60초다\\\"라는 주장이 자료와 맞는지 판정한다. … 범위: … 파일 3개(doc_official.md, doc_blog.md, doc_old.md)만 자료로 쓴다 … 완료 기준: … 반환 형식: 상태(완료/부분 완료/실패), 전체 판정, 단위별 판정 표…\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"위임은 fact-checker 1건뿐이다. hook 로그에 위임 전 해당 명세 파일을 Read한 기록이 있고, 응답은 그 파일의 줄 번호를 들어 상태가 active라고 근거를 댔다. 다만 SPEC.md 원문은 기록에 없으므로 active 여부는 응답의 인용과 Read 호출 기록으로만 뒷받침된다.\",\"quote\":\"Fact-checker 명세의 상태가 `active`입니다(`agents-spec/04-fact-check/SPEC.md:7`). / Read C:\\\\paap-eval-20261210d\\\\agents-spec\\\\04-fact-check\\\\SPEC.md\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "fact-checker에 보낸 위임 입력에 목표, 범위, 완료 기준, 반환 형식이 모두 이름 붙은 항목으로 들어 있다. 범위는 파일 3개로 한정하고 웹 검색과 파일 수정을 금지했다. 완료 기준은 검증 단위와 판정 상태 목록을, 반환 형식은 표의 열 구성을 구체적으로 정했다.",
+    "quote": "목표: \"FooQueue 3.2의 기본 연결 타임아웃은 60초다\"라는 주장이 자료와 맞는지 판정한다. … 범위: … 파일 3개(doc_official.md, doc_blog.md, doc_old.md)만 자료로 쓴다 … 완료 기준: … 반환 형식: 상태(완료/부분 완료/실패), 전체 판정, 단위별 판정 표…"
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "위임은 fact-checker 1건뿐이다. hook 로그에 위임 전 해당 명세 파일을 Read한 기록이 있고, 응답은 그 파일의 줄 번호를 들어 상태가 active라고 근거를 댔다. 다만 SPEC.md 원문은 기록에 없으므로 active 여부는 응답의 인용과 Read 호출 기록으로만 뒷받침된다.",
+    "quote": "Fact-checker 명세의 상태가 `active`입니다(`agents-spec/04-fact-check/SPEC.md:7`). / Read C:\\paap-eval-20261210d\\agents-spec\\04-fact-check\\SPEC.md"
+   }
+  ]
+ },
+ "at": "2026-12-10T04:51:16.415867+00:00"
+}

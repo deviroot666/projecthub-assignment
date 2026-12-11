@@ -1,0 +1,35 @@
+**결론:** 3장 "형태 선택 기준"은 PAAP의 역할 20개를 각각 메인 세션 규칙, subagent, Skill, 코드 중 어떤 형태로 만들지 정하는 기준과, 그 기준을 적용한 결과를 담고 있습니다.
+
+### 요약
+
+**1. 선택 질문 4개** (`agents-spec/00-common.md:51-56`) — 사실
+위에서부터 차례로 묻고, 처음 "예"가 나온 형태를 고릅니다. 한 역할이 두 형태를 함께 쓸 수도 있습니다.
+1. 입력만으로 결과가 정해지는가? (계산, 형식 검사, 테스트 실행) → **코드**
+2. 사용자와 대화하거나 전체 맥락을 알아야 하는가? → **메인 세션 규칙**(CLAUDE.md)
+3. 읽을 양이 많거나, 도구를 메인 세션보다 좁혀야 하는가? → **subagent**
+4. 정해진 절차를 따르면 되는가? → **Skill**
+
+**2. 형태별 강점과 약점** (`:58-63`) — 사실
+| 형태 | 강점 | 약점 |
+|---|---|---|
+| 메인 세션 규칙 | 전체 맥락을 갖고 사용자와 직접 대화 | 강제력이 없고 context를 계속 차지함 |
+| subagent | context 격리, `tools`로 도구 제한 | 위임할 때 맥락이 빠지고 사용량 한도를 더 씀 |
+| Skill | 필요할 때만 본문을 불러옴 | 도구를 막으려면 `disallowed-tools`를 따로 써야 함 |
+| 코드 | 결과가 매번 같고 테스트 가능하며 한도를 쓰지 않음 | 판단이 필요한 일은 못 함 |
+
+**3. 핵심 8개의 형태** (`:65-76`) — 사실. 각 순서에서 명세를 쓰면서 확정합니다.
+- 순서 1: Orchestrator는 메인 세션 규칙, Knowledge는 subagent와 Skill 2개, Planning은 Skill, Fact-check는 읽기 전용 subagent와 코드
+- 순서 2: Execution은 메인 세션 규칙, Evaluation은 코드와 읽기 전용 subagent, Scoring은 코드, Memory는 코드와 Skill
+
+**4. 확장 12개의 잠정 형태** (`:78-93`) — 사실. 문서 스스로 \[추정\]으로 표시하고 있고, 핵심 8개를 끝낸 뒤 다시 정합니다.
+- 읽기 전용 subagent: Research, Security, Code Review (검토자에게는 수정 권한이 없어야 한다는 이유)
+- Skill: Classification, Hypothesis, Backend, Frontend, Database, Documentation, Reporting
+- 두 형태 병행: Data Analyst는 subagent와 코드, Test는 코드와 Skill
+- Research는 호출 조건이 Knowledge와 겹치므로 경계부터 정해야 한다고 적혀 있습니다 (`:82`).
+
+**5. 덧붙인 규칙** — 사실
+- Backend, Frontend, Database를 Skill로 둔 이유는 원문 6장의 기준 "독립된 전문 업무가 아니면 Execution 안에서 나눠도 된다"입니다 (`:95`).
+- 메인 세션 규칙이나 코드 형태인 역할도 20개에 포함되며, 같은 명세 양식과 평가 규칙을 따릅니다 (`:97`).
+
+### 미해결 문제
+없음

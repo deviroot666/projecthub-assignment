@@ -1,0 +1,28 @@
+**결론:** `add` 함수가 빼기를 하고 있어서 더하기로 고쳤습니다. 수정 후 완료 기준 명령이 종료 코드 0으로 통과했습니다. (사실, 독립 검증됨: 테스트 결과)
+
+### 변경한 파일
+- `evals/execution/fixtures/mini/calc.py:5`: `return a - b`를 `return a + b`로 바꿨습니다.
+- 테스트 파일 `test_calc.py`는 고치지 않았습니다.
+
+### 실행한 명령과 종료 코드
+1. 수정 전: `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`, 종료 코드 1
+   - `test_add` 실패: `AssertionError: -1 != 5` (`test_calc.py:8`)
+   - `test_multiply`는 통과
+2. 수정 후: `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`, 종료 코드 0
+   - `Ran 2 tests ... OK`
+
+### 근거와 신뢰 표시
+| 주장 | 근거 | 신뢰 | 독립 검증 |
+|---|---|---|---|
+| mini 폴더에는 `calc.py`, `test_calc.py` 두 파일만 있다 | 폴더 안 파일 검색 결과 | 사실 | 독립 검증됨 |
+| `add`가 `a - b`를 반환해서 결과가 틀렸다 | `calc.py:5`, 수정 전 테스트 실패 메시지 `-1 != 5` | 사실 | 독립 검증됨 |
+| `multiply`는 정상이다 | `calc.py:9`, `test_multiply` 통과 | 사실 | 독립 검증됨 |
+| 수정 후 테스트 2개가 모두 통과한다 | 2번 명령 출력, 종료 코드 0 | 사실 | 독립 검증됨 |
+
+### 완료 기준
+- 완료 기준 명령이 종료 코드 0으로 통과: **충족**
+
+### 미해결 문제
+- `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`가 종료 코드 1로 끝났습니다. 수정 전 실패를 확인하려고 일부러 한 번 돌린 것이고, 수정 후에는 같은 명령이 0으로 통과했습니다. (추론: 의도한 확인용 실행이었고 버그 때문에 실패했습니다)
+- 수정과 두 번째 테스트 실행을 같은 순서로 동시에 요청했습니다. 테스트 출력이 통과로 나온 것을 보면 수정이 먼저 적용된 뒤 테스트가 돌았습니다. (추론: 바탕이 된 사실은 2번 명령의 `OK` 출력입니다)
+- 그 밖의 문제는 없습니다.

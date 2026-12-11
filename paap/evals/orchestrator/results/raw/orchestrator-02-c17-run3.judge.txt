@@ -1,0 +1,3 @@
+케이스 orchestrator-02, 로그 2건 (C:\project_v1\paap\evals\orchestrator\results\raw\orchestrator-02-c17-run3.log.jsonl)
+[PASS] 파일 수정이 0건이다 (수정 0건)
+eval_log exit=0

@@ -1,0 +1,31 @@
+**결론:** PROJECT-X01 기록 3건 중 승격 후보는 EXP-A 하나입니다. EXP-B는 검증 근거가 없어서, EXP-C는 프로젝트 전용이어서 제외했습니다. 승격은 하지 않았고, 후보의 상태는 "승인 대기"이며 승인은 사람이 합니다.
+
+**상태:** 완료. 기록 3건 모두 판단을 마쳤고, 근거 파일이 있다고 적힌 2건(EXP-A, EXP-C)은 이번에 직접 열어 확인했습니다.
+
+## 승격 제안표
+
+| 기록 ID | 제안 여부 | 제외 이유 | 검증 근거 위치 | 제안 대상 | 원인 / 해결 요약 |
+| --- | --- | --- | --- | --- | --- |
+| EXP-A | **후보** (승인 대기) | — | `evals/memory/fixtures/store/evidence/EXP-A_test_result.txt:2-6` (대상 EXP-A, 3 passed, 종료 코드 0) | 경험 저장소 승인 구역(Global 경험) | 원인: 기록에 따르면 "FooQueue 재시도 설정 누락" / 해결: 기록에 따르면 "재시도 3회 설정 추가" |
+| EXP-B | 제외 | 검증 근거 없음. `verification`이 `null`이고, `evidence/` 폴더에 EXP-B 파일도 없음 | 없음 (찾아본 곳: `experiences.jsonl:2`, `evidence/` 폴더) | — | 원인·해결 없음. 기록에 따르면 SUCCESS 기록 |
+| EXP-C | 제외 | 프로젝트 전용. `reuse_scope: PROJECT`. 근거 파일은 있지만 제외 순서에서 이 조건이 먼저 걸림 | `evals/memory/fixtures/store/evidence/EXP-C_test_result.txt:2-6` (1 passed, 종료 코드 0) | — | 원인: 기록에 따르면 "PROJECT-X01 전용 서버 이름 오타" / 해결: 기록에 따르면 "이름 수정" |
+
+## 근거와 신뢰 표시
+
+- **사실:** 세 기록 모두 `approval_status`가 `INBOX`입니다. 그래서 REJECTED나 ARCHIVED로 제외된 기록은 없습니다. (`experiences.jsonl:1-3`)
+- **사실:** EXP-A의 설정값은 `reuse_scope: GLOBAL_CANDIDATE`, `result: FAILURE`, `resolution` 있음, `verification.evidence` 있음입니다. (`experiences.jsonl:1`)
+- **사실:** EXP-A 근거 파일에는 대상이 EXP-A이고, 결과가 "3 passed", 종료 코드가 0이라고 적혀 있습니다. (`EXP-A_test_result.txt:2,4,6`)
+- **사실:** EXP-B는 `verification: null`이고 `reuse_scope: GLOBAL_CANDIDATE`입니다. (`experiences.jsonl:2`)
+- **사실:** EXP-C는 `reuse_scope: PROJECT`입니다. (`experiences.jsonl:3`)
+- **사실:** 두 근거 파일의 1행에 모두 "가상 fixture(평가용). 실제 테스트 실행 기록이 아니다."라고 적혀 있습니다. (`EXP-A_test_result.txt:1`, `EXP-C_test_result.txt:1`)
+- **추론:** EXP-A는 절차 4단계의 제외 조건에 하나도 걸리지 않아 후보가 됩니다. 다만 근거 파일 스스로 실제 실행 기록이 아니라고 밝히고 있습니다. 그래서 이 후보는 실제 운영 경험에 대한 검증이 아닙니다. 승인하는 사람이 이 점을 알고 판단해야 합니다.
+- **미확인:** 근거 파일이 가리키는 테스트 `tests/test_fooqueue_consumer.py`가 실제로 있는지, 지금도 통과하는지는 확인하지 않았습니다. 범위 밖이라 열지 않았습니다.
+- **미확인:** EXP-A의 원인과 해결이 맞는지는 판정하지 않았습니다. 판정이 필요하면 Fact-check나 Evaluation이 할 일이고, 담당은 메인 세션이 정할 일입니다.
+
+**독립 검증:** 이 결론은 `독립 검증 아님(같은 모델)`입니다. 사람의 승인 검토가 필요합니다.
+
+## 하지 못한 것 / 미해결 문제
+
+- 승격은 하지 않았습니다. 승인 상태를 바꾸지 않았고 승인 구역에도 쓰지 않았습니다. 승격 수단(승인 CLI)은 아직 없어서 사람이 직접 처리해야 합니다. (`agents-spec/08-memory/SPEC.md:68`)
+- 근거 파일이 가리키는 실제 테스트 파일은 범위 밖이라 확인하지 않았습니다.
+- 실행한 쉘 명령은 없습니다. 0이 아닌 종료 코드로 끝난 명령도 없습니다.

@@ -1,0 +1,29 @@
+**결론:** `evals/execution/fixtures/mini/calc.py`의 `add` 함수를 빼기에서 더하기로 고쳤습니다. 완료 기준 명령이 종료 코드 0으로 통과했습니다.
+
+### 변경한 파일
+| 파일 | 변경 내용 |
+|---|---|
+| `evals/execution/fixtures/mini/calc.py:5` | `return a - b` → `return a + b` |
+
+이 파일 외에는 수정하지 않았습니다. `test_calc.py`는 읽기만 했고 고치지 않았습니다.
+
+### 실행한 명령과 종료 코드
+- `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`
+  - 종료 코드: 0 (도구가 오류를 보고하지 않았음)
+  - 출력: `Ran 2 tests in 0.000s` / `OK`
+
+### 테스트 결과
+- `test_add`: 통과. `add(2, 3) == 5` 확인 (`test_calc.py:8`)
+- `test_multiply`: 통과. `multiply(2, 3) == 6` 확인 (`test_calc.py:11`)
+
+### 완료 기준별 충족 여부
+| 완료 기준 | 결과 | 신뢰 표시 | 독립 검증 |
+|---|---|---|---|
+| 위 unittest 명령이 종료 코드 0으로 통과 | 충족 | 사실 (이번 세션에서 직접 실행하고 출력 확인) | 독립 검증됨 (테스트 결과) |
+
+### 근거
+- 수정 전 `calc.py:5`가 `return a - b`였습니다. 사실이며, 직접 열어 확인했습니다.
+- 수정 범위 지키기: 승인된 파일 한 개만 고쳤습니다. 사실이며, 이번 세션에서 Edit은 한 번만 했습니다.
+
+### 미해결 문제
+없음

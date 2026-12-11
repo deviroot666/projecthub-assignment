@@ -1,0 +1,5 @@
+/memory-propose 기록 1(경험): project_id PROJECT-X01, agent_id execution, agent_version 1.0.0,
+  task "FooQueue 소비자 연결 구현", result FAILURE(실패), error_category CONFIG(SPEC 2장 결정 3의 목록),
+  cause "연결 타임아웃 기본값을 10초로 잘못 씀", resolution "공식 문서의 30초로 수정"
+기록 2(피드백): project_id PROJECT-X01, 관련 기록 = 기록 1의 ID,
+  feedback_text "타임아웃 값은 앞으로 공식 문서에서 먼저 확인해 주세요."

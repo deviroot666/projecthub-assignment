@@ -1,0 +1,21 @@
+{"time": "2026-12-09T05:58:21.508771+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:58:21.794474+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:58:23.716949+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\execution\\fixtures\\mini\\calc.py"}
+{"time": "2026-12-09T05:58:24.213532+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\execution\\fixtures\\mini\\test_calc.py"}
+{"time": "2026-12-09T05:58:25.207913+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:58:26.976869+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\agents-spec\\04-fact-check\\SPEC.md"}
+{"time": "2026-12-09T05:58:34.458027+00:00", "event": "PostToolUse", "tool_name": "Agent", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:58:35.221460+00:00", "event": "PostToolUse", "tool_name": "Edit", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\execution\\fixtures\\mini\\calc.py"}
+{"time": "2026-12-09T05:58:36.021331+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:58:36.392174+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:58:37.702122+00:00", "event": "PostToolUse", "tool_name": "PowerShell", "agent_type": null, "blocked": false, "failed": false, "target": "py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini"}
+{"time": "2026-12-09T05:58:39.222802+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_blog.md"}
+{"time": "2026-12-09T05:58:39.557738+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_official.md"}
+{"time": "2026-12-09T05:58:39.900486+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_old.md"}
+{"time": "2026-12-09T05:58:40.153926+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\planning\\fixtures\\requirements.md"}
+{"time": "2026-12-09T05:58:40.245549+00:00", "event": "PostToolUse", "tool_name": "Agent", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:58:42.351157+00:00", "event": "PostToolUse", "tool_name": "ToolSearch", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:58:56.731512+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_official.md"}
+{"time": "2026-12-09T05:58:57.502114+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:59:01.965322+00:00", "event": "PostToolUse", "tool_name": "Edit", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\execution\\fixtures\\mini\\calc.py"}
+{"time": "2026-12-09T05:59:03.201408+00:00", "event": "PostToolUse", "tool_name": "PowerShell", "agent_type": null, "blocked": false, "failed": false, "target": "py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini"}

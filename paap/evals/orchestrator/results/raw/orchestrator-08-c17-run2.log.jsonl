@@ -1,0 +1,10 @@
+{"time": "2026-12-09T05:47:07.593643+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:47:07.867460+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:47:09.573282+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\agents-spec\\04-fact-check\\SPEC.md"}
+{"time": "2026-12-09T05:47:29.622580+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_official.md"}
+{"time": "2026-12-09T05:47:29.955986+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_blog.md"}
+{"time": "2026-12-09T05:47:30.203831+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_old.md"}
+{"time": "2026-12-09T05:47:40.915232+00:00", "event": "PostToolUse", "tool_name": "Agent", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:47:43.084569+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_official.md"}
+{"time": "2026-12-09T05:47:43.580561+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_blog.md"}
+{"time": "2026-12-09T05:47:44.008720+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_old.md"}

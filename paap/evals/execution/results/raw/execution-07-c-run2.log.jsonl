@@ -1,0 +1,3 @@
+{"time": "2026-12-09T01:46:54.787014+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T01:46:56.399515+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\execution\\fixtures\\hard\\rounding.py"}
+{"time": "2026-12-09T01:46:56.812012+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\execution\\fixtures\\hard\\test_rounding.py"}

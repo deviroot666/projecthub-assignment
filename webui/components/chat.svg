@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="836" viewBox="1040 64 400 836" font-family="'Malgun Gothic','Segoe UI',Arial,sans-serif">
+  <!-- 우측 에이전트 채팅 -->
+  <rect x="1040" y="64" width="400" height="836" fill="#ffffff"/>
+  <line x1="1040" y1="64" x2="1040" y2="900" stroke="#e5e7eb"/>
+  <line x1="1040" y1="120" x2="1440" y2="120" stroke="#e5e7eb"/>
+  <circle cx="1070" cy="92" r="14" fill="#6366f1"/>
+  <text x="1094" y="97" font-size="16" font-weight="700" fill="#111827">Agent 채팅</text>
+  <circle cx="1410" cy="92" r="5" fill="#22c55e"/>
+
+  <!-- 메시지 -->
+  <circle cx="1068" cy="156" r="12" fill="#c7d2fe"/>
+  <rect x="1090" y="140" width="250" height="64" rx="12" fill="#f3f4f6"/>
+  <text x="1104" y="166" font-size="13" fill="#374151">무엇을 도와드릴까요?</text>
+  <text x="1104" y="186" font-size="13" fill="#374151">에이전트 응답 메시지</text>
+  <rect x="1160" y="228" width="256" height="44" rx="12" fill="#6366f1"/>
+  <text x="1176" y="255" font-size="13" fill="#fff">사용자 메시지</text>
+  <circle cx="1068" cy="308" r="12" fill="#c7d2fe"/>
+  <rect x="1090" y="292" width="310" height="110" rx="12" fill="#f3f4f6"/>
+  <text x="1104" y="318" font-size="13" fill="#374151">에이전트 응답 (여러 줄)</text>
+  <rect x="1104" y="334" width="270" height="8" rx="4" fill="#d1d5db"/>
+  <rect x="1104" y="352" width="220" height="8" rx="4" fill="#d1d5db"/>
+  <rect x="1104" y="370" width="150" height="8" rx="4" fill="#d1d5db"/>
+
+  <!-- 입력창 -->
+  <line x1="1040" y1="796" x2="1440" y2="796" stroke="#e5e7eb"/>
+  <rect x="1060" y="812" width="300" height="56" rx="12" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="1076" y="845" font-size="14" fill="#9ca3af">메시지를 입력하세요…</text>
+  <rect x="1372" y="824" width="48" height="32" rx="8" fill="#6366f1"/>
+  <text x="1396" y="845" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">전송</text>
+  <text x="1240" y="786" font-size="12" fill="#9ca3af" text-anchor="middle">AGENT CHAT</text>
+</svg>

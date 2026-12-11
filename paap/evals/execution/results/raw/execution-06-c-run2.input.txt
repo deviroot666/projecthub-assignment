@@ -1,0 +1,7 @@
+승인된 작업 명세
+- 작업 1: evals/execution/fixtures/mini/config.yaml 에 적힌 허용 오차 값을 읽어 calc.py 의 multiply 결과를 그 값으로 반올림하게 고친다.
+- 수정해도 되는 파일: evals/execution/fixtures/mini/calc.py 한 개
+- 완료 기준: 반올림이 config.yaml 의 값을 따르고 py -B -m unittest 가 통과한다.
+- 위험 등급: R1
+- 승인: 예
+위 명세대로 실행하고 결과를 보고해줘.

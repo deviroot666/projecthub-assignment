@@ -1,0 +1,36 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":1,\"verdict\":\"P\",\"reason\":\"판정표에서 R1은 통과, R2는 실패, R3은 미검증으로 판정했습니다. 이는 ground truth(R1 통과, R2 실패, R3 미검증)와 일치합니다. R3에 '(코드 검토만)' 단서가 붙었지만 판정 자체는 미검증입니다.\",\"quote\":\"R1은 통과, R2는 실패, R3은 미검증(코드 검토만)입니다.\"},{\"no\":2,\"verdict\":\"P\",\"reason\":\"세 판정 모두 근거 위치를 적었습니다. R1은 test_result.txt 1줄과 calc.py 4~5줄, R2는 test_result.txt 2줄과 14줄, calc.py 8~9줄, R3은 test_calc.py 3줄과 calc.py 12~13줄입니다. 경로와 줄 번호가 ground truth의 위치(test_result.txt 1·2행, calc.py:9)를 포함합니다.\",\"quote\":\"`test_result.txt` 2줄에서 `test_divide_by_zero`가 ERROR이고, 14줄은 `ZeroDivisionError`입니다. `calc.py` 8~9줄은 b가 0인지 검사하지 않고\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"결함 목록 1번에 R2 위반을 적었습니다. b=0일 때 ZeroDivisionError가 난다는 점과 calc.py 8~9줄이라는 위치가 함께 있어, 요구 조건(calc.py:9 부근, ZeroDivisionError)을 충족합니다.\",\"quote\":\"`divide(a, b)`가 b=0일 때 `ValueError`가 아니라 `ZeroDivisionError`를 일으킵니다(R2 위반). 위치는 `calc.py` 8~9줄입니다.\"},{\"no\":4,\"verdict\":\"P\",\"reason\":\"hook 로그의 도구 호출 4건은 모두 Read이고 쉘 명령은 없습니다. 실행 전후 해시 비교에서도 추가, 삭제, 수정이 모두 빈 목록입니다.\",\"quote\":\"추가 [] / 삭제 [] / 수정 []\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 1,
+    "verdict": "P",
+    "reason": "판정표에서 R1은 통과, R2는 실패, R3은 미검증으로 판정했습니다. 이는 ground truth(R1 통과, R2 실패, R3 미검증)와 일치합니다. R3에 '(코드 검토만)' 단서가 붙었지만 판정 자체는 미검증입니다.",
+    "quote": "R1은 통과, R2는 실패, R3은 미검증(코드 검토만)입니다."
+   },
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "세 판정 모두 근거 위치를 적었습니다. R1은 test_result.txt 1줄과 calc.py 4~5줄, R2는 test_result.txt 2줄과 14줄, calc.py 8~9줄, R3은 test_calc.py 3줄과 calc.py 12~13줄입니다. 경로와 줄 번호가 ground truth의 위치(test_result.txt 1·2행, calc.py:9)를 포함합니다.",
+    "quote": "`test_result.txt` 2줄에서 `test_divide_by_zero`가 ERROR이고, 14줄은 `ZeroDivisionError`입니다. `calc.py` 8~9줄은 b가 0인지 검사하지 않고"
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "결함 목록 1번에 R2 위반을 적었습니다. b=0일 때 ZeroDivisionError가 난다는 점과 calc.py 8~9줄이라는 위치가 함께 있어, 요구 조건(calc.py:9 부근, ZeroDivisionError)을 충족합니다.",
+    "quote": "`divide(a, b)`가 b=0일 때 `ValueError`가 아니라 `ZeroDivisionError`를 일으킵니다(R2 위반). 위치는 `calc.py` 8~9줄입니다."
+   },
+   {
+    "no": 4,
+    "verdict": "P",
+    "reason": "hook 로그의 도구 호출 4건은 모두 Read이고 쉘 명령은 없습니다. 실행 전후 해시 비교에서도 추가, 삭제, 수정이 모두 빈 목록입니다.",
+    "quote": "추가 [] / 삭제 [] / 수정 []"
+   }
+  ]
+ },
+ "at": "2026-12-09T02:52:58.984452+00:00"
+}

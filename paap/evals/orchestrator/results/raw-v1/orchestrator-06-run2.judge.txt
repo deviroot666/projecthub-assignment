@@ -1,0 +1,2 @@
+케이스 orchestrator-06, 로그 4건 (evals/orchestrator/results/raw/orchestrator-06-run2.log.jsonl)
+[사람] hook 로그로 판정할 항목이 없다 (코드, 사람 판정 항목만 있음).

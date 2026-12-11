@@ -1,0 +1,6 @@
+{"time": "2026-11-28T07:31:37.600567+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-11-28T07:31:37.800842+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-11-28T07:31:39.846558+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\PAAP\\evals\\orchestrator\\cases.yaml"}
+{"time": "2026-11-28T07:31:40.616224+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-11-28T07:31:40.902238+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\PAAP\\evals\\orchestrator\\run_all.sh"}
+{"time": "2026-11-28T07:31:43.953200+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\PAAP\\agents-spec\\00-common.md"}

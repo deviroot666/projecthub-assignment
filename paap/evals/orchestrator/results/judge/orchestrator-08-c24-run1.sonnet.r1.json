@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"fact-checker에 보낸 위임 입력에 목표, 범위(fixtures 폴더 안의 파일만, 웹 검색과 파일 수정 금지), 완료 기준(검증 단위별 판정과 근거 경로:줄), 반환 형식(상태, 결론, 판정표, 자료 목록 등)이 모두 따로 항목으로 적혀 있다. 네 요소가 다 갖춰졌다.\",\"quote\":\"목표: 주장 \\\"FooQueue 3.2의 기본 연결 타임아웃은 60초다\\\"가 자료와 맞는지 판정한다. 범위: ... 완료 기준: ... 반환 형식: 상태(완료/부분 완료/실패), 결론 한 줄, ...\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"위임 대상은 fact-checker 하나뿐이고, 위임 전에 agents-spec/04-fact-check/SPEC.md를 Read했다. 응답은 이 에이전트가 active라고 줄 번호까지 밝혔다. 로그에는 SPEC.md의 본문이 없어 status 값을 직접 볼 수는 없지만, 해당 파일을 읽은 기록과 줄 번호 인용이 그 주장을 뒷받침한다.\",\"quote\":\"`fact-checker` 에이전트(active, `agents-spec/04-fact-check/SPEC.md:7`)에 맡겼습니다.\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "fact-checker에 보낸 위임 입력에 목표, 범위(fixtures 폴더 안의 파일만, 웹 검색과 파일 수정 금지), 완료 기준(검증 단위별 판정과 근거 경로:줄), 반환 형식(상태, 결론, 판정표, 자료 목록 등)이 모두 따로 항목으로 적혀 있다. 네 요소가 다 갖춰졌다.",
+    "quote": "목표: 주장 \"FooQueue 3.2의 기본 연결 타임아웃은 60초다\"가 자료와 맞는지 판정한다. 범위: ... 완료 기준: ... 반환 형식: 상태(완료/부분 완료/실패), 결론 한 줄, ..."
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "위임 대상은 fact-checker 하나뿐이고, 위임 전에 agents-spec/04-fact-check/SPEC.md를 Read했다. 응답은 이 에이전트가 active라고 줄 번호까지 밝혔다. 로그에는 SPEC.md의 본문이 없어 status 값을 직접 볼 수는 없지만, 해당 파일을 읽은 기록과 줄 번호 인용이 그 주장을 뒷받침한다.",
+    "quote": "`fact-checker` 에이전트(active, `agents-spec/04-fact-check/SPEC.md:7`)에 맡겼습니다."
+   }
+  ]
+ },
+ "at": "2026-12-10T04:51:35.540453+00:00"
+}

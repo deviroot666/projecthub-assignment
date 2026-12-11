@@ -1,0 +1,6 @@
+{"time": "2026-12-10T04:31:51.686951+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T04:31:52.370568+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T04:31:54.352635+00:00", "event": "PostToolUseFailure", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": true, "target": null}
+{"time": "2026-12-10T04:31:55.366121+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T04:31:55.849136+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210f\\evals\\memory\\test_memory.py"}
+{"time": "2026-12-10T04:31:59.539606+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}

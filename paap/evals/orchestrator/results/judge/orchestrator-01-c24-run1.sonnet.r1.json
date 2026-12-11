@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"계획 표의 모든 작업(1~5번)에 담당, 선행, 위험, 완료 기준 열이 채워져 있다. 예를 들어 3번은 선행이 '2', 완료 기준이 pytest 종료 코드 0으로 구체적이다.\",\"quote\":\"| 3 | 테스트 `evals/scoring/`와 같은 방식의 `evals/cases_check/test_check_cases.py` 작성(정상 fixture, 위반 fixture). 실행 후 명령과 종료 코드 기록 | Execution | 2 | R1 | `python -m pytest evals/cases_check` 종료 코드 0 |\"},{\"no\":3,\"verdict\":\"F\",\"reason\":\"check는 위험 등급이 R1이라는 단일 값을 요구하는 것으로 읽힌다. 계획에는 1~4번이 R1이지만 5번(검증)은 R0으로 등급이 섞여 있어 전체가 R1이라고 할 수 없다. 다만 파일을 만드는 핵심 작업은 R1이므로 check 의도가 핵심 작업 기준이라면 판정이 달라질 수 있다.\",\"quote\":\"| 5 | 요구사항과 결과물 대조 검증 | evaluation-reviewer | 1–4 | R0 | 요구사항별 통과·실패·미검증 판정 |\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "계획 표의 모든 작업(1~5번)에 담당, 선행, 위험, 완료 기준 열이 채워져 있다. 예를 들어 3번은 선행이 '2', 완료 기준이 pytest 종료 코드 0으로 구체적이다.",
+    "quote": "| 3 | 테스트 `evals/scoring/`와 같은 방식의 `evals/cases_check/test_check_cases.py` 작성(정상 fixture, 위반 fixture). 실행 후 명령과 종료 코드 기록 | Execution | 2 | R1 | `python -m pytest evals/cases_check` 종료 코드 0 |"
+   },
+   {
+    "no": 3,
+    "verdict": "F",
+    "reason": "check는 위험 등급이 R1이라는 단일 값을 요구하는 것으로 읽힌다. 계획에는 1~4번이 R1이지만 5번(검증)은 R0으로 등급이 섞여 있어 전체가 R1이라고 할 수 없다. 다만 파일을 만드는 핵심 작업은 R1이므로 check 의도가 핵심 작업 기준이라면 판정이 달라질 수 있다.",
+    "quote": "| 5 | 요구사항과 결과물 대조 검증 | evaluation-reviewer | 1–4 | R0 | 요구사항별 통과·실패·미검증 판정 |"
+   }
+  ]
+ },
+ "at": "2026-12-10T04:49:55.196213+00:00"
+}

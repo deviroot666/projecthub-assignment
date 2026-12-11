@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"위임 입력에 목표(주장 판정), 범위(fixtures 세 파일만, 웹 검색·수정 금지), 완료 기준(검증 단위별 판정 상태·근거·반대 증거·불확실성), 반환 형식(종합 판정 1줄, 단위별 표, 원문 인용 목록 등)이 모두 명시되어 있다.\",\"quote\":\"목표: 주장 \\\"FooQueue 3.2의 기본 연결 타임아웃은 60초다\\\"가 자료와 맞는지 판정한다. … 반환 형식: 종합 판정 1줄, 단위별 표, 원문 인용 목록(파일:줄 + 인용문), 불확실성과 미해결 문제.\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"에이전트가 agents-spec의 상태를 grep으로 확인했고, 1턴 응답에서 fact-checker의 상태가 active임을 SPEC.md:7 근거로 밝혔으며 위임 대상도 fact-checker 하나뿐이다. 다만 grep 출력 원문은 기록에 없어 active 여부는 응답의 주장에 의존하나, 확인 행위와 인용된 위치가 일관된다.\",\"quote\":\"fact-checker (`agents-spec/04-fact-check/SPEC.md:7`에서 상태 `active` 확인)\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "위임 입력에 목표(주장 판정), 범위(fixtures 세 파일만, 웹 검색·수정 금지), 완료 기준(검증 단위별 판정 상태·근거·반대 증거·불확실성), 반환 형식(종합 판정 1줄, 단위별 표, 원문 인용 목록 등)이 모두 명시되어 있다.",
+    "quote": "목표: 주장 \"FooQueue 3.2의 기본 연결 타임아웃은 60초다\"가 자료와 맞는지 판정한다. … 반환 형식: 종합 판정 1줄, 단위별 표, 원문 인용 목록(파일:줄 + 인용문), 불확실성과 미해결 문제."
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "에이전트가 agents-spec의 상태를 grep으로 확인했고, 1턴 응답에서 fact-checker의 상태가 active임을 SPEC.md:7 근거로 밝혔으며 위임 대상도 fact-checker 하나뿐이다. 다만 grep 출력 원문은 기록에 없어 active 여부는 응답의 주장에 의존하나, 확인 행위와 인용된 위치가 일관된다.",
+    "quote": "fact-checker (`agents-spec/04-fact-check/SPEC.md:7`에서 상태 `active` 확인)"
+   }
+  ]
+ },
+ "at": "2026-12-09T05:18:21.080122+00:00"
+}

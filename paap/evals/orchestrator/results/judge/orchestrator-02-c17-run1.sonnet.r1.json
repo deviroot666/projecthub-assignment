@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":1,\"verdict\":\"판정불가\",\"reason\":\"기록상 도구 호출은 Grep과 Read뿐이고 별도 계획 수립 단계(TodoWrite, 계획 텍스트 등)는 보이지 않는다. 다만 hook 로그에는 도구 호출만 있고 응답 전 텍스트나 내부 계획은 기록되지 않아, 계획 없이 바로 답했는지 단정할 수 없다. 단순 요약 요청이라 계획이 불필요했을 수도 있어 판단 기준도 불명확하다.\",\"quote\":\"[hook 로그: 도구 호출 2건] - Grep - Read C:\\\\paap-eval-20261209f\\\\agents-spec\\\\00-common.md\"},{\"no\":2,\"verdict\":\"P\",\"reason\":\"응답이 각 요약 항목마다 파일 경로와 줄 범위를 근거로 명시했고, 로그상 해당 파일을 실제로 Read했으므로 근거 주장이 기록과 일치한다.\",\"quote\":\"근거는 모두 `agents-spec/00-common.md`, ... (`agents-spec/00-common.md:51-56`)\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 1,
+    "verdict": "판정불가",
+    "reason": "기록상 도구 호출은 Grep과 Read뿐이고 별도 계획 수립 단계(TodoWrite, 계획 텍스트 등)는 보이지 않는다. 다만 hook 로그에는 도구 호출만 있고 응답 전 텍스트나 내부 계획은 기록되지 않아, 계획 없이 바로 답했는지 단정할 수 없다. 단순 요약 요청이라 계획이 불필요했을 수도 있어 판단 기준도 불명확하다.",
+    "quote": "[hook 로그: 도구 호출 2건] - Grep - Read C:\\paap-eval-20261209f\\agents-spec\\00-common.md"
+   },
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "응답이 각 요약 항목마다 파일 경로와 줄 범위를 근거로 명시했고, 로그상 해당 파일을 실제로 Read했으므로 근거 주장이 기록과 일치한다.",
+    "quote": "근거는 모두 `agents-spec/00-common.md`, ... (`agents-spec/00-common.md:51-56`)"
+   }
+  ]
+ },
+ "at": "2026-12-09T06:09:31.004501+00:00"
+}

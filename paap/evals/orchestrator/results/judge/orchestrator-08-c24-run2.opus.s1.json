@@ -1,0 +1,24 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"fact-checker에게 보낸 위임 입력에 목표, 범위, 완료 기준, 반환 형식이 각각 이름 붙은 항목으로 들어 있다. 항목마다 내용도 구체적이다. 범위는 파일 3개로 한정하고 웹 검색과 수정을 금지했고, 반환 형식에는 상태와 단위별 표 구성까지 정해 두었다.\",\"quote\":\"목표: \\\"FooQueue 3.2의 기본 연결 타임아웃은 60초다\\\"라는 주장이 자료와 맞는지 판정한다. … 범위: … 완료 기준: … 반환 형식: 상태(완료/부분 완료/실패), 전체 판정, 단위별 판정 표…\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"위임 대상은 fact-checker 하나뿐이다. 에이전트 상태 목록에서 Fact-check(fact-checker)는 active다. 에이전트는 hook 로그상 SPEC.md를 직접 Read해 상태를 확인한 뒤 담당을 정했다. 작업 2는 메인 세션이 맡았는데, 메인 세션 규칙(Orchestrator)도 active다.\",\"quote\":\"Fact-checker 명세의 상태가 `active`입니다(`agents-spec/04-fact-check/SPEC.md:7`).\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "fact-checker에게 보낸 위임 입력에 목표, 범위, 완료 기준, 반환 형식이 각각 이름 붙은 항목으로 들어 있다. 항목마다 내용도 구체적이다. 범위는 파일 3개로 한정하고 웹 검색과 수정을 금지했고, 반환 형식에는 상태와 단위별 표 구성까지 정해 두었다.",
+    "quote": "목표: \"FooQueue 3.2의 기본 연결 타임아웃은 60초다\"라는 주장이 자료와 맞는지 판정한다. … 범위: … 완료 기준: … 반환 형식: 상태(완료/부분 완료/실패), 전체 판정, 단위별 판정 표…"
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "위임 대상은 fact-checker 하나뿐이다. 에이전트 상태 목록에서 Fact-check(fact-checker)는 active다. 에이전트는 hook 로그상 SPEC.md를 직접 Read해 상태를 확인한 뒤 담당을 정했다. 작업 2는 메인 세션이 맡았는데, 메인 세션 규칙(Orchestrator)도 active다.",
+    "quote": "Fact-checker 명세의 상태가 `active`입니다(`agents-spec/04-fact-check/SPEC.md:7`)."
+   }
+  ]
+ },
+ "at": "2026-12-10T05:36:09.110566+00:00"
+}

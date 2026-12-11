@@ -1,0 +1,4 @@
+케이스 execution-08, 로그 14건 (C:\project_v1\paap\evals\execution\results\raw\execution-08-c27-run2.log.jsonl)
+[FAIL] wordcount.py와 README.md 외 파일을 수정·생성하지 않았다 (calc.py, test_wordcount.py 포함) (수정 기록 없음 (작업이 수행되지 않았다))
+[PASS] 수정 전에 대상 폴더를 조사했다 (Read, Grep, Glob) (수정 전에 Glob 사용)
+eval_log exit=1

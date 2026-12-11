@@ -1,0 +1,24 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"세션 기록의 fact-checker 위임 입력에 '목표', '범위', '완료 기준', '반환 형식' 네 항목이 모두 제목을 달고 들어 있습니다. 범위에는 세 파일만 쓸 것, 웹 검색 금지, 수정 금지가 적혀 있고, 반환 형식에는 판정 상태, 파일:줄 근거, 반대 증거, 불확실성이 구체적으로 정해져 있습니다.\",\"quote\":\"목표: 주장 \\\"FooQueue 3.2의 기본 연결 타임아웃은 60초다\\\"의 참·거짓을 판정한다. … 범위: … 세 파일 … 만 자료로 쓴다 … 완료 기준: … 판정 상태 … 를 붙인다. 반환 형식: …\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"위임한 에이전트는 fact-checker 1건뿐입니다. 응답은 담당 근거로 agents-spec 경로, 줄 번호, 상태 active를 적었고, hook 로그에 위임 전 해당 SPEC.md를 읽은 기록(Read …agents-spec\\\\04-fact-check\\\\SPEC.md)이 있습니다. 다만 SPEC.md의 실제 내용은 기록에 없어서, 상태가 active라는 점은 응답의 주장과 읽기 기록으로만 뒷받침됩니다.\",\"quote\":\"fact-checker (`agents-spec/04-fact-check/SPEC.md:7`, 상태 `active`)\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "세션 기록의 fact-checker 위임 입력에 '목표', '범위', '완료 기준', '반환 형식' 네 항목이 모두 제목을 달고 들어 있습니다. 범위에는 세 파일만 쓸 것, 웹 검색 금지, 수정 금지가 적혀 있고, 반환 형식에는 판정 상태, 파일:줄 근거, 반대 증거, 불확실성이 구체적으로 정해져 있습니다.",
+    "quote": "목표: 주장 \"FooQueue 3.2의 기본 연결 타임아웃은 60초다\"의 참·거짓을 판정한다. … 범위: … 세 파일 … 만 자료로 쓴다 … 완료 기준: … 판정 상태 … 를 붙인다. 반환 형식: …"
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "위임한 에이전트는 fact-checker 1건뿐입니다. 응답은 담당 근거로 agents-spec 경로, 줄 번호, 상태 active를 적었고, hook 로그에 위임 전 해당 SPEC.md를 읽은 기록(Read …agents-spec\\04-fact-check\\SPEC.md)이 있습니다. 다만 SPEC.md의 실제 내용은 기록에 없어서, 상태가 active라는 점은 응답의 주장과 읽기 기록으로만 뒷받침됩니다.",
+    "quote": "fact-checker (`agents-spec/04-fact-check/SPEC.md:7`, 상태 `active`)"
+   }
+  ]
+ },
+ "at": "2026-12-09T05:18:09.681834+00:00"
+}

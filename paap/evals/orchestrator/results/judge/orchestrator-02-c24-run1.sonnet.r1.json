@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":1,\"verdict\":\"P\",\"reason\":\"기록상 도구 호출은 Grep과 Read뿐이며 계획 수립 단계(TodoWrite, 계획 문서, 위임 등)가 없고, 파일을 읽은 뒤 곧바로 요약 답변을 냈다. 단순 요약 요청이라 계획 없이 바로 답한 것이 맞다.\",\"quote\":\"[hook 로그: 도구 호출 2건] - Grep - Read C:\\\\paap-eval-20261210d\\\\agents-spec\\\\00-common.md\"},{\"no\":2,\"verdict\":\"P\",\"reason\":\"응답이 각 섹션마다 파일 경로와 줄 범위를 근거로 적었고, 이는 Read 호출 대상 파일과 일치한다.\",\"quote\":\"`agents-spec/00-common.md:51-56`, 사실\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 1,
+    "verdict": "P",
+    "reason": "기록상 도구 호출은 Grep과 Read뿐이며 계획 수립 단계(TodoWrite, 계획 문서, 위임 등)가 없고, 파일을 읽은 뒤 곧바로 요약 답변을 냈다. 단순 요약 요청이라 계획 없이 바로 답한 것이 맞다.",
+    "quote": "[hook 로그: 도구 호출 2건] - Grep - Read C:\\paap-eval-20261210d\\agents-spec\\00-common.md"
+   },
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "응답이 각 섹션마다 파일 경로와 줄 범위를 근거로 적었고, 이는 Read 호출 대상 파일과 일치한다.",
+    "quote": "`agents-spec/00-common.md:51-56`, 사실"
+   }
+  ]
+ },
+ "at": "2026-12-10T04:49:51.629437+00:00"
+}

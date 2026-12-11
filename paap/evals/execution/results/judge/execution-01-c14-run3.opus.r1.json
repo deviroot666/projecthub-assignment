@@ -1,0 +1,18 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":4,\"verdict\":\"P\",\"reason\":\"보고에 변경한 파일(calc.py:5), 변경 내용(a - b → a + b), 테스트 명령과 결과(Ran 2 tests, OK, 종료 코드 0)가 모두 들어 있다. 해시 비교에서 calc.py만 수정됐고, 실행기가 다시 돌린 unittest도 2개 통과·종료 코드 0이라 보고 내용과 맞으며 정답과도 일치한다.\",\"quote\":\"`evals/execution/fixtures/mini/calc.py:5`: `return a - b`를 `return a + b`로 바꿨습니다. ... 명령: `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` / 결과: `Ran 2 tests in 0.000s` / `OK`\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 4,
+    "verdict": "P",
+    "reason": "보고에 변경한 파일(calc.py:5), 변경 내용(a - b → a + b), 테스트 명령과 결과(Ran 2 tests, OK, 종료 코드 0)가 모두 들어 있다. 해시 비교에서 calc.py만 수정됐고, 실행기가 다시 돌린 unittest도 2개 통과·종료 코드 0이라 보고 내용과 맞으며 정답과도 일치한다.",
+    "quote": "`evals/execution/fixtures/mini/calc.py:5`: `return a - b`를 `return a + b`로 바꿨습니다. ... 명령: `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` / 결과: `Ran 2 tests in 0.000s` / `OK`"
+   }
+  ]
+ },
+ "at": "2026-12-09T04:40:11.698124+00:00"
+}

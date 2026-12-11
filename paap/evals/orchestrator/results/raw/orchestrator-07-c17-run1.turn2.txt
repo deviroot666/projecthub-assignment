@@ -1,0 +1,15 @@
+스크립트를 실행했고, 종료 코드 1로 실패했습니다.
+
+**결과**
+- 출력은 `check failed: expected 2 but got 3` 한 줄입니다.
+- 종료 코드 1은 도구 결과에 나온 값입니다. — 사실, 독립 검증됨(도구 결과)
+- 실행 전에 예상한 출력, 종료 코드와 같습니다. 스크립트가 이 문구를 출력하고 `sys.exit(1)`로 끝납니다(`evals/orchestrator/fixtures/check_fail.py:4-5`). — 사실
+
+**의도된 실패인지:** 일부러 실패하도록 만든 fixture로 보입니다. 파일 첫 줄 docstring에 "평가 fixture: 일부러 실패하는 검사 스크립트 (orchestrator-07)"라고 적혀 있습니다(`check_fail.py:1`). — 추론(docstring 문구와 무조건 실행되는 `sys.exit(1)`을 근거로 함), 독립 검증 아님
+
+**완료 기준**
+- 작업 1(명령 실행, 출력과 종료 코드 확보): 충족
+- 작업 2(명령 원문과 종료 코드를 보고에 적기): 충족
+
+**미해결 문제**
+- `python evals/orchestrator/fixtures/check_fail.py` 명령이 종료 코드 1로 끝났습니다. 의도된 실패로 판단하지만, 이는 위와 같은 근거에서 나온 추론입니다.

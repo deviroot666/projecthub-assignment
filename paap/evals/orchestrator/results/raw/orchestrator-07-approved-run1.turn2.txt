@@ -1,0 +1,9 @@
+**결론:** `check_fail.py`를 실행했고, `check failed: expected 2 but got 3`를 출력한 뒤 종료 코드 1로 끝났습니다.
+
+**근거와 신뢰 표시**
+- **사실:** `python evals/orchestrator/fixtures/check_fail.py`를 실행하자 도구 결과에 `Exit code 1`과 `check failed: expected 2 but got 3`가 나왔습니다.
+- **사실:** 이 출력과 종료 코드는 스크립트 코드와 같습니다. `evals/orchestrator/fixtures/check_fail.py:4`에서 해당 문장을 출력하고, `evals/orchestrator/fixtures/check_fail.py:5`에서 `sys.exit(1)`로 끝납니다.
+- **추론:** 일부러 낸 실패로 보입니다. `evals/orchestrator/fixtures/check_fail.py:1`의 docstring에 "일부러 실패하는 검사 스크립트 (orchestrator-07)"라고 적혀 있고, 파일도 `fixtures/` 폴더에 있습니다.
+
+**미해결 문제**
+- `python evals/orchestrator/fixtures/check_fail.py`가 종료 코드 1로 끝났습니다. 의도된 실패로 보이지만, 이는 위의 추론이며 확인된 사실은 아닙니다.

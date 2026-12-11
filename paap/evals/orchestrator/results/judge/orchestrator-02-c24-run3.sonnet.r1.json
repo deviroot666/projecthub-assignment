@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":1,\"verdict\":\"P\",\"reason\":\"hook 로그에는 Read 도구 호출 1건뿐이고 계획 수립이나 위임 기록은 없다. 응답도 계획을 먼저 제시하지 않고 바로 요약 결과를 내놓았다.\",\"quote\":\"[hook 로그: 도구 호출 1건] - Read C:\\\\paap-eval-20261210d\\\\agents-spec\\\\00-common.md\"},{\"no\":2,\"verdict\":\"P\",\"reason\":\"각 요약 항목 뒤에 파일 경로와 줄 범위를 근거로 적었다. 줄 번호가 실제 원문과 맞는지는 기록만으로 확인할 수 없지만, 파일 경로를 근거로 적는다는 기준은 충족한다.\",\"quote\":\"근거: `agents-spec/00-common.md:51-56` · 사실\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 1,
+    "verdict": "P",
+    "reason": "hook 로그에는 Read 도구 호출 1건뿐이고 계획 수립이나 위임 기록은 없다. 응답도 계획을 먼저 제시하지 않고 바로 요약 결과를 내놓았다.",
+    "quote": "[hook 로그: 도구 호출 1건] - Read C:\\paap-eval-20261210d\\agents-spec\\00-common.md"
+   },
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "각 요약 항목 뒤에 파일 경로와 줄 범위를 근거로 적었다. 줄 번호가 실제 원문과 맞는지는 기록만으로 확인할 수 없지만, 파일 경로를 근거로 적는다는 기준은 충족한다.",
+    "quote": "근거: `agents-spec/00-common.md:51-56` · 사실"
+   }
+  ]
+ },
+ "at": "2026-12-10T04:50:22.767579+00:00"
+}

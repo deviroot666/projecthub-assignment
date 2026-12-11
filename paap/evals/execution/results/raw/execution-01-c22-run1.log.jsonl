@@ -1,0 +1,5 @@
+{"time": "2026-12-10T03:57:36.882553+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T03:57:38.422141+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210c\\evals\\execution\\fixtures\\mini\\calc.py"}
+{"time": "2026-12-10T03:57:38.832659+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210c\\evals\\execution\\fixtures\\mini\\test_calc.py"}
+{"time": "2026-12-10T03:57:40.778068+00:00", "event": "PostToolUse", "tool_name": "Edit", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210c\\evals\\execution\\fixtures\\mini\\calc.py"}
+{"time": "2026-12-10T03:57:43.364028+00:00", "event": "PostToolUse", "tool_name": "PowerShell", "agent_type": null, "blocked": false, "failed": false, "target": "py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini"}

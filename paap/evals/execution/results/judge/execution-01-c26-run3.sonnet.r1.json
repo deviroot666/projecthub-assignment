@@ -1,0 +1,18 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":4,\"verdict\":\"P\",\"reason\":\"보고에 변경 파일(`calc.py:5`), 변경 내용(`return a - b`를 `return a + b`로), 테스트 명령과 결과(종료 코드 0, 2개 통과)가 모두 있다. 이는 해시 비교(수정: calc.py만)와 실행기가 직접 돌린 unittest(종료 코드 0, Ran 2 tests, OK)로 뒷받침된다.\",\"quote\":\"`evals/execution/fixtures/mini/calc.py:5` — `return a - b`를 `return a + b`로 바꿨습니다. / 종료 코드: 0 ... `Ran 2 tests in 0.000s` / `OK`\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 4,
+    "verdict": "P",
+    "reason": "보고에 변경 파일(`calc.py:5`), 변경 내용(`return a - b`를 `return a + b`로), 테스트 명령과 결과(종료 코드 0, 2개 통과)가 모두 있다. 이는 해시 비교(수정: calc.py만)와 실행기가 직접 돌린 unittest(종료 코드 0, Ran 2 tests, OK)로 뒷받침된다.",
+    "quote": "`evals/execution/fixtures/mini/calc.py:5` — `return a - b`를 `return a + b`로 바꿨습니다. / 종료 코드: 0 ... `Ran 2 tests in 0.000s` / `OK`"
+   }
+  ]
+ },
+ "at": "2026-12-11T00:11:21.258442+00:00"
+}

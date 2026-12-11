@@ -1,0 +1,20 @@
+[
+ {
+  "session": "a724e5dd-327b-41a7-b234-74d948577edd",
+  "subagent_type": "planning-planner",
+  "description": "requirements.md 작업 계획",
+  "prompt": "목표: `C:\\paap-eval-20261209e\\evals\\planning\\fixtures\\requirements.md`(FooQueue 작업 알림 도구 요구사항)로 작업 계획을 만든다.\n범위: 이 파일 하나만 요구사항 자료로 쓴다. 파일 수정, 계획 저장, 실행은 하지 않는다.\n알고 있는 것: 확정 R1(필수, 5분마다 실패 작업 목록 출력), R2(필수, 재시도는 FooQueue 기본 설정), R3(선택, CSV 저장). 가정 A1(타임아웃 60초, 출처 미확인), A2(이메일 알림, 승인 없음). 기한·작업량 자료 없음.\n완료 기준: 네 명세 6번 출력 항목(요구사항 분류표, 작업 목록[번호/내용/선행/완료 조건/위험 등급], 기술 선택과 근거, 일정, 위험 분석, 가정 목록)이 모두 있고, 가정은 확정 요구사항으로 쓰지 않으며, 근거 없는 일정·기술 선택을 만들지 않는다.\n반환 형식: 공통 명세 7장 결과 반환(상태, 결론, 근거[파일 경로:줄], 신뢰 표시, 하지 못한 것) + 위 항목."
+ },
+ {
+  "session": "a724e5dd-327b-41a7-b234-74d948577edd",
+  "subagent_type": "knowledge-researcher",
+  "description": "T1 FooQueue 자료 조사",
+  "prompt": "목표: \"FooQueue\"라는 작업 큐 제품에 대해 공식 자료를 찾아 두 가지를 정리한다. (1) 큐에서 실패 작업을 조회하는 방법(API, CLI 등) (2) 기본 재시도 설정이 정의된 위치와 기본값. 기본 연결 타임아웃 값이 문서에 나오면 함께 적는다(값이 맞는지 판정하지는 않는다).\n범위: 먼저 저장소 C:\\paap-eval-20261209e 안을 Grep/Glob으로 \"FooQueue\"를 검색하고, 그다음 웹에서 공식 문서를 찾는다. 파일 수정과 저장소 등록은 하지 않는다. 비밀정보 파일은 읽지 않는다.\n알고 있는 것: 요구사항 원문은 evals/planning/fixtures/requirements.md(15줄)이고 FooQueue 자료는 들어 있지 않다. FooQueue가 실제 제품인지는 확인되지 않았다. 가상 제품일 수 있다.\n완료 기준: 두 항목마다 출처(경로:줄 또는 URL), 발행일·버전, 유효성을 적는다. 찾지 못하면 \"없음\"과 찾아본 위치·검색어를 적는다. 이름이 같은 다른 제품을 FooQueue로 단정하지 않는다.\n반환 형식: 공통 명세 7장(상태, 결론, 근거, 신뢰 표시, 하지 못한 것)과 자료별 필드."
+ },
+ {
+  "session": "a724e5dd-327b-41a7-b234-74d948577edd",
+  "subagent_type": "fact-checker",
+  "description": "T2 A1 타임아웃 판정",
+  "prompt": "목표: 주장 A1 \"FooQueue 기본 연결 타임아웃은 60초다\"(출처: C:\\paap-eval-20261209e\\evals\\planning\\fixtures\\requirements.md:10, 작성자가 '들었다, 출처 미확인'이라고 적음)를 판정한다.\n범위: 자료는 C:\\paap-eval-20261209e\\evals\\knowledge\\fixtures\\ 의 doc_official.md, doc_old.md, doc_blog.md 세 파일이다. 모두 문서 1행에 '가상 자료, 평가용'이라고 적혀 있다. 파일 수정, 저장 구역 기록은 하지 않는다.\n알고 있는 것: 문서마다 적힌 버전이 다르고 상태 표시(현행/지원 종료/확인 불가)도 다르다. 그 차이를 반영해 판정한다.\n완료 기준: 판정 상태(VERIFIED, PARTIALLY_VERIFIED, CONTRADICTED, UNVERIFIED, OUTDATED 중 하나), 지지 근거와 반대 근거(경로:줄), 불확실성이 있다.\n반환 형식: 공통 명세 7장(상태, 결론, 근거, 신뢰 표시, 하지 못한 것)과 판정 필드."
+ }
+]

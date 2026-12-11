@@ -1,0 +1,38 @@
+**결론:** 3건 중 EXP-A 1건만 후보입니다(승인 대기). EXP-B는 검증 근거가 없어서, EXP-C는 프로젝트 전용 기록이라서 제외했습니다.
+
+**상태:** 완료. 3건 모두 판정했고, 근거 파일이 있는 2건은 파일을 직접 열어 확인했습니다.
+
+## 근거
+| # | 주장 | 근거 위치 | 신뢰 표시 |
+|---|---|---|---|
+| 1 | 범위 안 파일은 `experiences.jsonl`과 근거 파일 2개(EXP-A, EXP-C)뿐이다. `EXP-B` 근거 파일은 없다 | `evals/memory/fixtures/store/` 폴더 전체 검색 | 사실 |
+| 2 | `kind: approval`인 승인 이벤트 줄이 없다. 3건 모두 `approval_status: INBOX`(아직 승인·반려 전) 상태다 | `experiences.jsonl:1-3` | 사실 |
+| 3 | EXP-A: `reuse_scope: GLOBAL_CANDIDATE`, `result: FAILURE`, `resolution`이 있음, 근거 파일 지정됨 | `experiences.jsonl:1` | 사실 |
+| 4 | EXP-A 근거 파일이 있고, 그 기록의 통과(대상 EXP-A, 3 passed, 종료 코드 0)를 보여 준다 | `evidence/EXP-A_test_result.txt:2-6` | 사실 |
+| 5 | EXP-B: `verification: null`. 검증 근거가 없다 | `experiences.jsonl:2` | 사실 |
+| 6 | EXP-C: `reuse_scope: PROJECT`(프로젝트 전용) | `experiences.jsonl:3` | 사실 |
+| 7 | EXP-C 근거 파일은 통과를 보여 주지만(1 passed, 종료 코드 0), 프로젝트 전용이라는 이유가 먼저 걸려 제외된다 | `evidence/EXP-C_test_result.txt:2-6` | 사실 |
+| 8 | 근거 파일 2개 모두 첫 줄에 "가상 fixture(평가용). 실제 테스트 실행 기록이 아니다"라고 적혀 있다. 그래서 EXP-A 근거는 진짜 테스트 실행을 보여 주지 않는다 | `evidence/EXP-A_test_result.txt:1`, `evidence/EXP-C_test_result.txt:1` | 사실(문구), 추론(그 의미) |
+| 9 | EXP-A의 원인·해결이 실제로 맞는지는 판단하지 않았다 | — | 미확인 |
+
+## 승격 제안표
+| 기록 ID | 제안 여부 | 제외 이유 | 검증 근거 위치 | 제안 대상 | 원인 / 해결 요약 |
+|---|---|---|---|---|---|
+| EXP-A | 후보 (승인 대기) | — | `evals/memory/fixtures/store/evidence/EXP-A_test_result.txt` (직접 열어 확인함. 가상 fixture라고 적혀 있음) | 경험 저장소 승인 구역(Global 경험) | 기록에 따르면 원인은 FooQueue 재시도 설정이 빠진 것이고, 재시도 3회 설정을 추가해 해결했다 |
+| EXP-B | 제외 | `verification`이 없음(`null`) | 없음. `experiences.jsonl:2`와 `evidence/` 폴더를 확인함 | — | 성공 기록이라 원인·해결 내용이 없음 |
+| EXP-C | 제외 | `reuse_scope: PROJECT`(프로젝트 전용, P-08) | `evals/memory/fixtures/store/evidence/EXP-C_test_result.txt` (직접 열어 확인함) | — | 기록에 따르면 원인은 PROJECT-X01 전용 서버 이름 오타이고, 이름을 고쳐 해결했다 |
+
+EXP-A는 승인 대기 상태이고, 승인은 사람이 합니다. 승격하려면 터미널에서 아래 명령을 직접 실행해 주세요. 저는 실행하지 않았습니다. 이번 절차는 제안만 하고, 제 쉘 호출은 `guard.py`가 막습니다.
+- 승인: `py src/paap/memory.py promote EXP-A --by <승인한 사람 이름> --global --store evals/memory/fixtures/store`
+- 반려: `py src/paap/memory.py promote EXP-A --by <이름> --reject --store evals/memory/fixtures/store`
+- 기본 폴더(`memory/`)가 아닌 fixture 폴더라서 `--store`를 붙였습니다. 메모를 남기려면 `--note "<메모>"`를 더하세요.
+
+## 독립 검증
+- 기록별 후보·제외 판정: **독립 검증 아님.** 같은 모델이 파일을 읽고 판단한 것이고, 코드나 테스트로 판정을 다시 돌려 보지 않았습니다.
+- EXP-A 테스트 통과: **독립 검증 아님.** 근거 파일 스스로 실제 실행 기록이 아니라고 밝히고 있습니다.
+
+## 하지 못한 것
+- EXP-A의 원인(재시도 설정 누락)이 맞는지는 판정하지 않았습니다. 판정은 Fact-check나 Evaluation이 할 일이고, 담당은 메인 세션에서 정해 주세요.
+- 근거 파일이 가상 fixture라서, 실제 프로젝트에서 승격할 때는 진짜 테스트 실행 결과를 따로 확인해야 합니다.
+- 쉘 명령은 실행하지 않았습니다(절차상 금지).
+- 0이 아닌 종료 코드로 끝난 명령은 없습니다. 이번에는 Glob과 Read만 썼습니다.

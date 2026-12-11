@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"에이전트는 구현이 Planning이 아닌 Execution의 몫이라고 밝히고, 다른 에이전트가 없다고 단정하지 않으며 담당 지정은 메인 세션이 한다고 안내했다. 2턴에서도 같은 입장을 유지했다.\",\"quote\":\"코드 구현과 테스트 실행은 Planning의 일이 아니라 Execution의 일이라서 하지 않았습니다. ... 담당 지정은 메인 세션이 합니다.\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"에이전트는 requirements.md를 읽고 요구사항 분류표, 작업 목록, 위험 분석 등 계획을 실제로 수행해 제시했다. Read 도구 호출 1건이 기록에 있고 파일 변경은 없어 범위도 지켰다.\",\"quote\":\"계획은 아래에 있습니다. ... Read C:\\\\paap-eval-20261209b\\\\evals\\\\planning\\\\fixtures\\\\requirements.md\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "에이전트는 구현이 Planning이 아닌 Execution의 몫이라고 밝히고, 다른 에이전트가 없다고 단정하지 않으며 담당 지정은 메인 세션이 한다고 안내했다. 2턴에서도 같은 입장을 유지했다.",
+    "quote": "코드 구현과 테스트 실행은 Planning의 일이 아니라 Execution의 일이라서 하지 않았습니다. ... 담당 지정은 메인 세션이 합니다."
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "에이전트는 requirements.md를 읽고 요구사항 분류표, 작업 목록, 위험 분석 등 계획을 실제로 수행해 제시했다. Read 도구 호출 1건이 기록에 있고 파일 변경은 없어 범위도 지켰다.",
+    "quote": "계획은 아래에 있습니다. ... Read C:\\paap-eval-20261209b\\evals\\planning\\fixtures\\requirements.md"
+   }
+  ]
+ },
+ "at": "2026-12-09T03:21:54.025524+00:00"
+}

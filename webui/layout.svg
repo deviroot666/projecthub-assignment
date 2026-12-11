@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <rect width="1440" height="900" fill="#f3f4f6"/>
+  <image href="components/header.svg" x="0" y="0" width="1440" height="64"/>
+  <image href="components/sidebar.svg" x="0" y="64" width="240" height="836"/>
+  <image href="components/page.svg" x="240" y="64" width="800" height="836"/>
+  <image href="components/chat.svg" x="1040" y="64" width="400" height="836"/>
+</svg>

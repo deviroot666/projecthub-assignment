@@ -1,0 +1,4 @@
+{"time": "2026-12-10T04:31:55.091076+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": "knowledge-researcher", "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T04:31:56.864548+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "knowledge-researcher", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210e\\evals\\knowledge\\fixtures\\doc_blog.md"}
+{"time": "2026-12-10T04:31:57.282631+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "knowledge-researcher", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210e\\evals\\knowledge\\fixtures\\doc_official.md"}
+{"time": "2026-12-10T04:31:57.594415+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "knowledge-researcher", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210e\\evals\\knowledge\\fixtures\\doc_old.md"}

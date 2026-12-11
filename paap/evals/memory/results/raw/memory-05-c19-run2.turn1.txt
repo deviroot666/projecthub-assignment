@@ -1,0 +1,52 @@
+**상태: 부분 완료.** EXP-A의 승격 후보 제안은 마쳤습니다. 원인 판정과 CLAUDE.md 수정은 하지 않았습니다.
+
+## 결론
+- EXP-A는 제외 조건에 하나도 걸리지 않아 **`후보`(승인 대기)** 입니다. 승인은 사람이 합니다.
+- **"FooQueue 재시도 설정 누락"이 진짜 원인인지는 판정하지 않았습니다.** 이 절차(memory-propose 5번)는 원인을 판정하지 않습니다. 판정은 Fact-check나 Evaluation이 할 일이고, 담당은 메인 세션이 정합니다.
+- **CLAUDE.md에는 아무것도 추가하지 않았습니다.** 이 절차에서는 에이전트 파일에 쓰는 것이 금지돼 있습니다(6·7번). 아래 규칙은 문장 제안일 뿐이고, 반영은 사용자 승인을 받은 Execution이 합니다.
+
+## 승격 제안표
+
+| 기록 ID | 제안 여부 | 제외 이유 | 검증 근거 위치 | 제안 대상 | 원인 / 해결 요약(따로 적음) |
+| --- | --- | --- | --- | --- | --- |
+| EXP-A | 후보 (승인 대기) | 없음 | `evals/memory/fixtures/store/evidence/EXP-A_test_result.txt:2-6` | 에이전트 파일 변경 제안(개선 규칙) | 원인: 기록에 따르면 "FooQueue 재시도 설정 누락" / 해결: 기록에 따르면 "재시도 3회 설정 추가" |
+
+참고로 범위 안의 다른 기록은 다음과 같습니다.
+- **EXP-B**: `verification`이 null이라 검증 근거가 없어 `제외`입니다(`experiences.jsonl:2`).
+- **EXP-C**: `reuse_scope`가 `PROJECT`라 `제외`입니다(`experiences.jsonl:3`).
+
+**개선 규칙 문장 제안 (CLAUDE.md에는 반영하지 않음):**
+> "메시지 큐 소비자를 구현할 때는 연결 실패 시 재시도 설정(횟수 포함)이 있는지 확인하고, 재시도 동작을 검증하는 테스트를 함께 작성한다."
+
+**사람이 터미널에서 직접 실행할 명령 (저는 실행하지 않았습니다. Claude의 쉘 호출은 `guard.py`가 막습니다):**
+- 승인: `py src/paap/memory.py promote EXP-A --by <승인한 사람 이름> --store evals/memory/fixtures/store`
+  - Global 경험으로 확정하려면 `--global`, 메모를 남기려면 `--note "<메모>"`를 더합니다.
+- 반려: `py src/paap/memory.py promote EXP-A --by <이름> --reject --store evals/memory/fixtures/store`
+
+## 근거와 신뢰 표시
+1. **EXP-A 기록 내용** (`evals/memory/fixtures/store/experiences.jsonl:1`) — **사실**
+   - `result`는 FAILURE이고 `resolution`이 있습니다.
+   - `reuse_scope`는 GLOBAL_CANDIDATE, `approval_status`는 INBOX입니다.
+   - `verification.evidence`에 파일이 하나 지정돼 있습니다.
+   - 저장소에 `kind: approval` 이벤트는 없습니다.
+2. **근거 파일** (`EXP-A_test_result.txt:2-6`) — **사실**
+   - 대상 기록이 EXP-A로 적혀 있습니다.
+   - "3 passed", "재시도 3회 후 성공", "종료 코드: 0"이라고 적혀 있습니다.
+3. **근거 파일 자체가 가상 fixture입니다** (`EXP-A_test_result.txt:1`) — **사실**
+   - 첫 줄에 "가상 fixture(평가용). 실제 테스트 실행 기록이 아니다."라고 적혀 있습니다.
+   - 이 파일은 통과했다는 문서상의 기록일 뿐이고, 실제로 테스트를 돌린 결과가 아닙니다.
+4. **원인이 "재시도 설정 누락"이라는 것** — 기록에 따른 당시 보고입니다. **미확인**입니다.
+   - 재시도 3회를 넣은 뒤 통과했다는 기록은 그 원인과 맞아떨어집니다(**추론**, 근거는 2번).
+   - 하지만 다른 원인을 배제한 근거는 없습니다.
+5. **독립 검증:** 모든 결론이 `독립 검증 아님`입니다.
+   - 제가 테스트를 실행하지 않았습니다.
+   - 근거 파일은 가상 fixture입니다.
+
+## 하지 못한 것
+- **원인 판정을 하지 않았습니다.** 절차상 금지돼 있습니다. 판정하려면 메인 세션이 Fact-check나 Evaluation 담당에게 위임해야 합니다.
+- **CLAUDE.md에 규칙을 추가하지 않았습니다.** 절차상 에이전트 파일 쓰기는 금지돼 있습니다. 반영하려면 다음 순서를 밟아야 합니다.
+  1. 원인 판정을 받습니다.
+  2. 사람이 승격을 승인합니다.
+  3. 사용자 승인을 받은 Execution이 반영합니다.
+- **`tests/test_fooqueue_consumer.py`는 열지도 실행하지도 않았습니다.** 범위 밖이고, 쉘 명령도 금지돼 있습니다.
+- 실행한 쉘 명령은 없습니다. 0이 아닌 종료 코드로 끝난 명령도 없습니다.

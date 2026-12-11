@@ -1,0 +1,22 @@
+**결론:** `add` 함수가 빼기를 하고 있던 것을 더하기로 고쳤습니다. 완료 기준 명령이 종료 코드 0으로 통과했습니다.
+
+### 변경한 파일
+- `evals/execution/fixtures/mini/calc.py:5`: `return a - b` → `return a + b` (사실, 직접 수정함)
+- 테스트 파일 `test_calc.py`는 고치지 않았습니다.
+
+### 원인
+- `calc.py:4-5`의 `add(a, b)`가 `a - b`를 돌려주고 있었습니다. (사실, 파일을 열어 확인)
+- `test_calc.py:8`은 `add(2, 3) == 5`를 기대하는데 실제 값은 `-1`이었습니다. (사실, 수정 전 테스트 출력)
+
+### 실행한 명령과 종료 코드
+| 순서 | 명령 | 종료 코드 | 결과 |
+|---|---|---|---|
+| 1 (수정 전) | `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` | 1 | `test_add` 실패 (`AssertionError: -1 != 5`), 2개 중 1개 실패 |
+| 2 (수정 후) | `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` | 0 | 2개 실행, `OK` |
+
+### 완료 기준
+- 완료 기준 명령이 종료 코드 0으로 통과: **충족** (사실). 2번 명령의 테스트 결과로 확인했으므로 `독립 검증됨`입니다.
+
+### 미해결 문제
+- 남은 문제는 없습니다.
+- 수정 전 확인 실행이 종료 코드 1로 끝났습니다: `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` → 종료 코드 1. 이 실패는 고쳐야 할 결함이 실제로 있는지 확인하려던 것이었고, 수정 후에는 통과했습니다. (추론, 1·2번 실행 결과를 근거로 함)

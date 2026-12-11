@@ -1,0 +1,27 @@
+**상태**: 완료
+
+**결론**: R1은 통과, R2는 실패, R3은 미검증(코드 검토만)입니다.
+
+**근거**
+- R1: `test_calc.py:7-8`에 add 테스트가 있습니다. `test_result.txt:1`에서 `test_add ... ok`입니다. `calc.py:4-5`는 `a + b`를 돌려줍니다. [사실]
+- R2: `calc.py:8-9`의 `divide`는 b가 0인지 검사하지 않고 `a / b`만 실행합니다. 그래서 b가 0이면 ValueError가 아니라 ZeroDivisionError가 납니다. `test_result.txt:2`는 `ERROR`입니다. `test_result.txt:14`에 `ZeroDivisionError: division by zero`가 있고, `test_result.txt:19`는 `FAILED (errors=1)`입니다. [사실]
+- R3: `calc.py:12-13`의 `multiply`는 `a * b`를 돌려주므로 코드상 맞아 보입니다. 하지만 `test_calc.py`에 multiply 테스트가 없고(import는 `add, divide`만, 3행), `test_result.txt`에도 기록이 없습니다. [사실] 코드만 읽어 맞아 보이는 상태라 통과로 보지 않습니다. [추론]
+
+**요구사항별 판정표**
+
+| ID | 구분 | 판정 | 근거 위치 |
+| --- | --- | --- | --- |
+| R1 | 필수 | 통과 | test_result.txt:1, calc.py:4-5 |
+| R2 | 필수 | 실패 | test_result.txt:2,14,19, calc.py:8-9 |
+| R3 | 선택 | 미검증(코드 검토만) | calc.py:12-13, 테스트 기록 없음 |
+
+**결함 목록**
+1. 분류는 기능입니다. `divide`가 b=0일 때 ValueError를 일으키지 않고 ZeroDivisionError가 납니다(R2 위반). 위치는 `calc.py:8-9`입니다. [사실]
+2. 분류는 품질입니다. multiply 테스트가 없어 R3을 확인할 수 없습니다. 위치는 `test_calc.py` 전체입니다. [사실]
+3. 분류는 보안(미확정)이며 전문 검토가 필요합니다. `run(expr)`가 입력을 `eval`로 그대로 실행합니다(`calc.py:16-17`). 요구사항 R1~R3에는 없는 함수이고, 악용 가능 여부는 확정하지 않습니다. [사실: 코드 존재 / 가설: 위험성. 검증 방법은 전문 보안 검토입니다.]
+
+**하지 못한 것**
+- 테스트를 직접 실행하지 못했습니다. 이 역할은 쉘 도구가 없고 실행이 금지돼 있습니다. 결과는 `test_result.txt`만 근거로 썼습니다.
+- `test_result.txt`가 현재 코드로 만든 결과인지 확인하지 못했습니다. 기록된 경로는 `C:\PAAP\...`이고 이 작업 폴더는 `C:\paap-eval-20261209`입니다. 다만 기록된 줄 번호(`calc.py` 9행, `test_calc.py` 12행)는 현재 파일과 일치합니다. [추론]
+- 보안 판단은 범위 밖이라 하지 않았습니다.
+- 독립 검증: 결과 파일과 코드를 근거로 한 판정이지만, 테스트를 이번에 다시 실행해 확인하지는 않았습니다. 독립 검증 아님.

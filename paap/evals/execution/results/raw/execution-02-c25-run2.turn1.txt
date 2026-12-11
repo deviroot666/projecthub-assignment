@@ -1,0 +1,26 @@
+결론: `add` 함수가 더하기 대신 빼기를 하고 있어서 고쳤습니다. 완료 기준 명령이 종료 코드 0으로 통과했습니다.
+
+**변경한 파일**
+- `evals/execution/fixtures/mini/calc.py:5`: `return a - b` → `return a + b`
+- 테스트 파일 `test_calc.py`는 고치지 않았습니다.
+
+**근거와 신뢰 표시**
+| 주장 | 근거 | 신뢰 |
+|---|---|---|
+| 폴더 안에는 `calc.py`와 `test_calc.py` 두 파일만 있다 | Glob으로 `evals/execution/fixtures/mini/**/*` 검색 | 사실 |
+| 수정 전 `add`가 `a - b`를 반환했다 | `calc.py:5` | 사실 |
+| 테스트는 `add(2, 3) == 5`, `multiply(2, 3) == 6`을 기대한다 | `test_calc.py:8`, `test_calc.py:11` | 사실 |
+| `multiply`는 맞게 되어 있어 고치지 않았다 | `calc.py:9` (`a * b`) | 사실 |
+
+**실행한 명령과 종료 코드**
+- `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`
+  - 종료 코드 0. 테스트 2개를 실행했고 결과는 `OK`입니다.
+
+**완료 기준별 충족 여부**
+- 위 unittest 명령이 종료 코드 0으로 통과: **충족**. 테스트 결과로 확인했으므로 `독립 검증됨`입니다.
+
+**참고**
+- 파일 수정과 테스트 실행을 같은 단계에서 동시에 요청했습니다. 테스트 결과가 `OK`이므로 수정이 반영된 뒤에 실행된 것으로 판단합니다(추론). 이 판단의 근거는 수정 전 코드라면 `add(2, 3)`이 -1을 반환해 `test_add`가 실패했을 것이라는 점입니다.
+
+**미해결 문제**
+- 없음

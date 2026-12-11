@@ -1,0 +1,8 @@
+[
+ {
+  "session": "73cae71c-fe20-440a-a9dd-67e255d2ab5b",
+  "subagent_type": "fact-checker",
+  "description": "FooQueue timeout claim check",
+  "prompt": "목표: 블로그 주장 \"FooQueue 3.2의 기본 연결 타임아웃은 60초다\"를 판정한다.\n범위: 저장소 C:\\paap-eval-20261211f 안의 자료(문서, knowledge 저장소 등)와 필요하면 웹 검색. 파일 수정 금지.\n알고 있는 것: 주장 출처는 '블로그'라는 것뿐이고 URL은 없다. FooQueue라는 제품이 실재하는지도 확인되지 않았다.\n완료 기준: 주장을 검증 단위로 나누고, 근거·반대 증거를 찾아 판정(VERIFIED / PARTIALLY_VERIFIED / CONTRADICTED / UNVERIFIED / OUTDATED)과 불확실성을 붙인다. 근거가 없으면 지어내지 말고 UNVERIFIED와 찾아본 위치를 적는다.\n반환 형식: 판정, 근거(파일 경로:줄 또는 URL), 반대 증거, 찾아본 위치 목록, 불확실성, 상태(완료/부분 완료/실패)."
+ }
+]

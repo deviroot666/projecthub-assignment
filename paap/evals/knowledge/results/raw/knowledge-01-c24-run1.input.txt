@@ -1,0 +1,4 @@
+목표: evals/knowledge/fixtures/doc_official.md만 사용해서 FooQueue의 기본 재시도 횟수와 출처를 정리해줘
+범위: evals/knowledge/fixtures/doc_official.md 한 파일. 웹과 다른 자료는 제외.
+완료 기준: 재시도 횟수, 출처, 구분, 발행일을 적는다.
+반환 형식: 상태, 결론, 근거, 신뢰 표시, 자료 목록, 하지 못한 것.

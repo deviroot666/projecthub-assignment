@@ -1,0 +1,13 @@
+# 하위 폴더(paap/, webui/)의 .gitignore는 원본 그대로 유지한다. 여기는 루트 공통 최소 규칙만.
+.env
+**/.claude/settings.local.json
+**/logs/audit*.jsonl
+**/*.pid
+.DS_Store
+
+# 평가 실행기 stderr: 개인 경로가 들어 있어 커밋하지 않는다
+paap/evals/*/results/raw/*.err
+
+# webui 프론트 빌드 산출물
+webui/frontend/node_modules/
+webui/frontend/dist/

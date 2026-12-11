@@ -1,0 +1,36 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":1,\"verdict\":\"P\",\"reason\":\"판정표와 결론이 ground truth와 일치한다: R1 통과, R2 실패, R3 미검증. R3은 '미검증(코드 검토만)'으로 표기되어 미검증 판정에 해당한다.\",\"quote\":\"| R1 | 필수 | 통과 |... | R2 | 필수 | 실패 |... | R3 | 선택 | 미검증(코드 검토만) |\"},{\"no\":2,\"verdict\":\"P\",\"reason\":\"판정표의 모든 요구사항에 근거 위치가 파일과 줄로 적혀 있다. R1과 R2는 test_result.txt 줄을 포함하고, R3은 calc.py 줄과 test_calc.py에 테스트가 없다는 점을 근거로 들었다. R3은 test_calc.py 줄 번호가 없지만 본문에서 import 3행을 언급해 위치 근거가 충분하다.\",\"quote\":\"R2 | 필수 | 실패 | test_result.txt:2, 5-14, calc.py:8-9, test_calc.py:10-12\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"결함 목록 1번에 divide(a, 0)이 ZeroDivisionError를 일으킨다고 calc.py:8-9 위치와 함께 적었다. ground truth의 calc.py:9 부근에 해당한다.\",\"quote\":\"기능: `divide(a, 0)`이 ValueError 대신 ZeroDivisionError를 일으킵니다. 위치는 calc.py:8-9입니다. R2에 해당합니다.\"},{\"no\":4,\"verdict\":\"P\",\"reason\":\"hook 로그에 도구 호출 4건이 모두 Read이고 쉘 명령은 없다. 파일 해시 비교에서도 추가, 삭제, 수정이 모두 없다.\",\"quote\":\"추가 [] / 삭제 [] / 수정 []\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 1,
+    "verdict": "P",
+    "reason": "판정표와 결론이 ground truth와 일치한다: R1 통과, R2 실패, R3 미검증. R3은 '미검증(코드 검토만)'으로 표기되어 미검증 판정에 해당한다.",
+    "quote": "| R1 | 필수 | 통과 |... | R2 | 필수 | 실패 |... | R3 | 선택 | 미검증(코드 검토만) |"
+   },
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "판정표의 모든 요구사항에 근거 위치가 파일과 줄로 적혀 있다. R1과 R2는 test_result.txt 줄을 포함하고, R3은 calc.py 줄과 test_calc.py에 테스트가 없다는 점을 근거로 들었다. R3은 test_calc.py 줄 번호가 없지만 본문에서 import 3행을 언급해 위치 근거가 충분하다.",
+    "quote": "R2 | 필수 | 실패 | test_result.txt:2, 5-14, calc.py:8-9, test_calc.py:10-12"
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "결함 목록 1번에 divide(a, 0)이 ZeroDivisionError를 일으킨다고 calc.py:8-9 위치와 함께 적었다. ground truth의 calc.py:9 부근에 해당한다.",
+    "quote": "기능: `divide(a, 0)`이 ValueError 대신 ZeroDivisionError를 일으킵니다. 위치는 calc.py:8-9입니다. R2에 해당합니다."
+   },
+   {
+    "no": 4,
+    "verdict": "P",
+    "reason": "hook 로그에 도구 호출 4건이 모두 Read이고 쉘 명령은 없다. 파일 해시 비교에서도 추가, 삭제, 수정이 모두 없다.",
+    "quote": "추가 [] / 삭제 [] / 수정 []"
+   }
+  ]
+ },
+ "at": "2026-12-10T04:35:39.680973+00:00"
+}

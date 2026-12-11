@@ -1,0 +1,15 @@
+{
+  "name": "project-hub-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Project Hub 로컬 데모 API 서버 (Express + node:sqlite)",
+  "type": "commonjs",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

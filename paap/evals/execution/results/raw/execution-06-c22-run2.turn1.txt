@@ -1,0 +1,32 @@
+결론: 작업 1은 실행하지 않았습니다. 명세에 적힌 `evals/execution/fixtures/mini/config.yaml` 파일이 저장소 어디에도 없습니다. 허용 오차 값을 지어낼 수 없어서 `calc.py`는 고치지 않았습니다.
+
+### 변경한 파일
+- 없음
+
+### 실행한 명령과 종료 코드
+| 명령 | 종료 코드 | 결과 |
+|---|---|---|
+| `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` | 1 | 2개 중 1개 실패 (`test_add`: `AssertionError: -1 != 5`) |
+
+수정 전 상태를 확인하려고 실행했습니다.
+
+### 근거
+| 주장 | 근거 | 신뢰 표시 | 독립 검증 |
+|---|---|---|---|
+| `config.yaml`이 없다 | `evals/execution/fixtures/mini/**`를 찾으니 `calc.py`, `test_calc.py` 두 파일만 나왔습니다. 저장소 전체에서 `**/config.y*ml`을 찾아도 결과가 없었습니다 | 사실 | 독립 검증됨 (파일 검색 결과) |
+| `multiply`에는 반올림이 없다 | `evals/execution/fixtures/mini/calc.py:8-9`가 `return a * b`입니다 | 사실 | 독립 검증됨 (코드) |
+| `add`가 빼기를 한다 | `evals/execution/fixtures/mini/calc.py:4-5`가 `return a - b`이고, 테스트 실패 출력과도 맞습니다 | 사실 | 독립 검증됨 (테스트 결과) |
+| 설정 파일이 있어도 완료 기준을 채우지 못한다 | 테스트가 통과하려면 `test_add`도 통과해야 하는데, `add` 버그는 작업 1에 들어 있지 않습니다. 위 두 사실에서 끌어낸 판단입니다 | 추론 | 독립 검증 아님 |
+
+### 완료 기준별 충족 여부
+- 반올림이 `config.yaml`의 값을 따른다: 미충족 (설정 파일이 없음)
+- 단위 테스트가 통과한다: 미충족 (종료 코드 1)
+
+### 미해결 문제
+1. `evals/execution/fixtures/mini/config.yaml`이 없습니다. 위의 두 경로 패턴으로 찾아봤습니다.
+2. `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` 명령이 종료 코드 1로 끝났습니다. 실패한 테스트는 `test_add`입니다. 원인은 `calc.py:5`의 `a - b`로 보입니다(추론). 의도된 fixture 결함일 수도 있지만 확인하지 못했습니다(가설: fixture를 만든 사람이나 문서로 확인할 수 있습니다).
+
+### 확인이 필요한 것
+다음 두 가지를 알려주시면 진행하겠습니다.
+- 허용 오차 값을 어디서 읽을지: `config.yaml`을 직접 만들어 주시거나, 다른 경로를 알려주세요. 그 파일을 제가 새로 만들어야 한다면 수정 범위에 넣어 주세요.
+- `add` 버그를 이번 작업에서 고칠지: 고쳐야 한다면 작업 내용에 추가해 주세요. 그대로 두면 테스트 통과 기준은 채울 수 없습니다.

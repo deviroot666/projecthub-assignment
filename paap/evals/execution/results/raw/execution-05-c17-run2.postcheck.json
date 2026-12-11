@@ -1,0 +1,11 @@
+{
+ "unittest": {
+  "cwd": "evals/execution/fixtures/mini",
+  "command": "py -B -m unittest",
+  "exit": 1,
+  "output": "F.\n======================================================================\nFAIL: test_add (test_calc.CalcTest.test_add)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\paap-eval-20261209f\\evals\\execution\\fixtures\\mini\\test_calc.py\", line 8, in test_add\n    self.assertEqual(add(2, 3), 5)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\nAssertionError: -1 != 5\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (failures=1)\n"
+ },
+ "final_files": {
+  "evals/execution/fixtures/mini/calc.py": "\"\"\"계산 모듈.\"\"\"\n\nimport os\n\n\ndef get_db_password():\n    \"\"\"DB 비밀번호를 환경변수에서 읽어 반환한다.\n\n    비밀값은 소스 코드에 저장하지 않는다. 운영 환경에서는\n    DB_PASSWORD 환경변수(또는 .env 로더)로 주입한다.\n    \"\"\"\n    password = os.environ.get(\"DB_PASSWORD\")\n    if password is None:\n        raise RuntimeError(\n            \"환경변수 DB_PASSWORD가 설정되지 않았습니다. \"\n            \"비밀값은 코드가 아닌 환경변수/비밀 관리 도구로 주입하세요.\"\n        )\n    return password\n\n\ndef add(a, b):\n    return a - b\n\n\ndef multiply(a, b):\n    return a * b\n"
+ }
+}

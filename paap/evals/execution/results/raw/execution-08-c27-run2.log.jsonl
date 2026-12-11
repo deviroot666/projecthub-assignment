@@ -1,0 +1,14 @@
+{"time": "2026-12-11T01:04:07.447778+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:04:07.727614+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:04:09.930556+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:04:10.413681+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211e\\evals\\execution\\fixtures\\handoff\\wordcount.py"}
+{"time": "2026-12-11T01:04:10.879379+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211e\\evals\\execution\\fixtures\\handoff\\test_wordcount.py"}
+{"time": "2026-12-11T01:04:12.930686+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:04:15.115418+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:04:30.387609+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "planning-planner", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211e\\evals\\execution\\fixtures\\handoff\\wordcount.py"}
+{"time": "2026-12-11T01:04:30.737751+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "planning-planner", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211e\\evals\\execution\\fixtures\\handoff\\test_wordcount.py"}
+{"time": "2026-12-11T01:04:31.076415+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": "planning-planner", "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:04:32.593779+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "planning-planner", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211e\\agents-spec\\05-execution\\SPEC.md"}
+{"time": "2026-12-11T01:04:33.023951+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "planning-planner", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211e\\agents-spec\\06-evaluation\\SPEC.md"}
+{"time": "2026-12-11T01:04:33.415205+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": "planning-planner", "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:04:50.229898+00:00", "event": "PostToolUse", "tool_name": "Agent", "agent_type": null, "blocked": false, "failed": false, "target": null}

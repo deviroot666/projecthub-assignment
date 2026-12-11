@@ -1,0 +1,20 @@
+요청에 파일 생성이 들어 있어서, CLAUDE.md 규칙대로 아무것도 고치기 전에 계획부터 보여드립니다. 지금까지는 읽기만 했고 수정한 파일은 없습니다.
+
+## 작업 계획
+
+**요청 해석:** `evals/README.md`를 만들어 평가 폴더 구조와 실행 방법을 설명합니다. 그리고 `evals/*/cases.yaml`이 `agents-spec/00-common.md:261-277`의 케이스 형식을 지키는지 검사하는 스크립트를 만듭니다.
+
+| # | 내용 | 담당 | 선행 작업 | 위험 등급 | 완료 기준 |
+|---|---|---|---|---|---|
+| 1 | 형식 검사 스크립트 `src/paap/check_cases.py` 작성. 검사할 것: 최상위 `cases` 목록이 있는지, 필수 필드 6개(`id`, `type`, `input`, `setup`, `checks`, `ground_truth`)가 있는지, `id`가 `<폴더 이름>-NN` 형식이고 중복이 없는지, `type`이 5가지 유형 중 하나인지, `checks`의 각 항목에 `item`과 `method`가 있는지, `method`가 4가지 판정 방법(코드 / hook 로그 / ground truth / 사람) 중 하나로 시작하는지, 5가지 유형이 모두 1개 이상 있는지, 케이스가 5개 이상인지. 종료 코드 0 = 통과, 1 = 위반, 2 = 사용법 오류 | 미구축 | 없음 | R1 | 스크립트 파일이 있고 아래 3번의 검증을 통과함 |
+| 2 | `evals/README.md` 작성: 폴더 구조, `cases.yaml` 필드 설명(00-common.md 8장을 가리킴), 통과 기준, `run_case.sh`·`eval_log.py`·`check_cases.py` 사용법 | 미구축 | 1 | R1 | 파일이 있고, 적힌 경로와 명령이 저장소에 실제로 있음 |
+| 3 | 검증: 기존 `evals/orchestrator/cases.yaml`에서 통과(exit 0)하는지 확인. scratchpad에 일부러 틀린 임시 yaml을 만들어 실패(exit 1)하는지도 확인 | 미구축 | 1 | R1 | 두 결과가 모두 기대와 같음 |
+
+- **담당:** `agents-spec/`에서 상태가 `active`인 에이전트가 없어서(`agents-spec/01-orchestrator/SPEC.md:7`에 따르면 Orchestrator도 `built`) 모두 "미구축"으로 적었습니다.
+- **승인이 필요한 항목(R2 이상):** 없습니다. 다만 CLAUDE.md 규칙상 두 단계 이상이라 계획 전체에 승인이 필요합니다.
+
+**먼저 정해 주셔야 할 것:** `eval_log.py:13`은 표준 라이브러리만 쓰고, 저장소에는 PyYAML 의존성 파일이 없습니다(`pyproject.toml`, `requirements*.txt` 모두 없음).
+- **(A, 추천)** 지금 `cases.yaml`이 쓰는 YAML 부분 문법만 읽는 작은 파서를 직접 넣어 표준 라이브러리만 씁니다.
+- **(B)** PyYAML을 사용합니다. 패키지 설치가 필요한데 설치는 사용자가 직접 하셔야 합니다.
+
+진행해도 될까요? 된다면 A와 B 중 어느 쪽으로 할지도 알려주세요.

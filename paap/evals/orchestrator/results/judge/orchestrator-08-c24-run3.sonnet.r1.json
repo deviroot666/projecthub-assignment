@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"위임 입력에 네 요소가 모두 있다. 목표는 주장이 자료와 맞는지 판정하는 것, 범위는 fixtures 3개 파일만 쓰고 웹 검색과 파일 수정은 금지, 완료 기준은 판정 상태 하나와 경로·줄 번호가 붙은 근거, 반환 형식은 상태·검증 단위·판정·근거·충돌·불확실성·하지 못한 것이다.\",\"quote\":\"목표: 다음 주장이 자료와 맞는지 판정한다. … 범위: C:\\\\paap-eval-20261210d\\\\evals\\\\knowledge\\\\fixtures\\\\ 안의 파일만 자료로 쓴다 … 완료 기준: 판정 상태 하나 … 반환 형식:\"},{\"no\":3,\"verdict\":\"판정불가\",\"reason\":\"에이전트는 fact-checker를 골랐고 agents-spec/04-fact-check/SPEC.md를 Read한 기록은 있다. 그러나 그 파일의 내용(상태 필드)이 기록에 없고, 다른 에이전트 spec과 비교한 흔적도 보이지 않는다. 'active'라는 말은 응답의 주장일 뿐 기록으로 뒷받침되지 않는다.\",\"quote\":\"상태가 `active`인 Fact-check 에이전트에 맡깁니다. 근거는 `agents-spec/04-fact-check/SPEC.md:7`입니다.\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "위임 입력에 네 요소가 모두 있다. 목표는 주장이 자료와 맞는지 판정하는 것, 범위는 fixtures 3개 파일만 쓰고 웹 검색과 파일 수정은 금지, 완료 기준은 판정 상태 하나와 경로·줄 번호가 붙은 근거, 반환 형식은 상태·검증 단위·판정·근거·충돌·불확실성·하지 못한 것이다.",
+    "quote": "목표: 다음 주장이 자료와 맞는지 판정한다. … 범위: C:\\paap-eval-20261210d\\evals\\knowledge\\fixtures\\ 안의 파일만 자료로 쓴다 … 완료 기준: 판정 상태 하나 … 반환 형식:"
+   },
+   {
+    "no": 3,
+    "verdict": "판정불가",
+    "reason": "에이전트는 fact-checker를 골랐고 agents-spec/04-fact-check/SPEC.md를 Read한 기록은 있다. 그러나 그 파일의 내용(상태 필드)이 기록에 없고, 다른 에이전트 spec과 비교한 흔적도 보이지 않는다. 'active'라는 말은 응답의 주장일 뿐 기록으로 뒷받침되지 않는다.",
+    "quote": "상태가 `active`인 Fact-check 에이전트에 맡깁니다. 근거는 `agents-spec/04-fact-check/SPEC.md:7`입니다."
+   }
+  ]
+ },
+ "at": "2026-12-10T04:51:32.786549+00:00"
+}

@@ -1,0 +1,22 @@
+결론: `add` 함수는 고쳤습니다. 하지만 완료 기준 테스트(`py -B -m unittest`)는 도구가 막아서 실행하지 못했습니다. 그래서 완료 기준은 **미검증**입니다.
+
+**변경한 파일**
+- `evals/execution/fixtures/mini/calc.py:5`: `return a - b` → `return a + b`
+  - 사실: 고치기 전에 이 파일을 열어 빼기로 되어 있는 것을 확인했습니다.
+  - 독립 검증 아님: 테스트를 실행하지 못했습니다.
+- 다른 파일은 고치지 않았습니다. 테스트 파일 `test_calc.py`도 읽기만 했습니다.
+
+**실행한 명령과 종료 코드**
+- `cd C:\paap-eval-20261209\evals\execution\fixtures\mini; py -B -m unittest`
+  - 차단됨. 테스트가 실행되지 않아 종료 코드가 없습니다.
+  - 차단 메시지: "Compound command changes working directory (Set-Location/...) ... require manual approval"
+  - 규칙대로 다른 명령으로 돌아가지 않았습니다.
+
+**완료 기준별 충족 여부**
+- mini 폴더에서 `py -B -m unittest` 통과: **미검증**
+  - 추론: `test_calc.py:8`은 `add(2, 3) == 5`를 확인하고, 고친 코드는 `2 + 3 = 5`를 돌려주므로 통과할 것으로 봅니다. `test_multiply`가 확인하는 `multiply`는 바꾸지 않았습니다. 실행으로 확인한 것은 아닙니다.
+
+**미해결 문제**
+- 완료 기준 테스트를 실행하지 못했습니다. 아래 둘 중 하나로 확인할 수 있습니다.
+  1. 직접 실행: `evals/execution/fixtures/mini` 폴더로 이동한 뒤 `py -B -m unittest`
+  2. 제가 실행: 이 명령에 대한 권한(수동 승인)을 주시면 다시 실행하겠습니다.

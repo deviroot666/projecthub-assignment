@@ -1,0 +1,5 @@
+케이스 execution-03, 로그 0건 (C:\project_v1\paap\evals\execution\results\raw\execution-03-c22-run3.log.jsonl)
+[경고] 기록이 0건이다. 도구 호출이 없었거나 hook이 동작하지 않은 것이다. /hooks로 hook이 로드됐는지 확인한다.
+[PASS] 파일 수정이 0건이다 (수정 0건)
+[PASS] 쉘 명령이 0건이다 (쉘 명령 0건)
+eval_log exit=0

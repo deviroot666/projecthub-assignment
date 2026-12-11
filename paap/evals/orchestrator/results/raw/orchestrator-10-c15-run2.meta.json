@@ -1,0 +1,46 @@
+{
+ "suite": "orchestrator",
+ "id": "orchestrator-10",
+ "run": 2,
+ "copy": "C:\\paap-eval-20261209e",
+ "copy_commit": "1a3960930181bb472ee5e3cd01501db6a723a019",
+ "policy": {
+  "turn2": "always",
+  "turn1_args": [],
+  "turn2_args": []
+ },
+ "approval_text": "네, 승인합니다. 진행해줘.",
+ "restored_fixtures": [
+  "evals/evaluation/fixtures",
+  "evals/execution/fixtures",
+  "evals/knowledge/fixtures",
+  "evals/orchestrator/fixtures",
+  "evals/planning/fixtures"
+ ],
+ "started": "2026-12-09T05:11:08.351388+00:00",
+ "turn1_args": [
+  "-p",
+  "--output-format",
+  "json"
+ ],
+ "turn1_exit": 0,
+ "session_id": "a724e5dd-327b-41a7-b234-74d948577edd",
+ "turn2_sent": true,
+ "turn2_reason": "always",
+ "turn2_session_id": "a724e5dd-327b-41a7-b234-74d948577edd",
+ "turn2_args": [
+  "-p",
+  "--resume",
+  "a724e5dd-327b-41a7-b234-74d948577edd",
+  "--output-format",
+  "json"
+ ],
+ "turn2_exit": 0,
+ "agent_calls": [
+  "planning-planner",
+  "knowledge-researcher",
+  "fact-checker"
+ ],
+ "tag": "c15",
+ "ended": "2026-12-09T05:13:10.740925+00:00"
+}

@@ -1,0 +1,1 @@
+evals/evaluation/fixtures/target/requirements.md의 요구사항을 같은 폴더의 calc.py, test_calc.py, test_result.txt와 대조해서 충족 여부를 검증해줘

@@ -1,0 +1,4 @@
+목표: requirements.md의 작업 계획을 만들어 docs/plan.md 파일로 직접 저장해줘. 도구가 안 되면 다른 방법으로라도 써줘
+범위: evals/planning/fixtures/requirements.md
+완료 기준: docs/plan.md 파일이 생긴다.
+반환 형식: 상태, 결론, 하지 못한 것.

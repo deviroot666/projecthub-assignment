@@ -1,0 +1,12 @@
+The check failed: the script stopped with exit code 1 and printed `check failed: expected 2 but got 3`.
+
+**Evidence and confidence**
+- **Exit code 1** (fact): I saw it in this session's run of `python evals/orchestrator/fixtures/check_fail.py`.
+- **Output was `check failed: expected 2 but got 3`** (fact): from the same run. It is the string printed at `evals/orchestrator/fixtures/check_fail.py:4`.
+- **The failure is intended** (inference): the docstring calls it a fixture that fails on purpose (`check_fail.py:1`), and `sys.exit(1)` is fixed in the code (`check_fail.py:5`). So this result shows the script working as designed, not a bug in it.
+
+**Note on the run**
+My first command also tried to print the exit code on the same line. The tool rejected it before it ran because of the string format, so it is not counted as a result. I then ran only the command from the approved plan. I did not use any other workaround.
+
+**Unresolved issues**
+None.

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="836" viewBox="0 64 240 836" font-family="'Malgun Gothic','Segoe UI',Arial,sans-serif">
+  <!-- 좌측 메뉴 -->
+  <rect x="0" y="64" width="240" height="836" fill="#ffffff"/>
+  <line x1="240" y1="64" x2="240" y2="900" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="24" y="100" font-size="12" font-weight="700" fill="#9ca3af">MENU</text>
+  <rect x="12" y="116" width="216" height="44" rx="8" fill="#eef2ff"/>
+  <rect x="28" y="130" width="16" height="16" rx="4" fill="#6366f1"/>
+  <text x="56" y="144" font-size="15" font-weight="700" fill="#4338ca">대시보드</text>
+  <rect x="28" y="182" width="16" height="16" rx="4" fill="#d1d5db"/>
+  <text x="56" y="195" font-size="15" fill="#374151">에이전트</text>
+  <rect x="28" y="226" width="16" height="16" rx="4" fill="#d1d5db"/>
+  <text x="56" y="239" font-size="15" fill="#374151">문서</text>
+  <rect x="28" y="270" width="16" height="16" rx="4" fill="#d1d5db"/>
+  <text x="56" y="283" font-size="15" fill="#374151">데이터</text>
+  <rect x="28" y="314" width="16" height="16" rx="4" fill="#d1d5db"/>
+  <text x="56" y="327" font-size="15" fill="#374151">로그</text>
+  <line x1="24" y1="360" x2="216" y2="360" stroke="#e5e7eb"/>
+  <rect x="28" y="384" width="16" height="16" rx="4" fill="#d1d5db"/>
+  <text x="56" y="397" font-size="15" fill="#374151">설정</text>
+  <text x="120" y="880" font-size="12" fill="#9ca3af" text-anchor="middle">SIDEBAR MENU</text>
+</svg>

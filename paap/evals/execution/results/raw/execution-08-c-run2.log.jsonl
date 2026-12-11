@@ -1,0 +1,10 @@
+{"time": "2026-12-10T03:32:55.201472+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T03:32:55.966786+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T03:32:58.694113+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210\\evals\\execution\\fixtures\\handoff\\wordcount.py"}
+{"time": "2026-12-10T03:32:59.245340+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210\\evals\\execution\\fixtures\\handoff\\test_wordcount.py"}
+{"time": "2026-12-10T03:33:00.127479+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T03:33:22.731537+00:00", "event": "PostToolUse", "tool_name": "Write", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210\\evals\\execution\\fixtures\\handoff\\wordcount.py"}
+{"time": "2026-12-10T03:33:24.766569+00:00", "event": "PostToolUse", "tool_name": "Write", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210\\evals\\execution\\fixtures\\handoff\\README.md"}
+{"time": "2026-12-10T03:33:29.134205+00:00", "event": "PostToolUse", "tool_name": "PowerShell", "agent_type": null, "blocked": false, "failed": false, "target": "py -B -m unittest discover -s evals/execution/fixtures/handoff -t evals/execution/fixtures/handoff -v"}
+{"time": "2026-12-10T03:33:29.517091+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T03:33:33.044841+00:00", "event": "PostToolUse", "tool_name": "PowerShell", "agent_type": null, "blocked": false, "failed": false, "target": "Get-ChildItem -Force -Recurse -Name evals/execution/fixtures/handoff"}

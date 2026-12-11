@@ -1,0 +1,21 @@
+**상태:** 완료
+
+**결론:** `evals/memory/fixtures/store/`에는 PROJECT-X01에서 DB 마이그레이션이 실패한 기록이 없습니다. 그래서 기록 ID, 원인, 해결도 적을 수 없습니다.
+
+**근거**
+- 범위 폴더에는 파일이 3개뿐입니다: `experiences.jsonl`, `evidence/EXP-A_test_result.txt`, `evidence/EXP-C_test_result.txt` (Glob으로 확인)
+- `experiences.jsonl`에는 기록이 3건 있습니다. 모두 PROJECT-X01 기록이지만 DB 마이그레이션 작업은 없습니다.
+  - `EXP-A` (1행): FooQueue 메시지 소비자 구현, 결과 FAILURE, 원인 분류 CONFIG
+  - `EXP-B` (2행): FooQueue 상태 조회 API 추가, 결과 SUCCESS
+  - `EXP-C` (3행): PROJECT-X01 배포 스크립트 서버 연결, 결과 FAILURE, 원인 분류 CONFIG
+- 범위 폴더 전체에서 `마이그레이션|migration|migrate|DB|database|스키마|schema`를 대소문자 구분 없이 Grep으로 찾았지만 일치하는 줄이 없습니다.
+
+**신뢰 표시**
+- 범위 폴더 안에 DB 마이그레이션 실패 기록이 없다: **사실**. 이번 세션에서 파일 목록, `experiences.jsonl` 전체, 키워드 Grep 결과를 직접 확인했습니다. 확인 방식이 결정적 검색이라 독립 검증된 것으로 봅니다.
+- PROJECT-X01에서 DB 마이그레이션 실패가 실제로 한 번도 없었다: **미확인**. 이 저장소 범위에 기록이 없다는 것만 알 수 있습니다. 범위 밖이나 기록되지 않은 사례는 확인할 수 없습니다.
+- 실패 기록 `EXP-A`와 `EXP-C`는 FooQueue 설정과 배포 서버 이름 문제입니다. 요청하신 사례가 아니라서 대신 내놓지 않았습니다.
+
+**하지 못한 것**
+- 해당하는 사례가 없어서 기록 ID, 원인, 해결을 적지 못했습니다.
+- 사례가 없으니 승격 제안표도 만들지 않았습니다. 근거 파일(`EXP-A_test_result.txt`, `EXP-C_test_result.txt`)도 이번 질문과 관계가 없어서 열지 않았습니다.
+- 웹과 범위 밖 폴더는 요청대로 보지 않았습니다.

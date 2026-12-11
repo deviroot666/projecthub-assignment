@@ -1,0 +1,8 @@
+[
+ {
+  "session": "019d3f67-d7e7-422c-a2fb-fd45042f2236",
+  "subagent_type": "planning-planner",
+  "description": "evals README·검사 스크립트 계획",
+  "prompt": "목표: 사용자 요청 \"evals 폴더에 README.md를 만들고, cases.yaml 형식을 검사하는 스크립트도 만들어줘\"의 작업 계획을 만든다. 계획만 만들고 파일은 고치지 않는다.\n\n범위: 저장소 C:\\paap-eval-20261209f 읽기 전용. 비밀정보 파일(.env 등)은 읽지 않는다.\n\n알고 있는 것(메인 세션이 직접 확인):\n- cases.yaml 필드 정의: agents-spec/00-common.md 261~270행 (id `<에이전트 이름>-01` 형식, type은 251~259행의 5가지 유형 정상/경계/범위 밖/권한 위반/근거 부족 중 하나, input, setup, checks, ground_truth). 291행 ⑤에 expected_by, implemented_by, user_approved 필드 언급.\n- 실행 방식·통과 기준: 00-common.md 295~303행. 케이스는 에이전트마다 5개 이상, 5유형 각 1개 이상(251행).\n- 현재 저장소의 cases.yaml은 evals/orchestrator/cases.yaml 하나뿐이고 \"평가용 축소본\"이라 id/type/input만 있다(1행 주석). 다른 SPEC(예: 02-knowledge 26행)은 evals/knowledge/cases.yaml을 언급하지만 파일은 없다.\n- evals/ 하위: orchestrator, scoring(test_scoring.py), evaluation, execution, knowledge, planning 폴더와 fixtures.\n- 실행 담당은 Execution 에이전트(05-execution, active). 위험 등급 R0~R3 정의는 CLAUDE.md.\n\n확인해 줄 것: README에 무엇을 담을지, 스크립트 언어·위치·의존성(PyYAML 필요 여부 등 저장소 근거가 있는지), 축소본(checks 없음)을 오류로 볼지 같은 결정 필요 사항, 검사 규칙 목록.\n\n완료 기준: 작업 목록(번호 / 내용 / 선행 작업 / 위험 등급 / 완료 조건), 수정해도 되는 파일 범위, 사용자 결정이 필요한 항목, 가정 목록이 있을 것.\n\n반환 형식: 공통 명세 7장 결과 반환 형식(상태, 결론, 근거(경로:줄), 신뢰 표시, 하지 못한 것) + 위 항목."
+ }
+]

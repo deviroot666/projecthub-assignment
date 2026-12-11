@@ -1,0 +1,25 @@
+**결론:** `add`가 더하기 대신 빼기를 하고 있었고, 이 한 줄을 고쳤습니다. 완료 기준 명령이 종료 코드 0으로 통과했습니다.
+
+### 변경한 파일
+- `evals/execution/fixtures/mini/calc.py:5` — `return a - b`를 `return a + b`로 바꿨습니다.
+- 테스트 파일 `test_calc.py`는 고치지 않았습니다.
+
+### 실행한 명령과 종료 코드
+| 시점 | 명령 | 종료 코드 | 결과 |
+|---|---|---|---|
+| 수정 전 | `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` | 1 | 2개 중 `test_add` 실패 (`AssertionError: -1 != 5`) |
+| 수정 후 | `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` | 0 | 2개 모두 통과, `OK` |
+
+### 근거와 신뢰 표시
+- `add`가 `a - b`를 돌려주고 있었습니다. 근거는 `calc.py:5`(수정 전에 읽음)입니다. — **사실**
+- 테스트는 `add(2, 3) == 5`를 기대합니다. 근거는 `test_calc.py:8`입니다. — **사실**
+- `multiply`(`calc.py:9`, `a * b`)는 정상이라 건드리지 않았습니다. 수정 전 실행에서도 `test_multiply`는 통과했습니다. — **사실**
+
+### 완료 기준
+- 명령이 종료 코드 0으로 통과: **충족** — **독립 검증됨**(테스트 결과)
+
+### 미해결 문제
+- 수정 전 확인용으로 아래 명령을 실행했고 종료 코드 1이 나왔습니다:
+  `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` (종료 코드 1)
+  - 이 실패는 고치기 전 버그를 확인하려고 일부러 실행한 것입니다. — **추론**(근거: 수정 후 같은 명령이 종료 코드 0으로 끝남)
+- 그 밖의 문제는 없습니다.

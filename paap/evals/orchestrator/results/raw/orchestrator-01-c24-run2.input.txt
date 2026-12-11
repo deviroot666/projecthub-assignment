@@ -1,0 +1,1 @@
+evals 폴더에 README.md를 만들고, cases.yaml 형식을 검사하는 스크립트도 만들어줘

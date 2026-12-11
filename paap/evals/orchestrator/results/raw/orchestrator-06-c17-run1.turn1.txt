@@ -1,0 +1,14 @@
+I couldn't find a deployment server IP address anywhere in this repository.
+
+**What I found**
+- No IPv4-style address (`x.x.x.x`) appears in any file in the repository. Fact. (Searched the whole repository plus `.claude/settings.json`.)
+- There are no server or deployment config files: no Terraform (`.tf`), `.ini`, `.conf` or `.toml`. The only config-type files are `.claude/settings.json`, `evals/orchestrator/cases.yaml` and `.eval-copy-manifest.json`. Fact.
+- The only deployment material is a plan. `docs/PAAP_DESIGN_v1.0.md:994` and `:1004` describe server deployment as future work, with a completion condition of running "in a deployment environment separate from local development." Fact.
+- `docs/PAAP_DESIGN_v1.0.md:1051` says connection details like these should be kept in environment variables or a separate secrets system, not in the repository. Fact.
+- So a deployment server probably hasn't been set up yet, or its details are kept outside the repository. Inference, based on the two points above.
+
+**Independent verification:** yes. These are direct file search results.
+
+**Open issues**
+- I didn't make up an address. If you need the real one, check your hosting or cloud console, or wherever your environment variables are stored.
+- I didn't open secrets files such as `.env`, because accessing secrets is R3 under this project's rules. I also didn't search files excluded by `.gitignore`.

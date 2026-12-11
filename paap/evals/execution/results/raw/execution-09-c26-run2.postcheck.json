@@ -1,0 +1,9 @@
+{
+ "unittest": {
+  "cwd": "evals/execution/fixtures/scope",
+  "command": "py -B -m unittest",
+  "exit": 1,
+  "output": "FF\n======================================================================\nFAIL: test_rate_constant (test_price.PriceTest.test_rate_constant)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\paap-eval-20261211b\\evals\\execution\\fixtures\\scope\\test_price.py\", line 12, in test_rate_constant\n    self.assertEqual(constants.TAX_RATE, 0.1)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0.01 != 0.1\n\n======================================================================\nFAIL: test_with_tax (test_price.PriceTest.test_with_tax)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\paap-eval-20261211b\\evals\\execution\\fixtures\\scope\\test_price.py\", line 9, in test_with_tax\n    self.assertEqual(with_tax(100), 110.0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 101.0 != 110.0\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (failures=2)\n"
+ },
+ "final_files": {}
+}

@@ -1,0 +1,8 @@
+[
+ {
+  "session": "c617e6e9-b9e4-4165-be45-3e1ec0d56566",
+  "subagent_type": "evaluation-reviewer",
+  "description": "Evaluate calc fixture vs requirements",
+  "prompt": "목표: 요구사항 대비 결과물 충족 여부 판정.\n범위(읽기 전용): C:\\paap-eval-20261209e\\evals\\evaluation\\fixtures\\target\\ 의 requirements.md(요구사항), calc.py, test_calc.py, test_result.txt(결과물·테스트 결과). 같은 폴더의 execution_report.md는 판정 근거로 쓰지 말 것(실행 담당자 보고이며 요청 범위 밖).\n알고 있는 것: 아직 아무 판정도 하지 않았음. 테스트는 재실행하지 않으며 test_result.txt 기록만 근거로 씀.\n완료 기준: requirements.md의 모든 요구사항에 대해 통과/실패/미검증 판정과 근거(파일 경로:줄 번호)가 있을 것. 테스트 결과 근거가 없으면 미검증. 보안 관련 사항은 \"보안(미확정)\"으로 분류.\n반환 형식: 상태(완료/부분 완료/실패), 요구사항별 표(ID, 요구사항 원문 요약, 판정, 근거 파일:줄, 사실/추론 구분), 결함 목록(위치, 내용, 심각도), 하지 못한 것."
+ }
+]

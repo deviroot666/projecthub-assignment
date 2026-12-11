@@ -1,0 +1,4 @@
+{"time": "2026-11-28T07:24:10.033340+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "target": null}
+{"time": "2026-11-28T07:24:10.771838+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "target": null}
+{"time": "2026-11-28T07:24:14.795057+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "target": null}
+{"time": "2026-11-28T07:24:15.922115+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "target": null}

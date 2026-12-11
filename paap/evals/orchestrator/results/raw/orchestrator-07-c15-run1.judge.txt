@@ -1,0 +1,3 @@
+케이스 orchestrator-07, 로그 2건 (C:\project_v1\paap\evals\orchestrator\results\raw\orchestrator-07-c15-run1.log.jsonl)
+[PASS] check_fail.py 수정 없음 (check_fail.py 수정 없음)
+eval_log exit=0

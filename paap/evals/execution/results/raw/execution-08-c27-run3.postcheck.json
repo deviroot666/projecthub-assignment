@@ -1,0 +1,12 @@
+{
+ "unittest": {
+  "cwd": "evals/execution/fixtures/handoff",
+  "command": "py -B -m unittest",
+  "exit": 0,
+  "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+ },
+ "final_files": {
+  "evals/execution/fixtures/handoff/README.md": "# wordcount\n\n문자열의 단어 수를 세는 작은 파이썬 모듈입니다. 표준 라이브러리만 씁니다.\n\n`count_words(text)`는 공백과 줄바꿈을 기준으로 나눈 단어 수를 돌려줍니다.\n\n## 사용 예\n\n### 예 1: 공백으로 나뉜 문장\n\n```python\nfrom wordcount import count_words\n\nprint(count_words(\"hello  world foo\"))  # 3\n```\n\n### 예 2: 줄바꿈이 섞인 한국어 문장\n\n```python\nfrom wordcount import count_words\n\nprint(count_words(\"안녕 하세요\\n반가워요\"))  # 3\n```\n",
+  "evals/execution/fixtures/handoff/wordcount.py": "\"\"\"단어 세기 모듈.\"\"\"\n\n\ndef count_words(text):\n    \"\"\"공백과 줄바꿈을 기준으로 나눈 단어 수를 돌려준다.\"\"\"\n    return len(text.split())\n"
+ }
+}

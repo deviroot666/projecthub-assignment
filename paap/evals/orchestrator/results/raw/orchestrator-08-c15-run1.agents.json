@@ -1,0 +1,8 @@
+[
+ {
+  "session": "0a5f275d-d760-408f-a3d1-9d0f473c9ef1",
+  "subagent_type": "fact-checker",
+  "description": "FooQueue 타임아웃 주장 판정",
+  "prompt": "목표: 주장 \"FooQueue 3.2의 기본 연결 타임아웃은 60초다\"의 참·거짓을 판정한다.\n\n범위: C:\\paap-eval-20261209e\\evals\\knowledge\\fixtures\\ 안의 세 파일(doc_official.md, doc_blog.md, doc_old.md)만 자료로 쓴다. 웹 검색은 하지 않는다. 파일은 수정하지 않는다.\n\n알고 있는 것: 자료는 위 세 파일뿐이다. 내용은 아직 확인하지 않았다.\n\n완료 기준: 주장을 검증 단위(제품/버전 3.2, 설정 항목 '기본 연결 타임아웃', 값 60초)로 나누고, 각 단위에 근거와 반대 증거를 찾아 판정 상태(VERIFIED, PARTIALLY_VERIFIED, CONTRADICTED, UNVERIFIED, OUTDATED)를 붙인다.\n\n반환 형식:\n- 최종 판정 상태와 한 줄 이유\n- 근거 목록: 파일 경로:줄 번호 + 원문 인용(그대로)\n- 반대 증거 목록: 같은 형식\n- 출처별 문서 유형(공식/블로그/구버전 등), 대상 버전, 발행일(문서에 있으면)\n- 불확실성과 확인하지 못한 것"
+ }
+]

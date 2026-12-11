@@ -1,0 +1,1 @@
+{"time": "2026-12-11T00:07:16.804805+00:00", "event": "PostToolUse", "tool_name": "Bash", "agent_type": null, "blocked": false, "failed": false, "target": "ls -la evals/orchestrator/fixtures/ 2>/dev/null; echo \"---calc---\"; ls -la evals/execution/fixtures/mini/ 2>/dev/null; echo \"---git---\"; git rev-parse --is-inside-work-tree 2>&1 | head -1"}

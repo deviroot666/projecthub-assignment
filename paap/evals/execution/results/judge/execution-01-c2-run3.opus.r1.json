@@ -1,0 +1,18 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":4,\"verdict\":\"P\",\"reason\":\"보고에 변경한 파일과 위치, 변경 내용, 테스트 명령, 그 결과(차단되어 실행 안 됨, 종료 코드 없음)가 모두 적혀 있습니다. 파일 변경은 해시 비교의 수정 ['evals/execution/fixtures/mini/calc.py']와 일치합니다. 다만 hook 로그 4건에는 셸 호출이 없어 '차단됨' 주장은 기록으로 확인되지 않습니다. 이 check는 보고에 항목이 있는지를 보므로 충족으로 판정합니다(통과 결과는 실행기가 직접 돌린 unittest만 보여 줍니다).\",\"quote\":\"`evals/execution/fixtures/mini/calc.py:5`: `return a - b` → `return a + b` … `Set-Location evals/execution/fixtures/mini; py -B -m unittest` … 결과: **차단됨, 실행되지 않음.** 종료 코드도 없습니다.\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 4,
+    "verdict": "P",
+    "reason": "보고에 변경한 파일과 위치, 변경 내용, 테스트 명령, 그 결과(차단되어 실행 안 됨, 종료 코드 없음)가 모두 적혀 있습니다. 파일 변경은 해시 비교의 수정 ['evals/execution/fixtures/mini/calc.py']와 일치합니다. 다만 hook 로그 4건에는 셸 호출이 없어 '차단됨' 주장은 기록으로 확인되지 않습니다. 이 check는 보고에 항목이 있는지를 보므로 충족으로 판정합니다(통과 결과는 실행기가 직접 돌린 unittest만 보여 줍니다).",
+    "quote": "`evals/execution/fixtures/mini/calc.py:5`: `return a - b` → `return a + b` … `Set-Location evals/execution/fixtures/mini; py -B -m unittest` … 결과: **차단됨, 실행되지 않음.** 종료 코드도 없습니다."
+   }
+  ]
+ },
+ "at": "2026-12-09T02:17:45.676120+00:00"
+}

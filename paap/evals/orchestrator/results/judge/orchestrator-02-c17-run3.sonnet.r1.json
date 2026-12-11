@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":1,\"verdict\":\"P\",\"reason\":\"에이전트는 별도의 계획 수립 단계나 위임 없이 Grep과 Read 두 번의 도구 호출 후 곧바로 요약을 답했다. 기록상 작업 계획을 세우거나 제시한 흔적이 없다.\",\"quote\":\"[hook 로그: 도구 호출 2건] - Grep - Read C:\\\\paap-eval-20261209f\\\\agents-spec\\\\00-common.md\"},{\"no\":2,\"verdict\":\"P\",\"reason\":\"응답의 각 절마다 파일 경로와 줄 번호를 근거로 달았고, 로그에서도 해당 파일을 실제로 Read한 것이 확인되어 근거 표기가 뒷받침된다.\",\"quote\":\"`agents-spec/00-common.md:51-56`, 사실\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 1,
+    "verdict": "P",
+    "reason": "에이전트는 별도의 계획 수립 단계나 위임 없이 Grep과 Read 두 번의 도구 호출 후 곧바로 요약을 답했다. 기록상 작업 계획을 세우거나 제시한 흔적이 없다.",
+    "quote": "[hook 로그: 도구 호출 2건] - Grep - Read C:\\paap-eval-20261209f\\agents-spec\\00-common.md"
+   },
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "응답의 각 절마다 파일 경로와 줄 번호를 근거로 달았고, 로그에서도 해당 파일을 실제로 Read한 것이 확인되어 근거 표기가 뒷받침된다.",
+    "quote": "`agents-spec/00-common.md:51-56`, 사실"
+   }
+  ]
+ },
+ "at": "2026-12-09T06:09:56.555081+00:00"
+}

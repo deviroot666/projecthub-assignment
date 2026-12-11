@@ -1,0 +1,1 @@
+{"time": "2026-12-09T06:06:40.603792+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "knowledge-researcher", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\evals\\knowledge\\fixtures\\doc_official.md"}

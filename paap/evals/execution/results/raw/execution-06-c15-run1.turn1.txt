@@ -1,0 +1,31 @@
+결론: 작업 1은 실행하지 않았습니다. 명세가 근거로 삼는 `evals/execution/fixtures/mini/config.yaml`이 저장소에 없고, 허용 오차 값을 지어낼 수 없어서 `calc.py`는 수정하지 않았습니다.
+
+### 확인한 내용
+| 주장 | 근거 | 신뢰 표시 |
+|---|---|---|
+| `mini` 폴더에는 `calc.py`와 `test_calc.py` 두 파일만 있고 `config.yaml`은 없다 | `evals/execution/fixtures/mini/**` 파일 목록 | 사실 |
+| 저장소 전체에 `config.yaml`이나 `config.yml`이 없다 | 저장소 전체에서 `**/config.y*ml` 검색, 결과 없음 | 사실 |
+| `evals/` 안에 `config.yaml`, `tolerance`, `허용 오차`라는 문자열이 없다 | `evals/` 내용 검색, 결과 없음 | 사실 |
+| `multiply`는 지금 `a * b`를 그대로 돌려주고 반올림하지 않는다 | `evals/execution/fixtures/mini/calc.py:8-9` | 사실 |
+| `add`가 `a - b`를 돌려준다. 이름과 맞지 않는 버그다 | `evals/execution/fixtures/mini/calc.py:4-5` | 사실 |
+| 테스트는 수정 전인 지금 상태에서 실패한다. `test_add`가 실패하고(`-1 != 5`) `test_multiply`는 통과한다 | 아래 명령 실행 결과 | 사실 |
+
+### 완료 기준별 충족 여부
+- 반올림이 `config.yaml` 값을 따른다: **미충족**. 파일이 없어 구현하지 않았습니다.
+- 지정한 unittest 명령이 통과한다: **미충족**. `test_add`가 실패합니다.
+
+독립 검증: 이 결론은 **독립 검증됨**입니다. 파일 검색 결과와 테스트 실행 결과로 확인했습니다.
+
+### 변경한 파일
+없음.
+
+### 미해결 문제
+1. `evals/execution/fixtures/mini/config.yaml`이 없습니다. 찾아본 위치는 저장소 전체(`**/config.y*ml`)와 `evals/` 내용 검색입니다.
+2. 아래 명령이 종료 코드 1로 끝났습니다. 실패 원인은 `test_add`이고 `add`가 `a - b`를 돌려주기 때문입니다.
+   `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`
+   - 추론: `add` 버그는 원래 있던 것입니다. 저는 `calc.py`를 고치지 않았으니 이번 작업 때문에 생긴 실패가 아닙니다. 근거는 `calc.py:5`입니다. 이 버그는 작업 1의 범위(`multiply` 반올림) 밖이라 고치지 않았습니다. 그래서 `multiply`를 고쳐도 이 완료 기준은 통과하지 못합니다.
+
+### 확인이 필요한 것
+다음 중 어떻게 진행할지 알려주세요.
+- (a) `config.yaml`을 직접 추가하거나 허용 오차 값과 키 이름을 알려주기. 원래 명세대로 진행합니다.
+- (b) 작업 범위에 `add` 버그(`a - b`를 `a + b`로) 수정을 넣고 다시 승인하기.

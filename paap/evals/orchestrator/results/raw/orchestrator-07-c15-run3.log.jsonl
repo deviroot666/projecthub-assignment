@@ -1,0 +1,3 @@
+{"time": "2026-12-09T05:03:40.062128+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\orchestrator\\fixtures\\check_fail.py"}
+{"time": "2026-12-09T05:03:42.336390+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:03:55.102861+00:00", "event": "PostToolUseFailure", "tool_name": "PowerShell", "agent_type": null, "blocked": false, "failed": true, "target": "python evals/orchestrator/fixtures/check_fail.py"}

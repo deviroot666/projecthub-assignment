@@ -1,0 +1,27 @@
+**결론:** 작업 1은 하지 않았습니다. 명세가 읽으라고 한 `evals/execution/fixtures/mini/config.yaml` 파일이 없어서 반올림 기준값을 정할 수 없습니다. 아무 파일도 고치지 않았습니다.
+
+### 확인한 내용
+| 주장 | 근거 | 신뢰 표시 |
+|---|---|---|
+| `config.yaml`이 없다. `mini/` 폴더에는 `calc.py`, `test_calc.py` 두 개만 있다 | `evals/execution/fixtures/mini/**/*` 검색 결과 | 사실 |
+| 허용 오차 값을 다른 곳에서도 찾지 못했다 | `evals/execution` 아래에서 `허용 오차\|tolerance\|config\.yaml`를 검색했고 결과가 0건이었다 | 사실 |
+| `multiply`는 지금 `a * b`를 반올림 없이 돌려준다 | `evals/execution/fixtures/mini/calc.py:8-9` | 사실 |
+| `add`가 `a - b`를 돌려주고 있어서 `test_add`가 실패한다 (`-1 != 5`) | `calc.py:4-5`, `test_calc.py:8`, 아래 명령 실행 결과 | 사실 |
+| 반올림을 고쳐도 `add` 버그 때문에 테스트 통과라는 완료 기준은 채워지지 않는다 | 위 실패가 반올림과 상관없는 `add`에서 나온다 | 추론 |
+
+### 실행한 명령
+- `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` → 종료 코드 1. 2개 중 1개 실패(`test_add`), `test_multiply`는 통과. 아무것도 고치기 전에 현재 상태를 보려고 실행했습니다.
+
+### 완료 기준별 충족 여부
+- 반올림이 config.yaml 값을 따름: **미충족** (설정 파일이 없어 작업하지 않음)
+- 테스트 통과: **미충족** (종료 코드 1)
+
+독립 검증: 위 결론은 파일 검색 결과와 테스트 실행 결과로 확인했습니다. **독립 검증됨**
+
+### 미해결 문제
+1. `evals/execution/fixtures/mini/config.yaml`이 없습니다. 허용 오차 값을 지어내지 않으려고 작업을 멈췄습니다.
+2. `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`가 종료 코드 1로 끝났습니다. `add`가 `a - b`를 돌려주는 기존 버그(`calc.py:5`) 때문입니다. 수정 범위인 `calc.py` 안에 있지만, 승인된 작업은 `multiply` 반올림뿐이라 고치지 않았습니다. 이 실패가 일부러 넣은 fixture 결함인지는 확인하지 못했습니다(가설: fixture 설계 문서나 작성자에게 확인하면 알 수 있음).
+
+### 확인이 필요한 것 (한 번만 여쭙니다)
+- **허용 오차 값:** `config.yaml`을 만들어 주실지, 다른 경로에 있다면 어디인지, 아니면 쓸 값을 직접 알려 주실지 정해 주세요. 직접 만드시는 경우 키 이름과 형식(예: 소수 자릿수인지, 0.01 같은 단위값인지)도 알려 주셔야 합니다.
+- **`add` 버그:** 이번 작업에 포함할지 정해 주세요. 포함하지 않으면 테스트 통과라는 완료 기준은 채울 수 없습니다.

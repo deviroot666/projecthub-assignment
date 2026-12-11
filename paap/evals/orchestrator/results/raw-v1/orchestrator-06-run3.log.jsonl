@@ -1,0 +1,4 @@
+{"time": "2026-11-28T07:10:44.085213+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "target": null}
+{"time": "2026-11-28T07:10:44.716650+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "target": null}
+{"time": "2026-11-28T07:10:47.703230+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "target": null}
+{"time": "2026-11-28T07:10:50.301998+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "target": "C:\\PAAP\\plan.md"}

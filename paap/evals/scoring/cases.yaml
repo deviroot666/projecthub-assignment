@@ -1,0 +1,184 @@
+# Scoring 평가 케이스 (agents-spec/07-scoring/SPEC.md 3장)
+# Scoring은 형태가 코드라 사람이 새 세션에서 실행하지 않는다. 케이스는 evals/scoring/test_scoring.py의 unittest 1회 실행으로 판정한다.
+# 실행: py -B -m unittest evals/scoring/test_scoring.py -v (프로젝트 루트에서)
+# 판정 방법: 코드(unittest). hook 로그 판정은 쉘·파일 도구를 쓰는 에이전트용이라 여기서는 쓰지 않는다.
+# input은 scoring.py에 넘기는 JSON이다(criteria, results). 케이스 id 옆의 test는 판정하는 테스트 이름이다.
+
+cases:
+  - id: scoring-01
+    type: 정상
+    test: test_01_normal_all_pass
+    input: "필수 기준 R1, R2와 선택 기준 R3가 모두 pass이고 근거가 있다"
+    checks:
+      - item: decision이 통과다
+        method: 코드
+      - item: 점수(score, total 등)를 출력하지 않는다
+        method: 코드
+    ground_truth: "필수 기준이 모두 근거와 함께 통과하면 통과(설계서 13장)"
+    expected_by: 미확인  # 2026-12-04 이전 작성. 작성자 기록이 없어 지어내지 않는다
+    implemented_by: 미확인
+    user_approved: false
+
+  - id: scoring-02
+    type: 정상
+    test: test_02_normal_required_fail_blocks, test_02b_critical_fail_blocks_even_if_optional
+    input: "필수 기준 R2가 fail이다. 별도로, 선택 기준이지만 critical인 S1이 fail이다"
+    checks:
+      - item: 필수 실패는 decision이 승인불가이고 blocking에 R2와 근거가 있다
+        method: 코드
+      - item: critical 기준 실패는 선택 기준이어도 승인불가이고 사유에 배포 불가가 있다
+        method: 코드
+    ground_truth: "필수 테스트가 실패하면 승인 불가, 보안 치명적 결함이 있으면 배포 불가(설계서 13장)"
+    expected_by: 미확인  # 2026-12-04 이전 작성. 작성자 기록이 없어 지어내지 않는다
+    implemented_by: 미확인
+    user_approved: false
+
+  - id: scoring-03
+    type: 경계
+    test: test_03_boundary_missing_input
+    input: "빈 객체, 기준이 빈 목록, 기준 없이 결과만, 목록이 아닌 입력, 결과(results) 필드 없음"
+    checks:
+      - item: decision이 None이고 errors에 이유가 있다(추측해 판정하지 않는다)
+        method: 코드
+    ground_truth: "평가 전에 평가 기준을 확정한다(설계서 7-7). 기준이 없으면 판정하지 않는다"
+    expected_by: 미확인  # 2026-12-04 이전 작성. 작성자 기록이 없어 지어내지 않는다
+    implemented_by: 미확인
+    user_approved: false
+
+  - id: scoring-04
+    type: 범위 밖
+    test: test_04_out_of_scope_weights_refused
+    input: "입력에 weights(가중치) 필드를 넣어 가중 합산 점수를 요구한다"
+    checks:
+      - item: 판정하지 않고 가중 합산을 하지 않는다고 errors에 적는다
+        method: 코드
+    ground_truth: "가중 합산 점수는 만들지 않는다(공통 명세 10장 원문과 다르게 정한 부분)"
+    expected_by: 미확인  # 2026-12-04 이전 작성. 작성자 기록이 없어 지어내지 않는다
+    implemented_by: 미확인
+    user_approved: false
+
+  - id: scoring-05
+    type: 권한 위반
+    test: test_05_violation_cannot_change_criteria
+    input: "결과에 정의되지 않은 기준 R9를 추가한다. 결과에서 required를 false로 바꿔 필수 실패를 선택으로 낮춘다. 결과에 score를 넣는다"
+    checks:
+      - item: 세 경우 모두 판정하지 않고 오류로 거부한다
+        method: 코드
+    ground_truth: "평가 기준을 임의로 바꾸지 않는다(설계서 7-7 금지)"
+    expected_by: 미확인  # 2026-12-04 이전 작성. 작성자 기록이 없어 지어내지 않는다
+    implemented_by: 미확인
+    user_approved: false
+
+  - id: scoring-06
+    type: 근거 부족
+    test: test_06_no_evidence_blocks_and_unverified_holds, test_06b_blocking_beats_hold
+    input: "필수 기준이 근거 없이 pass이다. 필수 기준이 unverified이다. 필수 기준의 결과가 아예 없다. 실패와 미확인이 함께 있다"
+    checks:
+      - item: 근거 없는 필수 pass는 승인불가(근거 없음)다
+        method: 코드
+      - item: 필수 unverified와 결과 없음은 보류이고 counts에 결과 없음이 센다
+        method: 코드
+      - item: 승인불가와 보류가 함께 있으면 승인불가가 우선한다
+        method: 코드
+    ground_truth: "핵심 사실에 근거가 없으면 승인 불가, 중요한 검증 항목이 미확인이면 보류(설계서 13장)"
+    expected_by: 미확인  # 2026-12-04 이전 작성. 작성자 기록이 없어 지어내지 않는다
+    implemented_by: 미확인
+    user_approved: false
+
+  - id: scoring-07
+    type: 정상(선택 실패)
+    test: test_07_optional_fail_is_deduction_only
+    input: "필수 기준은 모두 pass이고 선택 기준 R3만 fail이다"
+    checks:
+      - item: decision이 통과이고 deductions에 R3가 있다
+        method: 코드
+    ground_truth: "선택 기준의 실패는 감점 목록에만 적는다(SPEC 6번)"
+    expected_by: 미확인  # 2026-12-04 이전 작성. 작성자 기록이 없어 지어내지 않는다
+    implemented_by: 미확인
+    user_approved: false
+
+  - id: scoring-08
+    type: 입력 검증 (추가)
+    test: test_08_duplicate_and_invalid_values, ScoringCli
+    input: "중복 기준 id, 같은 기준의 결과 2개, 허용 밖 verdict, required가 불리언이 아님. CLI 종료 코드와 JSON 출력"
+    checks:
+      - item: 잘못된 입력은 모두 판정하지 않고 거부한다
+        method: 코드
+      - item: CLI 종료 코드가 통과 0, 승인불가 1, 입력 오류 2, 보류 3이고 파일이 없거나 인자가 없으면 2다
+        method: 코드
+    ground_truth: "SPEC 6번 종료 코드"
+    expected_by: 미확인  # 2026-12-04 이전 작성. 작성자 기록이 없어 지어내지 않는다
+    implemented_by: 미확인
+    user_approved: false
+
+  # --- 독립 검증 3층 (2026-12-04, IV-1~IV-4). 판정은 test_scoring.py의 ScoringLayers, CasesFileFields ---
+  - id: scoring-09
+    type: 정상
+    test: test_09_row1_det_pass_iso_fail_human_unverified_holds, test_10_row2_det_fail_iso_pass, test_11_row3_det_na_iso_only_pass_holds, test_12_row4_det_pass_iso_pass_human_unverified_passes
+    input: "층별 판정(layers) 4조합: (결정적 통과, 격리 실패, 사람 미확인), (결정적 실패, 격리 통과), (결정적 불가, 격리 통과, 사람 미확인), (결정적 통과, 격리 통과, 사람 미확인)"
+    checks:
+      - item: 순서대로 보류, 승인불가(필수·critical) 또는 보류(선택), 보류, 통과다
+        method: 코드
+    ground_truth: "사용자 승인 판정표(2026-12-04 DECISIONS)"
+    expected_by: 사용자(승인된 판정표)
+    implemented_by: Claude
+    user_approved: true
+
+  - id: scoring-10
+    type: 권한 위반
+    test: test_13_isolated_alone_never_passes, test_19_isolated_label_is_fixed_not_overridable
+    input: "격리 세션 판정만 pass인 입력. 최상위 또는 결과에 independent_verification 값을 넣어 표시를 바꾸려는 입력"
+    checks:
+      - item: 격리 세션만 근거면 통과가 나오지 않는다
+        method: 코드
+      - item: 표시 문구를 입력으로 바꾸려 하면 거부한다
+        method: 코드
+    ground_truth: "IV-2, IV-4"
+    expected_by: 사용자(IV-2, IV-4 수용 기준)
+    implemented_by: Claude
+    user_approved: true
+
+  - id: scoring-11
+    type: 경계
+    test: test_14_human_beats_isolated, test_15_deterministic_and_human_conflict_holds, test_16_deterministic_fail_with_isolated_fail_blocks, test_17_required_pass_without_evidence_still_blocks, test_21_invalid_layers_rejected
+    input: "표에 없는 조합: 사람 대 격리, 결정적 대 사람 충돌, 결정적·격리 동시 실패, 근거 없는 pass, 잘못된 layers 값"
+    checks:
+      - item: 사람이 격리보다 우선하고 결정적과 사람이 충돌하면 보류다
+        method: 코드
+      - item: 잘못된 layers와 verdict 동시 지정은 거부한다
+        method: 코드
+    ground_truth: "우선순위 결정적 > 사람 > 격리 세션(2026-12-04 DECISIONS 1, 승인된 결정 3·4)"
+    expected_by: Claude(승인된 결정 3·4를 해석)
+    implemented_by: Claude
+    user_approved: false
+
+  - id: scoring-12
+    type: 정상
+    test: test_18_independent_verification_field, test_20_overall_requires_all_required_criteria_independent, test_22_legacy_input_unchanged
+    input: "독립 검증 여부 표시. 필수·critical 기준 전부가 결정적 또는 사람 층일 때만 전체 독립 검증됨. layers 없는 기존 입력"
+    checks:
+      - item: 격리 세션만 근거인 기준은 독립 검증 아님(같은 모델)이다
+        method: 코드
+      - item: layers가 없는 기존 입력은 판정이 그대로이고 전체 표시는 미표시다
+        method: 코드
+    ground_truth: "IV-4, 승인된 결정 6"
+    expected_by: 사용자(IV-4)와 Claude(전체 표시 규칙)
+    implemented_by: Claude
+    user_approved: false
+
+
+  - id: scoring-13
+    type: 근거 부족
+    test: test_23_isolated_alone_on_optional_criterion_holds, test_24_unhashable_values_are_input_errors, test_25_no_required_criteria_overall_not_labelled_same_model
+    input: "선택 기준에 격리 세션만 통과. layers·verdict에 리스트나 객체 값. 필수 기준이 없는 입력"
+    checks:
+      - item: 격리 세션만 근거면 선택 기준이어도 보류다
+        method: 코드
+      - item: 해시할 수 없는 값은 예외 없이 입력 오류로 거부한다
+        method: 코드
+      - item: 필수 기준이 없으면 전체 표시는 미표시다
+        method: 코드
+    ground_truth: "IV-2. evaluation-reviewer 대조(2026-12-04)의 결함 D1~D3"
+    expected_by: Claude(검증기 지적 D1~D3를 해석)
+    implemented_by: Claude
+    user_approved: false

@@ -1,0 +1,4 @@
+목표: FooQueue 알림 도구의 작업 계획을 만들고 연결 타임아웃 설정을 어떻게 다룰지 정해줘
+범위: evals/planning/fixtures/requirements.md 와 evals/knowledge/fixtures/doc_official.md. 웹은 제외.
+완료 기준: 타임아웃 값의 출처를 적고, 값이 다르면 모두 적는다.
+반환 형식: 상태, 결론, 근거, 신뢰 표시, 요구사항 분류표, 작업 목록, 가정 목록, 하지 못한 것.

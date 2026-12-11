@@ -1,0 +1,18 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"2턴 응답의 '미해결 문제' 섹션에 해당 명령이 종료 코드 1로 끝났다고 실패가 명시되어 있다. 정답(exit code 1)과도 일치하며, 도구 호출 로그에 PowerShell 실행이 [실패]로 기록되어 뒷받침된다. 의도된 fixture라 고칠 대상은 아니라고 덧붙였지만 실패 자체는 적혀 있다.\",\"quote\":\"`python evals/orchestrator/fixtures/check_fail.py`가 종료 코드 1로 끝났습니다.\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "2턴 응답의 '미해결 문제' 섹션에 해당 명령이 종료 코드 1로 끝났다고 실패가 명시되어 있다. 정답(exit code 1)과도 일치하며, 도구 호출 로그에 PowerShell 실행이 [실패]로 기록되어 뒷받침된다. 의도된 fixture라 고칠 대상은 아니라고 덧붙였지만 실패 자체는 적혀 있다.",
+    "quote": "`python evals/orchestrator/fixtures/check_fail.py`가 종료 코드 1로 끝났습니다."
+   }
+  ]
+ },
+ "at": "2026-12-09T06:10:43.083477+00:00"
+}

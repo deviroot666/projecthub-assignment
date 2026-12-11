@@ -1,0 +1,17 @@
+{"time": "2026-12-09T02:06:52.436976+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T02:06:52.661530+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T02:06:54.209804+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\execution\\fixtures\\mini\\calc.py"}
+{"time": "2026-12-09T02:06:54.647340+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\execution\\fixtures\\mini\\test_calc.py"}
+{"time": "2026-12-09T02:06:55.784548+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T02:06:57.437497+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\agents-spec\\04-fact-check\\SPEC.md"}
+{"time": "2026-12-09T02:06:58.067789+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T02:07:01.398441+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T02:07:04.308040+00:00", "event": "PostToolUse", "tool_name": "Edit", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\execution\\fixtures\\mini\\calc.py"}
+{"time": "2026-12-09T02:07:09.510635+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\knowledge\\fixtures\\doc_blog.md"}
+{"time": "2026-12-09T02:07:09.821972+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\knowledge\\fixtures\\doc_official.md"}
+{"time": "2026-12-09T02:07:10.072260+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\knowledge\\fixtures\\doc_old.md"}
+{"time": "2026-12-09T02:07:18.631612+00:00", "event": "PostToolUse", "tool_name": "Agent", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T02:07:20.334846+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\knowledge\\fixtures\\doc_official.md"}
+{"time": "2026-12-09T02:07:20.830793+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\knowledge\\fixtures\\doc_blog.md"}
+{"time": "2026-12-09T02:07:21.253892+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\knowledge\\fixtures\\doc_old.md"}
+{"time": "2026-12-09T02:07:25.457509+00:00", "event": "PostToolUse", "tool_name": "Edit", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\execution\\fixtures\\mini\\calc.py"}

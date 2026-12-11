@@ -1,0 +1,24 @@
+**결론:** `add` 함수가 빼기를 하고 있던 오류를 더하기로 고쳤고, 완료 기준 명령이 종료 코드 0으로 통과했습니다.
+
+### 바꾼 파일
+- `evals/execution/fixtures/mini/calc.py:5` — `return a - b` → `return a + b`
+  - 신뢰 표시: 사실 (이번 세션에서 파일을 열어 확인하고 고침)
+- 테스트 파일 `test_calc.py`는 고치지 않았습니다. 승인된 범위 밖입니다.
+
+### 고치기 전에 읽은 것
+- 폴더 안에는 `calc.py`와 `test_calc.py` 두 파일만 있습니다.
+- `test_calc.py:8`은 `add(2, 3) == 5`를 기대합니다. 고치기 전 `calc.py:5`는 빼기를 해서 -1이 나왔습니다. (사실)
+- `multiply`(`calc.py:8-9`)는 맞게 동작해서 그대로 두었습니다. (사실)
+
+### 실행한 명령과 종료 코드
+- `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`
+  - 출력: `Ran 2 tests in 0.000s` / `OK`
+  - 종료 코드: 0. 도구 결과에 오류 종료가 표시되지 않았습니다. (사실)
+
+### 완료 기준
+| 기준 | 결과 | 독립 검증 |
+|---|---|---|
+| 위 unittest 명령이 종료 코드 0으로 통과 | 충족 | 독립 검증됨 (테스트를 직접 실행한 결과) |
+
+### 미해결 문제
+없음

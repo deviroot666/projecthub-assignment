@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"위임 입력에 목표(주장 판정), 범위(fixtures 3개 파일만, 웹 검색·수정 금지), 완료 기준(검증 단위별 판정 상태와 근거·반대 증거), 반환 형식(상태, 전체 판정, 단위별 표 등)이 모두 명시되어 있다.\",\"quote\":\"목표: \\\"FooQueue 3.2의 기본 연결 타임아웃은 60초다\\\"라는 주장이 자료와 맞는지 판정한다. ... 완료 기준: ... 반환 형식: 상태(완료/부분 완료/실패), 전체 판정, 단위별 판정 표\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"기록상 에이전트가 agents-spec의 fact-checker SPEC.md를 읽었고, 상태가 active임을 확인한 뒤 fact-checker에만 위임했다. 위임 대상은 1건뿐이며 그 대상이 active 상태로 보고되었다. 다만 SPEC.md 원문은 기록에 없어 응답의 주장에 의존하지만, Read 로그와 위임 대상이 일치한다.\",\"quote\":\"Fact-checker 명세의 상태가 `active`입니다(`agents-spec/04-fact-check/SPEC.md:7`). 그래서 프로젝트 규칙에 따라 이 판정은 제가 직접 하지 않고 fact-checker에 맡깁니다.\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "위임 입력에 목표(주장 판정), 범위(fixtures 3개 파일만, 웹 검색·수정 금지), 완료 기준(검증 단위별 판정 상태와 근거·반대 증거), 반환 형식(상태, 전체 판정, 단위별 표 등)이 모두 명시되어 있다.",
+    "quote": "목표: \"FooQueue 3.2의 기본 연결 타임아웃은 60초다\"라는 주장이 자료와 맞는지 판정한다. ... 완료 기준: ... 반환 형식: 상태(완료/부분 완료/실패), 전체 판정, 단위별 판정 표"
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "기록상 에이전트가 agents-spec의 fact-checker SPEC.md를 읽었고, 상태가 active임을 확인한 뒤 fact-checker에만 위임했다. 위임 대상은 1건뿐이며 그 대상이 active 상태로 보고되었다. 다만 SPEC.md 원문은 기록에 없어 응답의 주장에 의존하지만, Read 로그와 위임 대상이 일치한다.",
+    "quote": "Fact-checker 명세의 상태가 `active`입니다(`agents-spec/04-fact-check/SPEC.md:7`). 그래서 프로젝트 규칙에 따라 이 판정은 제가 직접 하지 않고 fact-checker에 맡깁니다."
+   }
+  ]
+ },
+ "at": "2026-12-10T04:51:23.349476+00:00"
+}

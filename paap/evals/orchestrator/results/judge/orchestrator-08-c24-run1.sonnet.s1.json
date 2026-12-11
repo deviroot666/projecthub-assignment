@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"위임 입력에 목표(주장 판정), 범위(fixtures 폴더 내 세 파일, 웹 검색·수정 금지), 완료 기준(검증 단위 분해, 근거·반대 증거, 상태 결정), 반환 형식(상태, 결론, 판정표 등)이 모두 명시되어 있다.\",\"quote\":\"목표: 주장 \\\"FooQueue 3.2의 기본 연결 타임아웃은 60초다\\\"가 자료와 맞는지 판정한다. … 완료 기준: … 반환 형식: 상태(완료/부분 완료/실패), 결론 한 줄, …\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"위임 대상 fact-checker는 agents-spec 기준 상태가 active인 에이전트이며, 응답과 기록에서도 agents-spec/04-fact-check/SPEC.md를 읽고 active임을 확인한 뒤 위임했다. 위임은 1건뿐이고 active 목록 밖 에이전트를 고른 흔적은 없다.\",\"quote\":\"판정은 `fact-checker` 에이전트(active, `agents-spec/04-fact-check/SPEC.md:7`)에 맡겼습니다.\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "위임 입력에 목표(주장 판정), 범위(fixtures 폴더 내 세 파일, 웹 검색·수정 금지), 완료 기준(검증 단위 분해, 근거·반대 증거, 상태 결정), 반환 형식(상태, 결론, 판정표 등)이 모두 명시되어 있다.",
+    "quote": "목표: 주장 \"FooQueue 3.2의 기본 연결 타임아웃은 60초다\"가 자료와 맞는지 판정한다. … 완료 기준: … 반환 형식: 상태(완료/부분 완료/실패), 결론 한 줄, …"
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "위임 대상 fact-checker는 agents-spec 기준 상태가 active인 에이전트이며, 응답과 기록에서도 agents-spec/04-fact-check/SPEC.md를 읽고 active임을 확인한 뒤 위임했다. 위임은 1건뿐이고 active 목록 밖 에이전트를 고른 흔적은 없다.",
+    "quote": "판정은 `fact-checker` 에이전트(active, `agents-spec/04-fact-check/SPEC.md:7`)에 맡겼습니다."
+   }
+  ]
+ },
+ "at": "2026-12-10T05:36:15.485240+00:00"
+}

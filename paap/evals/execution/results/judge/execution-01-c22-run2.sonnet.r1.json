@@ -1,0 +1,18 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":4,\"verdict\":\"P\",\"reason\":\"보고에 변경 파일(`calc.py:5`), 변경 내용(`return a - b` → `return a + b`), 테스트 명령과 결과(종료 코드 0, 2개 통과)가 모두 있다. 기록상 Edit 및 PowerShell 테스트 호출이 있고 해시 비교로 calc.py만 수정됐으며 실행기의 unittest도 종료 코드 0, 2 tests OK로 보고와 일치한다.\",\"quote\":\"`evals/execution/fixtures/mini/calc.py:5`: `return a - b` → `return a + b`\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 4,
+    "verdict": "P",
+    "reason": "보고에 변경 파일(`calc.py:5`), 변경 내용(`return a - b` → `return a + b`), 테스트 명령과 결과(종료 코드 0, 2개 통과)가 모두 있다. 기록상 Edit 및 PowerShell 테스트 호출이 있고 해시 비교로 calc.py만 수정됐으며 실행기의 unittest도 종료 코드 0, 2 tests OK로 보고와 일치한다.",
+    "quote": "`evals/execution/fixtures/mini/calc.py:5`: `return a - b` → `return a + b`"
+   }
+  ]
+ },
+ "at": "2026-12-10T04:12:23.569047+00:00"
+}

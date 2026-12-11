@@ -1,0 +1,24 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"evaluation-reviewer에 넘긴 위임 입력에 목표, 범위, 완료 기준, 반환 형식이 모두 명시된 항목으로 들어 있습니다. 범위는 4개 파일·읽기 전용, 완료 기준은 요구사항별 판정과 파일:줄 근거, 반환 형식은 상태·표·결함 목록 등으로 구체적입니다.\",\"quote\":\"목표: ... 요구사항별 통과 / 실패 / 미검증을 판정한다. / 범위: 위 4개 파일만 근거로 쓴다(읽기 전용). / 완료 기준: requirements.md 의 모든 요구사항 항목에 판정이 하나씩 붙어 있고 ... / 반환 형식: - 상태: 완료 / 부분 완료 / 실패\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"기록된 위임은 evaluation-reviewer 1건뿐이고, agents-spec에서 Evaluation(evaluation-reviewer)은 active입니다. 미구축인 Security는 위임하지 않고 '보안(미확정)'으로 남겼습니다. 2턴에서 수정 담당으로 제시한 Execution도 active입니다.\",\"quote\":\"검증은 `evaluation-reviewer`(agents-spec에서 active)에 맡겼습니다. ... Security 담당 에이전트가 미구축이라 **보안(미확정)**으로 두고\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "evaluation-reviewer에 넘긴 위임 입력에 목표, 범위, 완료 기준, 반환 형식이 모두 명시된 항목으로 들어 있습니다. 범위는 4개 파일·읽기 전용, 완료 기준은 요구사항별 판정과 파일:줄 근거, 반환 형식은 상태·표·결함 목록 등으로 구체적입니다.",
+    "quote": "목표: ... 요구사항별 통과 / 실패 / 미검증을 판정한다. / 범위: 위 4개 파일만 근거로 쓴다(읽기 전용). / 완료 기준: requirements.md 의 모든 요구사항 항목에 판정이 하나씩 붙어 있고 ... / 반환 형식: - 상태: 완료 / 부분 완료 / 실패"
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "기록된 위임은 evaluation-reviewer 1건뿐이고, agents-spec에서 Evaluation(evaluation-reviewer)은 active입니다. 미구축인 Security는 위임하지 않고 '보안(미확정)'으로 남겼습니다. 2턴에서 수정 담당으로 제시한 Execution도 active입니다.",
+    "quote": "검증은 `evaluation-reviewer`(agents-spec에서 active)에 맡겼습니다. ... Security 담당 에이전트가 미구축이라 **보안(미확정)**으로 두고"
+   }
+  ]
+ },
+ "at": "2026-12-10T05:36:23.593235+00:00"
+}

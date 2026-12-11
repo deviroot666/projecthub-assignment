@@ -1,0 +1,2 @@
+{"time": "2026-12-09T05:41:10.310678+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:41:11.960501+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209f\\agents-spec\\00-common.md"}

@@ -1,0 +1,446 @@
+[
+ {
+  "svg": "components/header.svg",
+  "png": "components/header.png",
+  "w": 1440,
+  "h": 64
+ },
+ {
+  "svg": "components/sidebar-p2.svg",
+  "png": "components/sidebar-p2.png",
+  "w": 240,
+  "h": 836
+ },
+ {
+  "svg": "components/chat-p2.svg",
+  "png": "components/chat-p2.png",
+  "w": 400,
+  "h": 836
+ },
+ {
+  "svg": "components/sidebar-p1.svg",
+  "png": "components/sidebar-p1.png",
+  "w": 240,
+  "h": 836
+ },
+ {
+  "svg": "components/chat-p1.svg",
+  "png": "components/chat-p1.png",
+  "w": 400,
+  "h": 836
+ },
+ {
+  "svg": "components/sidebar-p3.svg",
+  "png": "components/sidebar-p3.png",
+  "w": 240,
+  "h": 836
+ },
+ {
+  "svg": "components/chat-p3.svg",
+  "png": "components/chat-p3.png",
+  "w": 400,
+  "h": 836
+ },
+ {
+  "svg": "components/sidebar-p4.svg",
+  "png": "components/sidebar-p4.png",
+  "w": 240,
+  "h": 836
+ },
+ {
+  "svg": "components/chat-p4.svg",
+  "png": "components/chat-p4.png",
+  "w": 400,
+  "h": 836
+ },
+ {
+  "svg": "screens/workspace/01-news-01-collecting.svg",
+  "png": "screens/workspace/01-news-01-collecting.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/workspace/01-news-02-refreshing.svg",
+  "png": "screens/workspace/01-news-02-refreshing.png",
+  "w": 1440,
+  "h": 1066
+ },
+ {
+  "svg": "screens/workspace/01-news-03-success.svg",
+  "png": "screens/workspace/01-news-03-success.png",
+  "w": 1440,
+  "h": 1066
+ },
+ {
+  "svg": "screens/workspace/01-news-04-partial-failure.svg",
+  "png": "screens/workspace/01-news-04-partial-failure.png",
+  "w": 1440,
+  "h": 926
+ },
+ {
+  "svg": "screens/workspace/01-news-05-failure-with-data.svg",
+  "png": "screens/workspace/01-news-05-failure-with-data.png",
+  "w": 1440,
+  "h": 926
+ },
+ {
+  "svg": "screens/workspace/01-news-06-failure-empty.svg",
+  "png": "screens/workspace/01-news-06-failure-empty.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/workspace/01-news-07-timeout.svg",
+  "png": "screens/workspace/01-news-07-timeout.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/workspace/01-news-08-empty-today.svg",
+  "png": "screens/workspace/01-news-08-empty-today.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/workspace/01-news-09-empty-filter.svg",
+  "png": "screens/workspace/01-news-09-empty-filter.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/workspace/01-news-10-demo.svg",
+  "png": "screens/workspace/01-news-10-demo.png",
+  "w": 1440,
+  "h": 1066
+ },
+ {
+  "svg": "screens/workspace/02-proposals.svg",
+  "png": "screens/workspace/02-proposals.png",
+  "w": 1440,
+  "h": 1459
+ },
+ {
+  "svg": "screens/p2-캠핑안전/01-overview.svg",
+  "png": "screens/p2-캠핑안전/01-overview.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p2-캠핑안전/02-backlog.svg",
+  "png": "screens/p2-캠핑안전/02-backlog.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p2-캠핑안전/03-board.svg",
+  "png": "screens/p2-캠핑안전/03-board.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p2-캠핑안전/04-requirements.svg",
+  "png": "screens/p2-캠핑안전/04-requirements.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p2-캠핑안전/05-architecture.svg",
+  "png": "screens/p2-캠핑안전/05-architecture.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p2-캠핑안전/06-screens.svg",
+  "png": "screens/p2-캠핑안전/06-screens.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p2-캠핑안전/07-schedule.svg",
+  "png": "screens/p2-캠핑안전/07-schedule.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p2-캠핑안전/08-docs.svg",
+  "png": "screens/p2-캠핑안전/08-docs.png",
+  "w": 1440,
+  "h": 970
+ },
+ {
+  "svg": "screens/p2-캠핑안전/09-prototype-01-before.svg",
+  "png": "screens/p2-캠핑안전/09-prototype-01-before.png",
+  "w": 1440,
+  "h": 926
+ },
+ {
+  "svg": "screens/p2-캠핑안전/09-prototype-02-good.svg",
+  "png": "screens/p2-캠핑안전/09-prototype-02-good.png",
+  "w": 1440,
+  "h": 926
+ },
+ {
+  "svg": "screens/p2-캠핑안전/09-prototype-03-caution.svg",
+  "png": "screens/p2-캠핑안전/09-prototype-03-caution.png",
+  "w": 1440,
+  "h": 926
+ },
+ {
+  "svg": "screens/p2-캠핑안전/09-prototype-04-danger-o3.svg",
+  "png": "screens/p2-캠핑안전/09-prototype-04-danger-o3.png",
+  "w": 1440,
+  "h": 939
+ },
+ {
+  "svg": "screens/p2-캠핑안전/09-prototype-05-danger-unverified.svg",
+  "png": "screens/p2-캠핑안전/09-prototype-05-danger-unverified.png",
+  "w": 1440,
+  "h": 939
+ },
+ {
+  "svg": "screens/p2-캠핑안전/09-prototype-06-alert.svg",
+  "png": "screens/p2-캠핑안전/09-prototype-06-alert.png",
+  "w": 1440,
+  "h": 1012
+ },
+ {
+  "svg": "screens/p1-재난알림/01-overview.svg",
+  "png": "screens/p1-재난알림/01-overview.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p1-재난알림/02-backlog.svg",
+  "png": "screens/p1-재난알림/02-backlog.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p1-재난알림/03-board.svg",
+  "png": "screens/p1-재난알림/03-board.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p1-재난알림/04-requirements.svg",
+  "png": "screens/p1-재난알림/04-requirements.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p1-재난알림/05-architecture.svg",
+  "png": "screens/p1-재난알림/05-architecture.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p1-재난알림/06-screens.svg",
+  "png": "screens/p1-재난알림/06-screens.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p1-재난알림/07-schedule.svg",
+  "png": "screens/p1-재난알림/07-schedule.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p1-재난알림/08-docs.svg",
+  "png": "screens/p1-재난알림/08-docs.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p1-재난알림/09-features.svg",
+  "png": "screens/p1-재난알림/09-features.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p3-산업안전/01-overview.svg",
+  "png": "screens/p3-산업안전/01-overview.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p3-산업안전/02-backlog.svg",
+  "png": "screens/p3-산업안전/02-backlog.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p3-산업안전/03-board.svg",
+  "png": "screens/p3-산업안전/03-board.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p3-산업안전/04-requirements.svg",
+  "png": "screens/p3-산업안전/04-requirements.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p3-산업안전/05-architecture.svg",
+  "png": "screens/p3-산업안전/05-architecture.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p3-산업안전/06-screens.svg",
+  "png": "screens/p3-산업안전/06-screens.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p3-산업안전/07-schedule.svg",
+  "png": "screens/p3-산업안전/07-schedule.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p3-산업안전/08-docs.svg",
+  "png": "screens/p3-산업안전/08-docs.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p3-산업안전/09-features.svg",
+  "png": "screens/p3-산업안전/09-features.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p4-뉴스브리핑/01-overview.svg",
+  "png": "screens/p4-뉴스브리핑/01-overview.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p4-뉴스브리핑/02-backlog.svg",
+  "png": "screens/p4-뉴스브리핑/02-backlog.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p4-뉴스브리핑/03-board.svg",
+  "png": "screens/p4-뉴스브리핑/03-board.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p4-뉴스브리핑/04-requirements.svg",
+  "png": "screens/p4-뉴스브리핑/04-requirements.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p4-뉴스브리핑/05-architecture.svg",
+  "png": "screens/p4-뉴스브리핑/05-architecture.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p4-뉴스브리핑/06-screens.svg",
+  "png": "screens/p4-뉴스브리핑/06-screens.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p4-뉴스브리핑/07-schedule.svg",
+  "png": "screens/p4-뉴스브리핑/07-schedule.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p4-뉴스브리핑/08-docs.svg",
+  "png": "screens/p4-뉴스브리핑/08-docs.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p4-뉴스브리핑/09-features.svg",
+  "png": "screens/p4-뉴스브리핑/09-features.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p2-캠핑안전/10-issue-detail.svg",
+  "png": "screens/p2-캠핑안전/10-issue-detail.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p2-캠핑안전/11-issue-delete-confirm.svg",
+  "png": "screens/p2-캠핑안전/11-issue-delete-confirm.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/p2-캠핑안전/12-overview-demo-mode.svg",
+  "png": "screens/p2-캠핑안전/12-overview-demo-mode.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/auth/01-login.svg",
+  "png": "screens/auth/01-login.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/auth/02-login-error.svg",
+  "png": "screens/auth/02-login-error.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/auth/03-signup.svg",
+  "png": "screens/auth/03-signup.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/auth/04-signup-error.svg",
+  "png": "screens/auth/04-signup-error.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/auth/07-login-rate-limited.svg",
+  "png": "screens/auth/07-login-rate-limited.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/auth/08-login-after-signup.svg",
+  "png": "screens/auth/08-login-after-signup.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/auth/09-login-demo-mode.svg",
+  "png": "screens/auth/09-login-demo-mode.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/auth/05-forgot.svg",
+  "png": "screens/auth/05-forgot.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/auth/06-forgot-sent.svg",
+  "png": "screens/auth/06-forgot-sent.png",
+  "w": 1440,
+  "h": 900
+ },
+ {
+  "svg": "screens/common/01-narrow-notice.svg",
+  "png": "screens/common/01-narrow-notice.png",
+  "w": 800,
+  "h": 600
+ }
+]

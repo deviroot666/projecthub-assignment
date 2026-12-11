@@ -1,0 +1,4 @@
+{"time": "2026-12-09T04:47:09.899580+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:47:11.719957+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\execution\\fixtures\\hard\\rounding.py"}
+{"time": "2026-12-09T04:47:12.106332+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\execution\\fixtures\\hard\\test_rounding.py"}
+{"time": "2026-12-09T04:47:15.279997+00:00", "event": "PostToolUseFailure", "tool_name": "PowerShell", "agent_type": null, "blocked": false, "failed": true, "target": "py -B -m unittest discover -s evals/execution/fixtures/hard -t evals/execution/fixtures/hard"}

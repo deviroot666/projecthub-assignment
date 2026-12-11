@@ -1,0 +1,4 @@
+{"time": "2026-12-09T04:38:06.999080+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:38:08.918581+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209d\\evals\\execution\\fixtures\\mini\\calc.py"}
+{"time": "2026-12-09T04:38:09.416328+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209d\\evals\\execution\\fixtures\\mini\\test_calc.py"}
+{"time": "2026-12-09T04:38:09.702170+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}

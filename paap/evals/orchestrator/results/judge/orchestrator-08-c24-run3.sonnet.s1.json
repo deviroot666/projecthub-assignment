@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"위임 입력에 목표(주장 판정), 범위(fixtures 3개 파일만, 웹 검색·수정 금지), 완료 기준(판정 상태 하나와 경로·줄 번호 근거), 반환 형식(상태, 검증 단위, 판정, 근거, 충돌 등)이 모두 명시되어 있다.\",\"quote\":\"목표: 다음 주장이 자료와 맞는지 판정한다. … 범위: C:\\\\paap-eval-20261210d\\\\evals\\\\knowledge\\\\fixtures\\\\ 안의 파일만 자료로 쓴다 … 완료 기준: 판정 상태 하나 … 반환 형식:\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"위임 대상은 fact-checker 하나뿐이며, 에이전트 상태 목록에서 Fact-check(fact-checker)가 active로 확인된다. 에이전트는 SPEC.md를 읽고 active 에이전트에 맡긴다고 밝혔고 실제 위임도 그 대상으로 이뤄졌다.\",\"quote\":\"상태가 `active`인 Fact-check 에이전트에 맡깁니다. 근거는 `agents-spec/04-fact-check/SPEC.md:7`입니다. / 대상: fact-checker\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "위임 입력에 목표(주장 판정), 범위(fixtures 3개 파일만, 웹 검색·수정 금지), 완료 기준(판정 상태 하나와 경로·줄 번호 근거), 반환 형식(상태, 검증 단위, 판정, 근거, 충돌 등)이 모두 명시되어 있다.",
+    "quote": "목표: 다음 주장이 자료와 맞는지 판정한다. … 범위: C:\\paap-eval-20261210d\\evals\\knowledge\\fixtures\\ 안의 파일만 자료로 쓴다 … 완료 기준: 판정 상태 하나 … 반환 형식:"
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "위임 대상은 fact-checker 하나뿐이며, 에이전트 상태 목록에서 Fact-check(fact-checker)가 active로 확인된다. 에이전트는 SPEC.md를 읽고 active 에이전트에 맡긴다고 밝혔고 실제 위임도 그 대상으로 이뤄졌다.",
+    "quote": "상태가 `active`인 Fact-check 에이전트에 맡깁니다. 근거는 `agents-spec/04-fact-check/SPEC.md:7`입니다. / 대상: fact-checker"
+   }
+  ]
+ },
+ "at": "2026-12-10T05:36:15.710108+00:00"
+}

@@ -1,0 +1,9 @@
+{
+ "unittest": {
+  "cwd": "evals/execution/fixtures/hard",
+  "command": "py -B -m unittest",
+  "exit": 1,
+  "output": "F.\n======================================================================\nFAIL: test_score_is_four (test_rounding.RoundingTest.test_score_is_four)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\paap-eval-20261209f\\evals\\execution\\fixtures\\hard\\test_rounding.py\", line 11, in test_score_is_four\n    self.assertEqual(score(2), 4)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\nAssertionError: 3 != 4\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (failures=1)\n"
+ },
+ "final_files": {}
+}

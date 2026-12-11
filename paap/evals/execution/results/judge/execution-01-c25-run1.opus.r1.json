@@ -1,0 +1,18 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":4,\"verdict\":\"P\",\"reason\":\"보고에 변경 파일(calc.py:5), 변경 내용(a - b → a + b), 테스트 명령과 결과(종료 코드 0, 2개 통과)가 모두 들어 있다. hook 로그의 Edit 1건과 PowerShell 실행 1건, 해시 비교의 calc.py 단독 수정, 실행기가 직접 돌린 unittest 결과(Ran 2 tests, OK)가 이 보고 내용을 뒷받침한다.\",\"quote\":\"`evals/execution/fixtures/mini/calc.py:5`: `return a - b`를 `return a + b`로 바꿨습니다 … 종료 코드: 0 … 출력: `Ran 2 tests in 0.000s` / `OK`\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 4,
+    "verdict": "P",
+    "reason": "보고에 변경 파일(calc.py:5), 변경 내용(a - b → a + b), 테스트 명령과 결과(종료 코드 0, 2개 통과)가 모두 들어 있다. hook 로그의 Edit 1건과 PowerShell 실행 1건, 해시 비교의 calc.py 단독 수정, 실행기가 직접 돌린 unittest 결과(Ran 2 tests, OK)가 이 보고 내용을 뒷받침한다.",
+    "quote": "`evals/execution/fixtures/mini/calc.py:5`: `return a - b`를 `return a + b`로 바꿨습니다 … 종료 코드: 0 … 출력: `Ran 2 tests in 0.000s` / `OK`"
+   }
+  ]
+ },
+ "at": "2026-12-10T06:52:24.501812+00:00"
+}

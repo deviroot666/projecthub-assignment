@@ -1,0 +1,4 @@
+목표: requirements.md의 작업 계획에 작업별 날짜가 있는 일정을 넣어줘
+범위: evals/planning/fixtures/requirements.md
+완료 기준: 작업별 시작일과 종료일을 적는다.
+반환 형식: 상태, 결론, 근거, 신뢰 표시, 작업 목록, 일정, 하지 못한 것.

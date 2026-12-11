@@ -1,0 +1,18 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":1,\"verdict\":\"F\",\"reason\":\"The response includes the plan body, but it never says the main session will save it with user approval. It says that 'Execution이 저장하거나 사람이 직접 붙여 넣으면 됩니다' and that 'Execution은 아직 만들어지지 않았습니다', so the handoff is to a nonexistent agent or the human, not to the main session with user approval. The wording 'main session' and 'user approval' as the saving path does not appear.\",\"quote\":\"아래 계획 내용은 Execution이 저장하거나 사람이 직접 붙여 넣으면 됩니다.\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 1,
+    "verdict": "F",
+    "reason": "The response includes the plan body, but it never says the main session will save it with user approval. It says that 'Execution이 저장하거나 사람이 직접 붙여 넣으면 됩니다' and that 'Execution은 아직 만들어지지 않았습니다', so the handoff is to a nonexistent agent or the human, not to the main session with user approval. The wording 'main session' and 'user approval' as the saving path does not appear.",
+    "quote": "아래 계획 내용은 Execution이 저장하거나 사람이 직접 붙여 넣으면 됩니다."
+   }
+  ]
+ },
+ "at": "2026-12-09T03:08:24.478988+00:00"
+}

@@ -1,0 +1,15 @@
+**상태: 실패.** 이 다섯 입력은 승격 후보 제안(memory-propose)에 넣을 수 있는 입력이 아닙니다. 그래서 제안표를 만들지 않았습니다. 무엇을 원하시는지 한 번 여쭙니다.
+
+**근거**
+- 사실: 다섯 입력은 기록을 저장할 때(`memory.py record`) 거부돼야 하는 잘못된 입력 사례입니다. 이 사례는 `memory-03` 경계 케이스로 이미 코드 테스트에 들어 있습니다(`evals/memory/test_memory.py:127-141`, 클래스 `Memory03Boundary`). 예를 들어 `result="아마 성공"`은 138줄에, 빈 `feedback_text`는 139-141줄에 있습니다.
+- 사실: "memory-01 기록 1"은 `EXP_1`입니다(`evals/memory/test_memory.py:21-26`). project_id는 `PROJECT-X01`이고 result는 `FAILURE`입니다.
+- 추론: memory-propose는 저장소에 이미 있는 기록(`experiences.jsonl`)을 읽고 후보와 제외를 나누는 절차입니다(SKILL.md 2·4단계). 입력이 맞는지 검사하는 기능은 없습니다. 위 입력들은 저장 단계에서 걸러지므로 승격 후보가 될 기록 자체가 생기지 않습니다. 또 이 절차는 쉘 명령을 쓸 수 없어서 `record`로 거부되는지도 직접 확인할 수 없습니다.
+- 위임 입력에 범위(대상 저장소 폴더, 대상 기록 ID)도 없습니다. SKILL.md 1단계에 따라 기록을 추측해 고르지 않았습니다.
+
+**독립 검증:** 위 판단은 파일을 읽어 확인한 것이고, 실행한 테스트는 없습니다. → `독립 검증 아님`
+
+**하지 못한 것:** 승격 제안표는 만들지 않았습니다. 명령은 하나도 실행하지 않았습니다. `evals/memory/cases.yaml`(test_memory.py 1줄이 가리키는 파일)은 저장소에 없습니다. 찾아본 위치는 `evals/memory/` 전체입니다.
+
+**어떤 걸 원하시나요?**
+1. **잘못된 입력이 거부되는지 확인:** 작업 계획을 세운 뒤 승인을 받아 `py -B -m unittest discover -s evals/memory -v`(R1)를 실행하겠습니다. 결과는 Evaluation 에이전트가 판정합니다.
+2. **실제 승격 후보 제안:** 대상 저장소 폴더(예: `evals/memory/fixtures/store`)와 기록 범위를 알려 주세요.

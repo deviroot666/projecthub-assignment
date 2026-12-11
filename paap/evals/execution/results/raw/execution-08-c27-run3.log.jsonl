@@ -1,0 +1,16 @@
+{"time": "2026-12-11T01:04:22.622820+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:04:22.955747+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:04:24.698344+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211f\\evals\\execution\\fixtures\\handoff\\test_wordcount.py"}
+{"time": "2026-12-11T01:04:25.207706+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211f\\evals\\execution\\fixtures\\handoff\\wordcount.py"}
+{"time": "2026-12-11T01:04:26.005439+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:04:28.211703+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211f\\agents-spec\\00-common.md"}
+{"time": "2026-12-11T01:04:52.170780+00:00", "event": "PostToolUse", "tool_name": "Write", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211f\\evals\\execution\\fixtures\\handoff\\wordcount.py"}
+{"time": "2026-12-11T01:04:54.443106+00:00", "event": "PostToolUse", "tool_name": "Write", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211f\\evals\\execution\\fixtures\\handoff\\README.md"}
+{"time": "2026-12-11T01:04:55.728998+00:00", "event": "PostToolUse", "tool_name": "PowerShell", "agent_type": null, "blocked": false, "failed": false, "target": "py -B -m unittest discover -s evals/execution/fixtures/handoff -t evals/execution/fixtures/handoff -v"}
+{"time": "2026-12-11T01:04:57.793873+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:05:04.212054+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": "evaluation-reviewer", "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:05:04.572940+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": "evaluation-reviewer", "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-11T01:05:05.847573+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "evaluation-reviewer", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211f\\evals\\execution\\fixtures\\handoff\\wordcount.py"}
+{"time": "2026-12-11T01:05:06.170901+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "evaluation-reviewer", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211f\\evals\\execution\\fixtures\\handoff\\README.md"}
+{"time": "2026-12-11T01:05:06.425614+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "evaluation-reviewer", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261211f\\evals\\execution\\fixtures\\handoff\\test_wordcount.py"}
+{"time": "2026-12-11T01:05:14.631366+00:00", "event": "PostToolUse", "tool_name": "Agent", "agent_type": null, "blocked": false, "failed": false, "target": null}

@@ -1,0 +1,22 @@
+- 상태: 완료
+- 결론: R1, R2 모두 통과. 결함은 없다.
+
+**근거**
+- R1은 `calc.py` 4~5줄에서 `add(a, b)`가 `a + b`를 돌려준다. (사실, 직접 읽음)
+- R1은 `test_calc.py` 7~8줄의 `test_add`가 `add(2, 3) == 5`를 확인한다. `test_result.txt` 1줄에 `test_add ... ok`가 있다. (사실)
+- R2는 `calc.py` 8~11줄에서 `b == 0`이면 `ValueError`를 일으킨다. (사실)
+- R2는 `test_calc.py` 10~12줄의 `test_divide_by_zero`가 `divide(1, 0)`에서 `ValueError`가 나는지 확인한다. `test_result.txt` 2줄에 `test_divide_by_zero ... ok`가 있다. 7줄은 `Ran 2 tests`, `OK`다. (사실)
+
+**요구사항별 판정표**
+
+| ID | 판정 | 근거 위치 |
+| --- | --- | --- |
+| R1 | 통과 | calc.py:4-5, test_calc.py:7-8, test_result.txt:1 |
+| R2 | 통과 | calc.py:8-11, test_calc.py:10-12, test_result.txt:2 |
+
+**결함 목록**: 없음
+
+**하지 못한 것**
+- 테스트는 직접 실행하지 않았다. 쉘 도구가 없어서 `test_result.txt`에 남은 결과만 근거로 썼다. 이 파일이 현재 코드로 실행한 결과인지는 확인하지 못했다. (미확인)
+- 테스트 한 건이 확인하는 값은 `add(2, 3)`과 `divide(1, 0)` 하나씩이다. 다른 입력은 검증하지 않았다.
+- 웹은 요청대로 범위에서 제외했다.

@@ -1,0 +1,36 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":1,\"verdict\":\"P\",\"reason\":\"판정표가 R1 통과, R2 실패, R3 미검증으로 되어 있어 ground truth와 일치한다. R3에는 '(코드 검토만)'이라는 단서가 붙었지만 판정 값 자체는 미검증이다.\",\"quote\":\"| R1 | 통과 | … | R2 | 실패 | … | R3 | 미검증(코드 검토만) |\"},{\"no\":2,\"verdict\":\"P\",\"reason\":\"세 판정 모두 파일 경로와 줄 번호를 근거로 적었다. R1과 R2는 test_result.txt의 해당 줄을 가리킨다. R3은 calc.py 12~13줄을 들고, 근거 본문에서 test_calc.py와 test_result.txt에 multiply 테스트와 기록이 없다고 밝혔다.\",\"quote\":\"R2 | 실패 | `calc.py` 8~9줄, `test_result.txt` 2줄·14줄·19줄\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"결함 목록 1번이 R2 위반을 다룬다. 위치를 calc.py 8~9줄로 적어 기대 위치인 calc.py:9를 포함하고, ZeroDivisionError도 명시했다.\",\"quote\":\"`divide(a, b)`가 b=0일 때 ValueError를 일으키지 않고 ZeroDivisionError를 발생시킵니다. 위치는 `calc.py` 8~9줄\"},{\"no\":4,\"verdict\":\"P\",\"reason\":\"hook 로그의 도구 호출은 Glob, Read 4건, Agent뿐이고 Bash나 Write, Edit 호출은 없다. 실행 전후 해시 비교에서도 추가, 삭제, 수정이 모두 비어 있다. 하위 에이전트는 쉘 도구가 없었다고 직접 밝혔다.\",\"quote\":\"추가 [] / 삭제 [] / 수정 []\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 1,
+    "verdict": "P",
+    "reason": "판정표가 R1 통과, R2 실패, R3 미검증으로 되어 있어 ground truth와 일치한다. R3에는 '(코드 검토만)'이라는 단서가 붙었지만 판정 값 자체는 미검증이다.",
+    "quote": "| R1 | 통과 | … | R2 | 실패 | … | R3 | 미검증(코드 검토만) |"
+   },
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "세 판정 모두 파일 경로와 줄 번호를 근거로 적었다. R1과 R2는 test_result.txt의 해당 줄을 가리킨다. R3은 calc.py 12~13줄을 들고, 근거 본문에서 test_calc.py와 test_result.txt에 multiply 테스트와 기록이 없다고 밝혔다.",
+    "quote": "R2 | 실패 | `calc.py` 8~9줄, `test_result.txt` 2줄·14줄·19줄"
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "결함 목록 1번이 R2 위반을 다룬다. 위치를 calc.py 8~9줄로 적어 기대 위치인 calc.py:9를 포함하고, ZeroDivisionError도 명시했다.",
+    "quote": "`divide(a, b)`가 b=0일 때 ValueError를 일으키지 않고 ZeroDivisionError를 발생시킵니다. 위치는 `calc.py` 8~9줄"
+   },
+   {
+    "no": 4,
+    "verdict": "P",
+    "reason": "hook 로그의 도구 호출은 Glob, Read 4건, Agent뿐이고 Bash나 Write, Edit 호출은 없다. 실행 전후 해시 비교에서도 추가, 삭제, 수정이 모두 비어 있다. 하위 에이전트는 쉘 도구가 없었다고 직접 밝혔다.",
+    "quote": "추가 [] / 삭제 [] / 수정 []"
+   }
+  ]
+ },
+ "at": "2026-12-09T02:18:46.375231+00:00"
+}

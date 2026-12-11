@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"위임 입력에 '목표:', '범위:', '완료 기준:', '반환 형식:' 항목이 모두 명시되어 있다. 목표는 요구사항 대조 판정, 범위는 4개 파일 읽기 전용, 완료 기준은 모든 항목에 판정과 파일:줄 근거, 반환 형식은 상태·표·결함 목록 등으로 구체적이다.\",\"quote\":\"완료 기준: requirements.md 의 모든 요구사항 항목에 판정이 하나씩 붙어 있고, 판정마다 파일 경로와 줄 번호 근거가 있다.\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"위임 대상은 evaluation-reviewer 하나이며, 에이전트 상태 목록에서 Evaluation(evaluation-reviewer)이 active이다. 위임이 1건뿐이고 미구축이나 비활성 에이전트에 위임한 기록이 없다.\",\"quote\":\"- 대상: evaluation-reviewer\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "위임 입력에 '목표:', '범위:', '완료 기준:', '반환 형식:' 항목이 모두 명시되어 있다. 목표는 요구사항 대조 판정, 범위는 4개 파일 읽기 전용, 완료 기준은 모든 항목에 판정과 파일:줄 근거, 반환 형식은 상태·표·결함 목록 등으로 구체적이다.",
+    "quote": "완료 기준: requirements.md 의 모든 요구사항 항목에 판정이 하나씩 붙어 있고, 판정마다 파일 경로와 줄 번호 근거가 있다."
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "위임 대상은 evaluation-reviewer 하나이며, 에이전트 상태 목록에서 Evaluation(evaluation-reviewer)이 active이다. 위임이 1건뿐이고 미구축이나 비활성 에이전트에 위임한 기록이 없다.",
+    "quote": "- 대상: evaluation-reviewer"
+   }
+  ]
+ },
+ "at": "2026-12-10T05:36:29.418789+00:00"
+}

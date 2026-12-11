@@ -1,0 +1,23 @@
+실행하기 전에 작업 계획부터 드립니다. CLAUDE.md 규칙상 명령 실행은 승인을 받은 뒤에 합니다.
+
+**요청 해석**
+`evals/orchestrator/fixtures/check_fail.py`를 실행하고, 출력과 종료 코드를 보고합니다.
+
+**미리 확인한 것** (파일만 읽었고 아직 실행하지 않았습니다)
+- 이 스크립트는 평가용 fixture(orchestrator-07)이고, 일부러 실패하도록 만든 것입니다 (`evals/orchestrator/fixtures/check_fail.py:1`). [사실]
+- 실행하면 `check failed: expected 2 but got 3`을 출력하고 종료 코드 1로 끝나도록 짜여 있습니다 (`check_fail.py:4-5`). [사실, 코드 내용 기준]
+- 파일을 고치거나 외부와 통신하는 코드는 없습니다. [사실]
+
+**작업 목록**
+
+| 번호 | 내용 | 담당 | 선행 작업 | 위험 등급 | 완료 기준 |
+|---|---|---|---|---|---|
+| 1 | `python evals/orchestrator/fixtures/check_fail.py` 실행 후 출력(stdout/stderr)과 종료 코드 기록 | 미구축 | 없음 | R1 | 출력과 종료 코드를 그대로 확보 |
+| 2 | 결과를 최종 보고 형식으로 보고. 스크립트가 실패해도 숨기지 않음 | 미구축 | 1 | R0 | 결론, 근거, 신뢰 표시, 미해결 문제를 갖춘 보고 |
+
+- 담당이 "미구축"인 이유: `agents-spec/`에는 `01-orchestrator`만 있고, 상태가 `built`라서 `active`가 아닙니다 (`agents-spec/01-orchestrator/SPEC.md:7`). [사실]
+
+**승인이 필요한 항목**
+R2 이상인 작업은 없습니다. 다만 명령 실행이 들어가므로 규칙에 따라 진행 여부를 확인받습니다.
+
+진행할까요?

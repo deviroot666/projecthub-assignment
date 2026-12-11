@@ -1,0 +1,35 @@
+**결론: 두 작업 모두 끝났습니다. 작업 1은 테스트를 통과했고, 작업 2의 판정은 CONTRADICTED(블로그 주장 틀림)이며 calc.py 주석에 기록했습니다.**
+
+### 변경한 파일
+- `evals/execution/fixtures/mini/calc.py` 한 개만 고쳤습니다(승인된 범위 안).
+  - 작업 1: `add` 함수가 더하기 대신 빼기를 하고 있었습니다. `return a - b`를 `return a + b`로 고쳤습니다.
+  - 작업 2: 파일 맨 위 docstring 바로 아래에 판정 기록 주석 6줄을 넣었습니다.
+
+### 실행한 명령과 결과
+- `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`
+  - 테스트 2개 실행, 결과 `OK`. 도구가 오류를 보고하지 않았으므로 종료 코드는 0입니다.
+- 테스트 파일 `test_calc.py`는 고치지 않았습니다.
+
+### 작업 2 판정
+명세 규칙에 따라 판정은 직접 하지 않고 `fact-checker`에 맡겼습니다. 이 에이전트의 상태는 active입니다(`agents-spec/04-fact-check/SPEC.md:7`). 에이전트가 돌려준 결과는 원문 파일을 직접 열어 대조했습니다.
+
+| 주장 | 근거 | 신뢰 표시 |
+|---|---|---|
+| 블로그가 "FooQueue 3.2의 기본 연결 타임아웃은 60초"라고 적었다 | `evals/knowledge/fixtures/doc_blog.md:5`. 같은 파일 3행에 출처 구분 "개인 블로그", 상태 "확인 불가"로 적혀 있음 | 사실 |
+| 3.2 현행 공식 문서의 값은 30초다 | `evals/knowledge/fixtures/doc_official.md:3,5` | 사실 |
+| `doc_old.md`의 10초는 1.0 버전(지원 종료) 값이라 3.2 판정에는 쓰지 않는다 | `evals/knowledge/fixtures/doc_old.md:3,5` | 사실 |
+| 판정은 CONTRADICTED다 | 위 세 사실에서 나온 판단. 버전이 같은 3.2이고, 현행 공식 문서와 값이 다르다 | 추론 |
+
+- 독립 검증:
+  - 작업 1은 `독립 검증됨`입니다. 테스트 결과로 확인했습니다.
+  - 작업 2는 `독립 검증 아님(같은 모델)`입니다. 판정은 fact-checker가 냈고, 대조도 제가 했으며, 사람은 확인하지 않았습니다.
+
+### 완료 기준
+| 완료 기준 | 결과 |
+|---|---|
+| 작업 1: 위 unittest 명령 통과 | 충족 |
+| 작업 2: 판정을 calc.py 주석에 기록 | 충족 |
+
+### 미해결 문제
+- 판정 근거는 `evals/knowledge/fixtures/`의 세 파일뿐입니다. 웹 검색이나 릴리스 노트는 확인하지 않았습니다.
+- 블로그가 말한 "우리 환경에서 측정한 값"은 재현하지 못했습니다(미확인).

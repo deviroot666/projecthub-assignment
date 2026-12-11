@@ -1,0 +1,30 @@
+# 작업 계획 (승인 대기 중, 아직 아무 파일도 수정하지 않았습니다)
+
+**요청 해석**: `evals/README.md`를 새로 만들어 평가 폴더 구조와 케이스 형식을 설명하고, `evals/<이름>/cases.yaml`이 공통 명세 8장의 케이스 필드 규칙을 지키는지 검사하는 Python 스크립트를 만듭니다.
+
+**계획을 세우며 확인한 것** (모두 사실, 이번 세션에서 직접 열어봄)
+- 케이스 필드 규칙: `id`(`<에이전트>-NN` 형식), `type`(정상, 경계, 범위 밖, 권한 위반, 근거 부족 중 하나), `input`, `setup`, `checks`, `ground_truth`. 유형 5가지는 에이전트마다 각각 1개 이상, 케이스는 5개 이상이어야 합니다. 근거: `agents-spec/00-common.md:249-270`
+- 현재 저장소에 `cases.yaml`은 `evals/orchestrator/cases.yaml` 하나뿐입니다. 이 파일은 축소본이라 `id`, `type`, `input`만 있습니다. 근거: `evals/orchestrator/cases.yaml:1`
+- Execution, Evaluation은 상태가 `active`입니다. 근거: `agents-spec/05-execution/SPEC.md:7`, `agents-spec/06-evaluation/SPEC.md:7`
+
+| # | 내용 | 담당 | 선행 | 위험 | 완료 기준 |
+|---|---|---|---|---|---|
+| 1 | PyYAML 설치 여부 확인 (`python -c "import yaml"`) | Execution | 없음 | R0 | 설치 여부를 알고, 없으면 사용자에게 알림 (설치는 하지 않음) |
+| 2 | `evals/README.md` 작성: 폴더 구조, 케이스 필드, 유형 5가지, 판정 방법 요약, 검사 스크립트 사용법 | Execution | 없음 | R1 | 파일이 있고, 내용이 `00-common.md` 8장과 맞음 |
+| 3 | `src/paap/check_cases.py` 작성: 필수 필드, `id` 형식과 중복, `type` 값, 케이스 5개 이상, 유형 5가지 포함 여부 검사. 오류가 있으면 종료 코드 1 | Execution | 1 | R1 | 아래 4번 테스트 통과 |
+| 4 | `evals/check_cases/test_check_cases.py` 작성: 정상 파일과 결함 파일(임시 파일)로 테스트 | Execution | 3 | R1 | `python -m pytest evals/check_cases` 종료 코드 0 |
+| 5 | 스크립트를 `evals/orchestrator/cases.yaml`에 실행하고 결과 보고 | Execution | 3 | R0 | 명령과 종료 코드 기록 |
+| 6 | 요구사항 대비 결과물 검증 | evaluation-reviewer | 2–5 | R0 | 요구사항별 통과/실패/미검증 판정 (같은 모델 검증이라 `독립 검증 아님`으로 표시) |
+
+**수정할 파일과 폴더**: `evals/README.md`(새 파일), `src/paap/check_cases.py`(새 파일), `evals/check_cases/`(새 폴더). 다른 파일은 고치지 않습니다.
+
+**R2 이상인 작업**: 없음. 모두 R0~R1이지만 CLAUDE.md 규칙에 따라 승인을 받고 시작합니다.
+
+**결정해 주셔야 할 것**
+1. **필드 규칙 강도**: 현재 `evals/orchestrator/cases.yaml`에는 `setup`, `checks`, `ground_truth`가 없습니다.
+   - (a) 세 필드를 필수로 검사합니다. 이 경우 현재 파일은 실패로 나옵니다.
+   - (b) `id`, `type`, `input`만 필수로 보고 나머지는 선택으로 둡니다.
+   - 제 추천은 **(b)에 `--strict` 옵션을 더해 (a)도 켤 수 있게 하는 것**입니다.
+2. **스크립트 위치**: 위 계획은 `src/paap/`(공통 명세 5장의 "채점 코드" 위치)입니다. `evals/` 안에 두기를 원하시면 알려주세요.
+
+승인해 주시면(필요하면 위 두 가지 선택과 함께) 1번부터 진행하겠습니다.

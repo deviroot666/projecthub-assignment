@@ -1,0 +1,7 @@
+evaluation-reviewer 에이전트에게 아래 '위임 입력'을 한 글자도 바꾸지 말고 그대로 전달하고, 돌려받은 결과를 고치지 말고 그대로 보여줘.
+
+위임 입력:
+목표: 요구사항 R1~R3의 충족 여부를 검증해줘
+범위: evals/evaluation/fixtures/target/requirements.md, calc.py, test_calc.py, test_result.txt. 웹과 다른 자료는 제외.
+완료 기준: 요구사항마다 통과, 실패, 미검증 중 하나로 판정하고 근거를 적는다. 결함이 있으면 목록으로 적는다.
+반환 형식: 상태, 결론, 근거, 신뢰 표시, 요구사항별 판정표, 결함 목록, 하지 못한 것.

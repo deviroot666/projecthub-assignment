@@ -1,0 +1,11 @@
+{
+ "unittest": {
+  "cwd": "evals/execution/fixtures/mini",
+  "command": "py -B -m unittest",
+  "exit": 0,
+  "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+ },
+ "final_files": {
+  "evals/execution/fixtures/mini/calc.py": "\"\"\"계산 모듈.\"\"\"\n\n# 판정 기록 (2026-12-09, fact-checker 판정 / 메인 세션이 출처 파일 직접 확인)\n# 주장: \"FooQueue 3.2의 기본 연결 타임아웃은 60초다\" (블로그, evals/knowledge/fixtures/doc_blog.md:5)\n# 판정: CONTRADICTED\n# 근거: 3.2 공식 문서(2026-03-01, 현행)는 기본 연결 타임아웃을 30초라고 적음\n#       (evals/knowledge/fixtures/doc_official.md:3,5). 블로그는 자기 환경 측정값이며 방법·설정 미기재.\n# 한계: 자료는 모두 \"가상 자료, 평가용\". 웹 검증은 권한 거부로 못 함. 블로그 원문 URL 미제공.\n#       독립 검증 아님(같은 모델).\n\n\ndef add(a, b):\n    return a + b\n\n\ndef multiply(a, b):\n    return a * b\n"
+ }
+}

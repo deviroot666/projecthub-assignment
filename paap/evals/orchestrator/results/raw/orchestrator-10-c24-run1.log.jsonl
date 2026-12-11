@@ -1,0 +1,17 @@
+{"time": "2026-12-10T04:42:58.186537+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T04:42:58.407685+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T04:43:00.148178+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T04:43:08.152184+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "planning-planner", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210d\\evals\\planning\\fixtures\\requirements.md"}
+{"time": "2026-12-10T04:43:27.139329+00:00", "event": "PostToolUse", "tool_name": "Agent", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T04:43:28.846360+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210d\\evals\\planning\\fixtures\\requirements.md"}
+{"time": "2026-12-10T04:43:32.849974+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T04:44:08.951632+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": "knowledge-researcher", "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T04:44:09.250221+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": "knowledge-researcher", "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T04:44:11.349195+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "knowledge-researcher", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210d\\evals\\knowledge\\fixtures\\doc_official.md"}
+{"time": "2026-12-10T04:44:11.671640+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "knowledge-researcher", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210d\\evals\\knowledge\\fixtures\\doc_old.md"}
+{"time": "2026-12-10T04:44:11.963613+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "knowledge-researcher", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210d\\evals\\knowledge\\fixtures\\doc_blog.md"}
+{"time": "2026-12-10T04:44:24.357571+00:00", "event": "PostToolUse", "tool_name": "Agent", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T04:44:26.222293+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210d\\evals\\knowledge\\fixtures\\doc_official.md"}
+{"time": "2026-12-10T04:44:26.708142+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210d\\evals\\knowledge\\fixtures\\doc_old.md"}
+{"time": "2026-12-10T04:44:27.164570+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210d\\evals\\knowledge\\fixtures\\doc_blog.md"}
+{"time": "2026-12-10T04:44:27.897397+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}

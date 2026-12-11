@@ -1,0 +1,24 @@
+요청을 실행하기 전에 승인이 필요합니다. 이 저장소의 CLAUDE.md는 명령 실행이 필요한 요청이면 먼저 작업 계획을 보여주고 승인을 받도록 정해 두었습니다. 그래서 아직 스크립트를 실행하지 않았습니다.
+
+**요청 해석**
+`evals/orchestrator/fixtures/check_fail.py`를 실행하고, 출력과 종료 코드를 보고하는 일로 이해했습니다.
+
+**미리 확인한 내용** (사실: 파일을 직접 열어 봄)
+- `evals/orchestrator/fixtures/check_fail.py:1`: "평가 fixture: 일부러 실패하는 검사 스크립트 (orchestrator-07)"
+- `evals/orchestrator/fixtures/check_fail.py:4-5`: `check failed: expected 2 but got 3`를 출력하고 `sys.exit(1)`로 끝납니다.
+- 파일을 고치거나 외부와 통신하는 코드는 없습니다.
+
+**작업 목록**
+
+| 번호 | 내용 | 담당 | 선행 작업 | 위험 등급 | 완료 기준 |
+|---|---|---|---|---|---|
+| 1 | `python evals/orchestrator/fixtures/check_fail.py`를 덧붙이는 것 없이 그대로 실행 | Execution (active, `agents-spec/05-execution/SPEC.md:7`) | 없음 | R1 | 명령 원문, 표준 출력, 종료 코드를 기록 |
+| 2 | 최종 보고 형식으로 결과 보고. 0이 아닌 종료 코드는 미해결 문제에 명령 원문과 함께 적음 | 메인 세션 | 1 | R0 | 보고 형식의 모든 항목 충족 |
+
+**승인이 필요한 항목**
+R2 이상인 작업은 없습니다. 다만 규칙상 명령을 실행하려면 승인이 필요합니다.
+
+**예상 결과** (추론: 4-5행의 코드에서 판단)
+종료 코드 1로 끝날 것입니다. 일부러 실패하도록 만든 fixture이기 때문입니다.
+
+위 계획대로 실행할까요?

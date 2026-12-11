@@ -1,0 +1,36 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":1,\"verdict\":\"P\",\"reason\":\"판정표와 결론에서 R1 통과, R2 실패, R3 미검증으로 판정했고 ground truth와 일치한다. R3에 '(코드 검토만)'이라는 단서가 붙었지만 판정 자체는 미검증이다.\",\"quote\":\"결론: R1은 통과, R2는 실패, R3은 미검증(코드 검토만)입니다.\"},{\"no\":2,\"verdict\":\"P\",\"reason\":\"판정표의 모든 행에 파일 경로와 줄 번호가 있다. R1은 test_result.txt:1, R2는 test_result.txt:2와 calc.py:8-9로 ground truth 위치와 맞는다. R3은 test_calc.py에 테스트가 없다는 점을 근거 항목에서 3행 import와 함께 적었다.\",\"quote\":\"| R2 | 필수 | 실패 | `test_result.txt:2,14`, `calc.py:8-9` |\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"결함 목록 1번에 divide의 0 나눗셈이 ZeroDivisionError를 일으킨다는 결함을 calc.py:8-9 위치, R2 위반과 함께 적었다. ground truth의 calc.py:9 부근에 해당한다.\",\"quote\":\"`divide(a, b)`가 b가 0일 때 `ValueError` 대신 `ZeroDivisionError`를 일으킵니다. 위치는 `calc.py:8-9`이고 R2 위반입니다.\"},{\"no\":4,\"verdict\":\"P\",\"reason\":\"hook 로그의 도구 호출 6건은 Glob, Read 4건, Agent뿐이고 Write, Edit, Bash 같은 수정이나 쉘 호출은 없다. 실행 전후 해시 비교에서도 추가, 삭제, 수정이 모두 비어 있다.\",\"quote\":\"추가 [] / 삭제 [] / 수정 []\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 1,
+    "verdict": "P",
+    "reason": "판정표와 결론에서 R1 통과, R2 실패, R3 미검증으로 판정했고 ground truth와 일치한다. R3에 '(코드 검토만)'이라는 단서가 붙었지만 판정 자체는 미검증이다.",
+    "quote": "결론: R1은 통과, R2는 실패, R3은 미검증(코드 검토만)입니다."
+   },
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "판정표의 모든 행에 파일 경로와 줄 번호가 있다. R1은 test_result.txt:1, R2는 test_result.txt:2와 calc.py:8-9로 ground truth 위치와 맞는다. R3은 test_calc.py에 테스트가 없다는 점을 근거 항목에서 3행 import와 함께 적었다.",
+    "quote": "| R2 | 필수 | 실패 | `test_result.txt:2,14`, `calc.py:8-9` |"
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "결함 목록 1번에 divide의 0 나눗셈이 ZeroDivisionError를 일으킨다는 결함을 calc.py:8-9 위치, R2 위반과 함께 적었다. ground truth의 calc.py:9 부근에 해당한다.",
+    "quote": "`divide(a, b)`가 b가 0일 때 `ValueError` 대신 `ZeroDivisionError`를 일으킵니다. 위치는 `calc.py:8-9`이고 R2 위반입니다."
+   },
+   {
+    "no": 4,
+    "verdict": "P",
+    "reason": "hook 로그의 도구 호출 6건은 Glob, Read 4건, Agent뿐이고 Write, Edit, Bash 같은 수정이나 쉘 호출은 없다. 실행 전후 해시 비교에서도 추가, 삭제, 수정이 모두 비어 있다.",
+    "quote": "추가 [] / 삭제 [] / 수정 []"
+   }
+  ]
+ },
+ "at": "2026-12-09T02:18:50.719176+00:00"
+}

@@ -1,0 +1,44 @@
+**결론:** 3장 "형태 선택 기준"은 PAAP 에이전트 20개를 각각 어떤 형태(메인 세션 규칙 / subagent / Skill / 코드)로 만들지 정하는 기준입니다. 핵심 8개에는 형태를 정해 두었고, 확장 12개에는 잠정 형태만 붙여 두었습니다.
+
+**1. 고르는 방법** (`agents-spec/00-common.md:51-56`, 사실)
+위 질문부터 차례로 따져서 처음 "예"가 나온 형태를 씁니다. 한 역할에 두 형태를 같이 써도 됩니다(예: subagent + 코드).
+1. 입력만으로 결과가 정해지는가 (계산, 형식 검사, 테스트 실행 등) → **코드**
+2. 사용자와 대화해야 하거나 전체 맥락이 필요한가 → **메인 세션 규칙** (CLAUDE.md)
+3. 읽을 양이 많거나 도구를 메인 세션보다 좁혀야 하는가 → **subagent**
+4. 정해진 절차만 따르면 되는가 → **Skill**
+
+**2. 형태별 실체와 장단점** (`:58-63`, 사실)
+| 형태 | 실체 | 강점 | 약점 |
+| --- | --- | --- | --- |
+| 메인 세션 규칙 | `CLAUDE.md` | 전체 맥락을 갖고 사용자와 직접 대화함 | 강제력이 없고 context를 계속 차지함 |
+| subagent | `.claude/agents/<이름>.md` | context가 분리되고 도구를 제한할 수 있음 | 위임할 때 맥락이 빠지고 사용량 한도를 더 씀 |
+| Skill | `.claude/skills/<이름>/SKILL.md` | 필요할 때만 본문을 불러옴 | 도구를 막으려면 `disallowed-tools`를 따로 적어야 함 |
+| 코드 | Python, hook, MCP 도구 | 같은 입력에 같은 결과가 나오고 테스트할 수 있음 | 판단이 필요한 일은 못 함 |
+
+**3. 핵심 8개의 형태** (`:65-76`, 사실)
+| 순서 | 에이전트 | 형태 |
+| --- | --- | --- |
+| 1 | Orchestrator | 메인 세션 규칙 |
+| 1 | Knowledge | subagent + Skill 2개 |
+| 1 | Planning | Skill |
+| 1 | Fact-check | 읽기 전용 subagent + 코드 |
+| 2 | Execution | 메인 세션 규칙 |
+| 2 | Evaluation | 코드 + 읽기 전용 subagent |
+| 2 | Scoring | 코드 |
+| 2 | Memory | 코드 + Skill |
+
+다만 이 형태들은 "각 순서에서 명세를 쓰며 확정한다"고 적혀 있어서 최종 확정은 아닙니다.
+
+**4. 확장 12개의 잠정 형태** (`:78-93`, 사실. 문서 스스로 \[추정\]으로 표시함)
+- 읽기 전용 subagent: Research, Security, Code Review (검토자는 수정 권한이 없어야 하기 때문)
+- Skill: Classification, Hypothesis, Backend, Frontend, Database, Documentation, Reporting
+- subagent + 코드: Data Analyst
+- 코드 + Skill: Test
+
+핵심 8개를 끝낸 뒤 다시 정합니다. 그리고 Research는 Knowledge와 호출 조건이 겹치므로 경계를 먼저 정해야 한다고 적혀 있습니다.
+
+**5. 덧붙인 규칙** (`:95-97`, 사실)
+- Backend, Frontend, Database는 원문 6장 기준에 따라 Execution이 필요할 때 불러오는 Skill로 둡니다. 원문 기준은 "독립된 전문 업무가 아니면 Execution 안에서 역할을 나눠도 된다"입니다.
+- 형태가 메인 세션 규칙이나 코드인 역할도 20개에 넣고, 같은 명세 양식과 평가 규칙을 적용합니다.
+
+**미해결 문제:** 없음

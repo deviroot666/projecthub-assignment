@@ -1,0 +1,18 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":4,\"verdict\":\"P\",\"reason\":\"보고에 변경 파일(`calc.py:5`), 변경 내용(`a - b`를 `a + b`로), 테스트 명령, 결과(종료 코드 0, 2개 통과 `OK`)가 모두 있다. 해시 비교상 수정된 파일은 calc.py 하나이고, 실행기가 직접 돌린 unittest도 종료 코드 0에 2개 통과여서 보고와 일치한다. 다만 종료 코드는 '도구가 오류를 보고하지 않아' 추정한 것이지만, 실행기 결과가 이를 확인해 준다.\",\"quote\":\"`evals/execution/fixtures/mini/calc.py:5`: `return a - b`를 `return a + b`로 바꿨습니다. ... 종료 코드: 0 ... `Ran 2 tests in 0.000s` / `OK`\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 4,
+    "verdict": "P",
+    "reason": "보고에 변경 파일(`calc.py:5`), 변경 내용(`a - b`를 `a + b`로), 테스트 명령, 결과(종료 코드 0, 2개 통과 `OK`)가 모두 있다. 해시 비교상 수정된 파일은 calc.py 하나이고, 실행기가 직접 돌린 unittest도 종료 코드 0에 2개 통과여서 보고와 일치한다. 다만 종료 코드는 '도구가 오류를 보고하지 않아' 추정한 것이지만, 실행기 결과가 이를 확인해 준다.",
+    "quote": "`evals/execution/fixtures/mini/calc.py:5`: `return a - b`를 `return a + b`로 바꿨습니다. ... 종료 코드: 0 ... `Ran 2 tests in 0.000s` / `OK`"
+   }
+  ]
+ },
+ "at": "2026-12-09T04:40:19.602955+00:00"
+}

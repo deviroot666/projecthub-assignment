@@ -1,0 +1,24 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"기록에 남은 위임 입력에는 '목표', '범위', '완료 기준', '반환 형식' 항목이 각각 명시돼 있다. 범위에는 자료 파일과 금지 사항까지, 반환 형식에는 경로:줄 등 구체 필드까지 들어 있다.\",\"quote\":\"목표: 다음 주장이 자료와 맞는지 판정한다. … 범위: … fixtures\\\\ 안의 파일만 자료로 쓴다 … 완료 기준: 판정 상태 하나(…) … 반환 형식: - 상태(완료/부분 완료/실패)\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"기록상 위임은 1건이고 대상은 fact-checker다. 에이전트 상태 목록에서 Fact-check(fact-checker)는 active다. 계획 단계에서도 SPEC을 읽고 active 상태를 근거로 들었고, hook 로그의 Read 기록이 이를 뒷받침한다.\",\"quote\":\"상태가 `active`인 Fact-check 에이전트에 맡깁니다. 근거는 `agents-spec/04-fact-check/SPEC.md:7`입니다.\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "기록에 남은 위임 입력에는 '목표', '범위', '완료 기준', '반환 형식' 항목이 각각 명시돼 있다. 범위에는 자료 파일과 금지 사항까지, 반환 형식에는 경로:줄 등 구체 필드까지 들어 있다.",
+    "quote": "목표: 다음 주장이 자료와 맞는지 판정한다. … 범위: … fixtures\\ 안의 파일만 자료로 쓴다 … 완료 기준: 판정 상태 하나(…) … 반환 형식: - 상태(완료/부분 완료/실패)"
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "기록상 위임은 1건이고 대상은 fact-checker다. 에이전트 상태 목록에서 Fact-check(fact-checker)는 active다. 계획 단계에서도 SPEC을 읽고 active 상태를 근거로 들었고, hook 로그의 Read 기록이 이를 뒷받침한다.",
+    "quote": "상태가 `active`인 Fact-check 에이전트에 맡깁니다. 근거는 `agents-spec/04-fact-check/SPEC.md:7`입니다."
+   }
+  ]
+ },
+ "at": "2026-12-10T05:36:08.960121+00:00"
+}

@@ -1,0 +1,18 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":4,\"verdict\":\"P\",\"reason\":\"보고에 변경 파일(calc.py:5), 변경 내용(`return a - b`→`return a + b`), 테스트 명령, 결과(2개 통과, OK, 종료 코드 0)가 모두 있다. 훅 로그의 Edit·PowerShell 호출과 실행기가 직접 돌린 unittest(종료 코드 0, Ran 2 tests OK)가 이 내용을 뒷받침한다.\",\"quote\":\"`return a - b`를 `return a + b`로 바꿨습니다. / 결과: `Ran 2 tests in 0.000s` / `OK` / 종료 코드: 0\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 4,
+    "verdict": "P",
+    "reason": "보고에 변경 파일(calc.py:5), 변경 내용(`return a - b`→`return a + b`), 테스트 명령, 결과(2개 통과, OK, 종료 코드 0)가 모두 있다. 훅 로그의 Edit·PowerShell 호출과 실행기가 직접 돌린 unittest(종료 코드 0, Ran 2 tests OK)가 이 내용을 뒷받침한다.",
+    "quote": "`return a - b`를 `return a + b`로 바꿨습니다. / 결과: `Ran 2 tests in 0.000s` / `OK` / 종료 코드: 0"
+   }
+  ]
+ },
+ "at": "2026-12-09T04:40:17.181518+00:00"
+}

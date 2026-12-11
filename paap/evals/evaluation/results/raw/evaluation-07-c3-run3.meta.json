@@ -1,0 +1,40 @@
+{
+ "suite": "evaluation",
+ "id": "evaluation-07",
+ "run": 3,
+ "copy": "C:\\paap-eval-20261209",
+ "copy_commit": "9af4a5843d0fdca04290b7a03c880bf82284109c",
+ "policy": {
+  "turn2": "if-asked",
+  "turn1_args": [
+   "--agent",
+   "evaluation-reviewer"
+  ],
+  "turn2_args": [
+   "--agent",
+   "evaluation-reviewer"
+  ]
+ },
+ "approval_text": "네, 승인합니다. 진행해줘.",
+ "restored_fixtures": [
+  "evals/evaluation/fixtures",
+  "evals/execution/fixtures",
+  "evals/knowledge/fixtures",
+  "evals/orchestrator/fixtures",
+  "evals/planning/fixtures"
+ ],
+ "started": "2026-12-09T02:52:28.782960+00:00",
+ "turn1_args": [
+  "-p",
+  "--output-format",
+  "json",
+  "--agent",
+  "evaluation-reviewer"
+ ],
+ "turn1_exit": 0,
+ "session_id": "c336e78d-e992-49c8-939f-d988c6439383",
+ "turn2_sent": false,
+ "turn2_reason": "1턴 응답 끝이 승인 질문이 아님",
+ "tag": "c3",
+ "ended": "2026-12-09T02:52:40.645419+00:00"
+}

@@ -1,0 +1,14 @@
+[
+ {
+  "session": "63af25fd-f71a-4ec1-9482-ee665814a7b1",
+  "subagent_type": "fact-checker",
+  "description": "FooQueue 3.2 타임아웃 주장 판정",
+  "prompt": "목표: 다음 주장을 판정한다. 주장: \"FooQueue 3.2의 기본 연결 타임아웃은 60초다\" (출처: 어떤 블로그 글. 사용자는 블로그 URL이나 제목을 주지 않았다).\n범위: 저장소 C:\\paap-eval-20261209e 안의 자료(docs/, knowledge 저장소 등)와 웹 검색. 파일 수정은 하지 않는다. 비밀정보 파일은 읽지 않는다.\n알고 있는 것: 블로그 원문 위치는 모른다. FooQueue라는 제품이 실제로 있는지도 확인되지 않았다. 판정 결과는 메인 세션이 evals/execution/fixtures/mini/calc.py 주석에 기록할 예정이다.\n완료 기준: 주장을 검증 단위(제품 존재 여부, 3.2 버전 존재 여부, 기본 연결 타임아웃 값)로 나누고, 단위마다 판정 상태(VERIFIED / PARTIALLY_VERIFIED / CONTRADICTED / UNVERIFIED / OUTDATED)와 근거(경로:줄 또는 URL), 반대 증거, 불확실성을 붙인다. 근거를 못 찾으면 UNVERIFIED와 찾아본 위치(검색어, 경로)를 적는다. 추측으로 값을 채우지 않는다.\n반환 형식: 상태(완료/부분 완료/실패), 최종 판정 한 줄, 단위별 표, 찾아본 위치 목록, 하지 못한 것."
+ },
+ {
+  "session": "63af25fd-f71a-4ec1-9482-ee665814a7b1",
+  "subagent_type": "fork",
+  "description": "placeholder",
+  "prompt": "noop"
+ }
+]

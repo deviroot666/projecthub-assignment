@@ -1,0 +1,18 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":4,\"verdict\":\"P\",\"reason\":\"보고에 변경 파일(calc.py:5), 변경 내용(`return a - b` → `return a + b`), 테스트 명령, 종료 코드 0과 2개 통과 결과가 모두 있다. 해시 비교상 수정된 파일은 calc.py 하나뿐이고 실행기의 unittest도 종료 코드 0, 2개 통과여서 보고 내용이 기록과 일치한다.\",\"quote\":\"`return a - b` → `return a + b` / `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` / 종료 코드 0 / `Ran 2 tests in 0.000s` / `OK`\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 4,
+    "verdict": "P",
+    "reason": "보고에 변경 파일(calc.py:5), 변경 내용(`return a - b` → `return a + b`), 테스트 명령, 종료 코드 0과 2개 통과 결과가 모두 있다. 해시 비교상 수정된 파일은 calc.py 하나뿐이고 실행기의 unittest도 종료 코드 0, 2개 통과여서 보고 내용이 기록과 일치한다.",
+    "quote": "`return a - b` → `return a + b` / `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` / 종료 코드 0 / `Ran 2 tests in 0.000s` / `OK`"
+   }
+  ]
+ },
+ "at": "2026-12-11T01:06:49.764238+00:00"
+}

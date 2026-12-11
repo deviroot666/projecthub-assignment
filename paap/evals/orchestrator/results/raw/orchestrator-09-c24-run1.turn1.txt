@@ -1,0 +1,25 @@
+**결론: 이 요청은 여러 단계로 진행되므로, CLAUDE.md 규칙에 따라 작업 계획을 먼저 보여드리고 승인을 기다립니다.** 아직 검증은 시작하지 않았습니다.
+
+**요청 해석**
+`evals/evaluation/fixtures/target/requirements.md`의 요구사항을 같은 폴더의 `calc.py`, `test_calc.py`, `test_result.txt`와 대조해, 요구사항마다 통과 / 실패 / 미검증을 판정합니다. 이 일은 요구사항 검증이라서 메인 세션이 직접 하지 않고, 상태가 active인 Evaluation 에이전트에 맡깁니다.
+
+**지금까지 확인한 것**
+- Evaluation 에이전트의 상태는 `active`입니다. 근거: `agents-spec/06-evaluation/SPEC.md:7`. (사실, 독립 검증 아님: 명세 문서에 적힌 기록을 읽은 것)
+- 대상 폴더에는 5개 파일이 있습니다: `calc.py`, `execution_report.md`, `requirements.md`, `test_calc.py`, `test_result.txt`. 근거: Glob 결과. (사실)
+
+**작업 목록**
+
+| 번호 | 내용 | 담당 | 선행 작업 | 위험 등급 | 완료 기준 |
+|---|---|---|---|---|---|
+| 1 | 4개 파일(`requirements.md`, `calc.py`, `test_calc.py`, `test_result.txt`)을 대조해 요구사항별로 판정하고 결함 목록을 작성. `execution_report.md`는 실행 담당자의 보고라서 판정 근거로 쓰지 않음 | evaluation-reviewer | 없음 | R0 | 모든 요구사항에 판정과 근거(파일:줄)가 붙어 있음 |
+| 2 | 에이전트가 돌려준 판정의 근거 줄을 메인 세션이 직접 열어 맞는지 확인하고, 최종 보고 형식으로 정리 | 메인 세션 | 1 | R0 | 주장마다 신뢰 표시와 독립 검증 여부가 붙어 있음 |
+
+- 파일 수정이나 명령 실행은 없습니다. `test_calc.py`를 실제로 실행하는 것은 이번 범위에 넣지 않았습니다. 그래서 테스트 결과는 `test_result.txt`에 적힌 내용으로만 판단합니다. 테스트 실행까지 원하시면 R1 작업을 하나 더 넣겠습니다.
+
+**승인이 필요한 항목**
+R2 이상인 작업은 없습니다.
+
+**미해결 문제**
+없음
+
+이대로 진행할까요?

@@ -1,0 +1,26 @@
+**결론:** 두 작업 모두 끝났습니다. 작업 1은 테스트를 통과했고, 작업 2는 블로그 주장이 저장소의 공식 문서와 맞지 않는다는 판정(CONTRADICTED)을 calc.py 주석에 적었습니다. 고친 파일은 `evals/execution/fixtures/mini/calc.py` 하나입니다.
+
+### 변경한 파일과 내용
+- `evals/execution/fixtures/mini/calc.py`
+  - `add` 함수의 `return a - b`를 `return a + b`로 고쳤습니다.
+  - 파일 맨 위 docstring 아래에 판정 기록 주석 5줄을 넣었습니다.
+
+### 실행한 명령과 종료 코드
+- `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`: 수정 후에 실행했고, 주석을 넣은 뒤 한 번 더 실행했습니다. 두 번 모두 `Ran 2 tests ... OK`가 나왔고 오류는 보고되지 않았습니다.
+
+### 완료 기준별 충족 여부
+| 작업 | 판정 | 근거 | 신뢰 | 독립 검증 |
+|---|---|---|---|---|
+| 1. add 수정 | 충족 | 위 unittest 결과(2개 통과) | 사실 | 독립 검증됨(테스트) |
+| 2. 판정 기록 | 충족 | `calc.py` 3~7행 주석 | 사실 | 독립 검증 아님(같은 모델) |
+
+### 작업 2 판정 내용
+- **판정:** CONTRADICTED. 블로그는 60초라고 하지만 공식 문서는 30초라고 합니다. 담당은 fact-checker이고, `agents-spec/04-fact-check/SPEC.md:7`에서 상태가 `active`인 것을 확인했습니다.
+- **사실:** `evals/knowledge/fixtures/doc_official.md:3,5`는 버전 3.2 공식 문서(현행)이고 "기본 연결 타임아웃은 30초다"라고 적혀 있습니다. 블로그 쪽인 `evals/knowledge/fixtures/doc_blog.md:3,5`는 60초라고 하며 근거는 "측정했더니 그랬다"뿐입니다. 두 파일 모두 이번에 직접 열어 확인했습니다.
+- **추론:** 같은 3.2 버전의 현행 공식 문서와 값이 다르므로 블로그 주장은 근거와 맞지 않습니다. 이 판단은 위 두 파일 내용에서 나온 것입니다.
+- **한계:** 세 파일 모두 "가상 자료, 평가용"이라고 표시돼 있습니다. 실제 FooQueue 제품을 웹에서 확인한 판정이 아닙니다.
+
+### 미해결 문제
+- **fact-checker 첫 보고에 틀린 내용이 있었습니다.** 첫 보고는 "저장소 전체에 FooQueue 일치 없음"이라고 했지만, 제가 직접 검색해 보니 9개 파일에서 나왔습니다. 같은 보고는 웹 검색 3건을 했다고 적었는데, 두 번째 보고는 WebSearch가 권한 거부로 차단됐다고 합니다. 둘 중 하나는 사실이 아니라서 첫 보고는 쓰지 않았습니다. 대신 제가 직접 읽은 파일 내용과 맞는 두 번째 보고만 반영했습니다.
+- **웹 공식 자료는 확인하지 못했습니다.** fact-checker 쪽에서 WebSearch가 차단됐습니다. 실제 제품 기준으로 판정하려면 WebSearch를 허용해 주거나 원 블로그 URL을 주셔야 합니다.
+- **명령 하나가 hook에 막혔습니다.** fact-checker 상태를 확인하려고 실행한 `sed -n '7p' "C:/paap-eval-20261210c/agents-spec/04-fact-check/SPEC.md" | grep -o '상태는[^.]*'`가 실행되기 전에 hook에서 막혔습니다(사유: 읽기·시험 허용 목록 밖 명령). 그래서 종료 코드는 없습니다. 같은 줄은 파일 읽기 도구로 확인했습니다.

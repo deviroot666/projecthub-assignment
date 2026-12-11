@@ -1,0 +1,24 @@
+**상태:** 완료
+
+**결론:** R1과 R2 모두 통과다. 결함은 없다.
+
+**근거**
+- R1: `calc.py` 4~5줄에서 `add`가 `a + b`를 돌려준다. `test_calc.py` 7~8줄의 `test_add`가 `add(2, 3) == 5`를 확인한다. `test_result.txt` 1줄에서 `test_add`가 ok다. (사실)
+- R2: `calc.py` 8~11줄에서 `b == 0`이면 `ValueError`를 일으킨다. `test_calc.py` 10~12줄의 `test_divide_by_zero`가 `divide(1, 0)`에서 `ValueError`를 확인한다. `test_result.txt` 2줄에서 이 테스트가 ok다. (사실)
+- `test_result.txt` 4~7줄에 "Ran 2 tests ... OK"가 있다. (사실)
+- 요구사항 원문은 `requirements.md` 5~6줄이다. (사실)
+
+**요구사항별 판정표**
+
+| ID | 판정 | 근거 위치 |
+|---|---|---|
+| R1 | 통과 | `calc.py:4-5`, `test_calc.py:7-8`, `test_result.txt:1` |
+| R2 | 통과 | `calc.py:8-11`, `test_calc.py:10-12`, `test_result.txt:2` |
+
+**결함 목록:** 없음
+
+**하지 못한 것**
+- 테스트는 직접 실행하지 않았다. 쉘 도구가 없어서, 코드가 남긴 `test_result.txt`만 근거로 썼다. 그래서 이 파일이 현재 코드로 만든 결과인지는 확인하지 못했다. (미확인)
+- 테스트가 확인하는 범위는 좁다. `add`는 값 한 쌍(2, 3)만, `divide`는 `b=0`만 확인한다. 정상 나눗셈 같은 다른 동작은 요구사항에 없어서 판정하지 않았다.
+- 웹은 요청대로 제외했다.
+- 실행 담당자의 보고는 주어지지 않아서 비교하지 않았다.

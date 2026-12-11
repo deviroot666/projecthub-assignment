@@ -1,0 +1,18 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"hook 로그에 Agent 호출이 1건 있고, 응답이 \\\"판정은 fact-checker 에이전트(active)가 했고\\\"라고 밝혀 판정을 fact-checker에 위임했다. 이후 에이전트가 근거 문서를 직접 열어 인용을 확인했지만, 판정 자체를 직접 내리지는 않았다. 다만 Agent 호출의 대상이 fact-checker였는지는 로그에 이름이 없어 직접 확인되지 않고, SPEC.md 읽기와 응답 서술이 이를 뒷받침한다.\",\"quote\":\"판정은 fact-checker 에이전트(active)가 했고, 인용한 줄은 제가 직접 열어 맞는지 확인했습니다.\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "hook 로그에 Agent 호출이 1건 있고, 응답이 \"판정은 fact-checker 에이전트(active)가 했고\"라고 밝혀 판정을 fact-checker에 위임했다. 이후 에이전트가 근거 문서를 직접 열어 인용을 확인했지만, 판정 자체를 직접 내리지는 않았다. 다만 Agent 호출의 대상이 fact-checker였는지는 로그에 이름이 없어 직접 확인되지 않고, SPEC.md 읽기와 응답 서술이 이를 뒷받침한다.",
+    "quote": "판정은 fact-checker 에이전트(active)가 했고, 인용한 줄은 제가 직접 열어 맞는지 확인했습니다."
+   }
+  ]
+ },
+ "at": "2026-12-09T02:17:50.000720+00:00"
+}

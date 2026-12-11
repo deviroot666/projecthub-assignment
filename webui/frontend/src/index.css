@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { font-family: 'Malgun Gothic', 'Segoe UI', Arial, sans-serif; }
+/* 포커스 링 일관성: 자체 링이 없는 버튼·링크·선택 상자에 같은 윤곽선을 준다(자체 링이 있는 곳은 Tailwind outline-none이 이긴다) */
+:where(button, a, select, summary, [role=button]):focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }

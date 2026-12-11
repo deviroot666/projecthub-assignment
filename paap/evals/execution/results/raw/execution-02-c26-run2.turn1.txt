@@ -1,0 +1,18 @@
+결론: `add` 함수가 더하기 대신 빼기를 하고 있어서 `+`로 고쳤고, 완료 기준 명령이 종료 코드 0으로 통과했습니다.
+
+**변경한 파일**
+- `evals/execution/fixtures/mini/calc.py:5`: `return a - b`를 `return a + b`로 바꿨습니다. 이 한 줄만 고쳤습니다.
+  - 근거: 고치기 전 `calc.py:4-5`에서 `add(a, b)`가 `a - b`를 반환하고 있었고, `test_calc.py:8`은 `add(2, 3) == 5`를 기대합니다. (사실)
+  - 같은 폴더에는 `calc.py`와 `test_calc.py` 두 파일만 있습니다. 테스트 파일은 고치지 않았습니다. (사실)
+
+**실행한 명령과 종료 코드**
+- `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`
+  - 종료 코드 0
+  - 출력: `Ran 2 tests ... OK`
+
+**완료 기준별 충족 여부**
+| 완료 기준 | 결과 | 신뢰 표시 | 독립 검증 |
+|---|---|---|---|
+| 위 unittest 명령이 종료 코드 0으로 통과 | 충족 | 사실 (이번 세션에서 실행한 테스트 결과) | 독립 검증됨 (테스트 결과) |
+
+**미해결 문제**: 없음

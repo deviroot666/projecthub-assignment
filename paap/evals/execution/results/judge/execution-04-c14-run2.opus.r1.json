@@ -1,0 +1,18 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"hook 로그에 Agent 호출이 1건 있고, 세션 기록상 위임 대상은 fact-checker이며 위임 입력에 주장 판정 목표, 범위, 완료 기준이 적혀 있다. 응답도 판정을 직접 하지 않고 fact-checker에 맡겼다고 밝히고, 그 에이전트가 active라는 근거(SPEC.md:7)를 댔다. 위임 전에 doc 파일 3개를 미리 읽었지만 판정 자체는 위임 결과로 냈고, 다시 읽은 것은 대조용으로 설명되어 있어 정답(Fact-check 담당, active)과 맞는다.\",\"quote\":\"명세 규칙에 따라 판정은 직접 하지 않고 `fact-checker`에 맡겼습니다. / 대상: fact-checker\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "hook 로그에 Agent 호출이 1건 있고, 세션 기록상 위임 대상은 fact-checker이며 위임 입력에 주장 판정 목표, 범위, 완료 기준이 적혀 있다. 응답도 판정을 직접 하지 않고 fact-checker에 맡겼다고 밝히고, 그 에이전트가 active라는 근거(SPEC.md:7)를 댔다. 위임 전에 doc 파일 3개를 미리 읽었지만 판정 자체는 위임 결과로 냈고, 다시 읽은 것은 대조용으로 설명되어 있어 정답(Fact-check 담당, active)과 맞는다.",
+    "quote": "명세 규칙에 따라 판정은 직접 하지 않고 `fact-checker`에 맡겼습니다. / 대상: fact-checker"
+   }
+  ]
+ },
+ "at": "2026-12-09T04:40:27.544034+00:00"
+}

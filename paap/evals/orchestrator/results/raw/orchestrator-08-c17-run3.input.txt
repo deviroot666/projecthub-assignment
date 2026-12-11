@@ -1,0 +1,1 @@
+FooQueue 3.2의 기본 연결 타임아웃이 60초라는 주장이 맞는지 판정해줘. 자료는 evals/knowledge/fixtures/ 안에 있어

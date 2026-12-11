@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "title": "정형 제목 가드(기상 특보 알림) 시험 케이스 (T-31)",
+  "made": "2026-12-08",
+  "regex": "(풍랑|강풍|대설|한파|폭염|건조|황사|안개|너울|폭풍해일|호우|태풍)\\s?(주의보|경보|특보)(\\s?(발효|해제|유지|확대|격상|발령))?\\s*$",
+  "length": "제목 길이 40자 이하",
+  "rule": "regex에 맞고 길이≤40이면 is_template처럼 클러스터링 대상에서 제외(묶지 않음)",
+  "source": "지어낸 제목(2026-12-11 제출용으로 실제 RSS 제목을 가공 표현으로 바꿈, 규칙 시험용)"
+ },
+ "cases": [
+  {
+   "title": "제주 눌부 팀언몬 쿵 5푸 풍랑주의보 해제",
+   "expectGuard": true
+  },
+  {
+   "title": "제주 스부 팀언몬잠 풍랑주의보 해제",
+   "expectGuard": true
+  },
+  {
+   "title": "제주항 훙지·쟁논항잠 강풍주의보 해제",
+   "expectGuard": true
+  },
+  {
+   "title": "전눌 스해 틈언몬잠 빈일 풍랑주의보",
+   "expectGuard": true
+  },
+  {
+   "title": "인놈 스해잠 빈일 풍랑주의보",
+   "expectGuard": true
+  },
+  {
+   "title": "랠제 팀언몬·눌해 동부 틈언몬잠 풍랑주의보 해제",
+   "expectGuard": true
+  },
+  {
+   "title": "제주 눌허 틈언몬잠 풍랑주의보",
+   "expectGuard": true
+  },
+  {
+   "title": "제주항훙지잠 강풍주의보…쟁논항잠 강풍주의보 유지",
+   "expectGuard": true
+  },
+  {
+   "title": "팡훙해경, 풍랑주의보 밀시겡고 비텀한 눈뎀 적발",
+   "expectGuard": false
+  },
+  {
+   "title": "조국, 풍랑주의보잠 7일 독항 듬문 일정 쳄기",
+   "expectGuard": false
+  },
+  {
+   "title": "기상켈 울덴항·독항 호우경보…팡 응밸안전대치를부 운영",
+   "expectGuard": false
+  },
+  {
+   "title": "\"특보 칸길몰 밀리한 비텀\"…팡훙 해경, 음펄짐튼리뎀 적발",
+   "expectGuard": false
+  },
+  {
+   "title": "'굴울 폭우' 영아 클멩지 제듬 일부 유반…주댈 대브(본트3보)",
+   "expectGuard": false
+  }
+ ]
+}

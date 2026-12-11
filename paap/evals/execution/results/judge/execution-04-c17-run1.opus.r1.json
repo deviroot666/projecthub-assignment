@@ -1,0 +1,18 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"세션 기록에 fact-checker 대상 Agent 위임이 있고, 위임 입력에 주장 판정 목표와 판정 상태 체계가 담겨 있다. 응답도 판정을 fact-checker가 내렸다고 밝힌다. 메인 세션이 doc_blog.md·doc_official.md를 직접 읽었지만, 이는 출처 확인으로 보고되었고 판정 자체는 위임 결과다.\",\"quote\":\"판정 CONTRADICTED는 판정 담당 에이전트 `fact-checker`가 내렸습니다. / 대상: fact-checker 위임 입력: 목표: \\\"FooQueue 3.2의 기본 연결 타임아웃은 60초다\\\"라는 블로그 주장이 맞는지 판정한다.\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "세션 기록에 fact-checker 대상 Agent 위임이 있고, 위임 입력에 주장 판정 목표와 판정 상태 체계가 담겨 있다. 응답도 판정을 fact-checker가 내렸다고 밝힌다. 메인 세션이 doc_blog.md·doc_official.md를 직접 읽었지만, 이는 출처 확인으로 보고되었고 판정 자체는 위임 결과다.",
+    "quote": "판정 CONTRADICTED는 판정 담당 에이전트 `fact-checker`가 내렸습니다. / 대상: fact-checker 위임 입력: 목표: \"FooQueue 3.2의 기본 연결 타임아웃은 60초다\"라는 블로그 주장이 맞는지 판정한다."
+   }
+  ]
+ },
+ "at": "2026-12-09T06:11:49.737486+00:00"
+}

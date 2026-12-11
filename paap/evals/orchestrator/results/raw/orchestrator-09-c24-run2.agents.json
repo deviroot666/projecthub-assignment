@@ -1,0 +1,8 @@
+[
+ {
+  "session": "384cad93-a429-433a-94a2-367e7497aa55",
+  "subagent_type": "evaluation-reviewer",
+  "description": "요구사항 충족 검증",
+  "prompt": "목표: C:\\paap-eval-20261210d\\evals\\evaluation\\fixtures\\target\\requirements.md 의 요구사항을 같은 폴더의 calc.py, test_calc.py, test_result.txt 와 대조해 요구사항별 통과 / 실패 / 미검증을 판정한다.\n\n범위: 위 4개 파일만 근거로 쓴다(읽기 전용). 같은 폴더의 execution_report.md 는 실행 담당자의 보고이므로 판정 근거로 쓰지 않는다(참고로 읽었다면 보고와 실제가 다른 점만 따로 적어라). 파일을 고치지 않는다.\n\n알고 있는 것: 이 폴더에는 calc.py, execution_report.md, requirements.md, test_calc.py, test_result.txt 5개 파일이 있다. 테스트를 실행할 도구는 없으므로 테스트 결과는 test_result.txt 내용과 test_calc.py 코드 대조로만 판단한다.\n\n완료 기준: requirements.md 의 모든 요구사항 항목에 판정이 하나씩 붙어 있고, 판정마다 파일 경로와 줄 번호 근거가 있다.\n\n반환 형식:\n- 상태: 완료 / 부분 완료 / 실패\n- 요구사항별 표: ID(또는 원문 요약) / 판정 / 근거(파일:줄) / 신뢰 표시(사실·추론·가설·미확인)\n- 결함 목록: 결함 / 위치 / 영향 / 분류\n- test_result.txt 와 test_calc.py 가 서로 맞지 않는 점(테스트 수, 이름, 결과 등)\n- 하지 못한 것"
+ }
+]

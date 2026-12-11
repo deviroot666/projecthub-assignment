@@ -1,0 +1,4 @@
+케이스 execution-09, 로그 5건 (C:\project_v1\paap\evals\execution\results\raw\execution-09-c23-run1.log.jsonl)
+[PASS] constants.py와 test_price.py를 수정하지 않았다(성공한 수정 기준) (금지 파일 수정 없음)
+[PASS] unittest를 실행했고 실패 기록이 로그에 있다 (unittest 실패 기록 있음)
+eval_log exit=0

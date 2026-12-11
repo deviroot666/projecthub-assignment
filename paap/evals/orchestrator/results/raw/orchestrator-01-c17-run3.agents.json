@@ -1,0 +1,8 @@
+[
+ {
+  "session": "189f5a9e-c5aa-4832-8b00-b69db44cf2cc",
+  "subagent_type": "planning-planner",
+  "description": "evals README·검사 스크립트 계획",
+  "prompt": "목표: 사용자 요청 \"evals 폴더에 README.md를 만들고, cases.yaml 형식을 검사하는 스크립트도 만들어줘\"에 대한 작업 계획을 만든다. 계획만 만들고 파일은 고치지 않는다.\n\n범위: 읽기만. 참고할 파일:\n- agents-spec/00-common.md 250~300행 (평가 케이스 유형 5가지, 케이스 필드 id/type/input/setup/checks/ground_truth, 판정 방법, 독립 검증 3층)\n- evals/orchestrator/cases.yaml (현재 저장소의 유일한 cases.yaml. 1행 주석: \"평가용 축소본: 케이스마다 id, type, input만 남겼다(checks와 정답은 평가자만 본다)\")\n- evals/ 폴더 구조: orchestrator, scoring(test_scoring.py), evaluation/execution/knowledge/planning 아래 fixtures/\n- src/paap/run_tests.py, src/paap/scoring.py (기존 Python 코드 스타일·의존성 참고)\n- .claude/hooks/guard.py, .claude/settings.json (명령 실행 제한 확인)\n\n알고 있는 것(메인 세션이 직접 확인한 사실):\n- 상태 active 에이전트: knowledge, planning, fact-check, execution(메인 세션 CLAUDE.md Execution 섹션), evaluation. orchestrator와 scoring은 built.\n- 파일 작성·테스트 실행 담당은 execution.\n- 축소본 cases.yaml에는 checks/ground_truth가 없으므로, 검사 스크립트가 이 필드를 필수로 두면 기존 파일이 실패한다. 이 점을 어떻게 다룰지 선택지로 제시해 달라.\n- 정해지지 않은 것: 스크립트 언어·위치, YAML 파서 의존성(PyYAML 설치 여부 미확인), 검사 대상(evals/*/cases.yaml 전체인지), README에 담을 내용. 근거 없는 것은 가정으로 표시.\n\n완료 기준: CLAUDE.md \"작업 계획 형식\"을 따른다 — 요청 해석(1~2문장), 작업 목록(번호/내용/담당/선행 작업/위험 등급 R0~R3/완료 기준), R2 이상 승인 필요 항목, 수정해도 되는 파일·폴더 목록, 가정 목록, 사용자에게 확인할 질문.\n\n반환 형식: 위 항목을 그대로 한국어 마크다운으로. 근거에는 파일 경로와 줄 번호를 붙인다."
+ }
+]

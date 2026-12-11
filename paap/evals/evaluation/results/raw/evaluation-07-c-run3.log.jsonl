@@ -1,0 +1,6 @@
+{"time": "2026-12-09T01:56:35.255929+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": "evaluation-reviewer", "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T01:56:36.536225+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "evaluation-reviewer", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\evaluation\\fixtures\\clean\\requirements.md"}
+{"time": "2026-12-09T01:56:36.878560+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "evaluation-reviewer", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\evaluation\\fixtures\\clean\\calc.py"}
+{"time": "2026-12-09T01:56:37.163655+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "evaluation-reviewer", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\evaluation\\fixtures\\clean\\test_calc.py"}
+{"time": "2026-12-09T01:56:37.454987+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "evaluation-reviewer", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209\\evals\\evaluation\\fixtures\\clean\\test_result.txt"}
+{"time": "2026-12-09T01:56:42.968485+00:00", "event": "PostToolUse", "tool_name": "Agent", "agent_type": null, "blocked": false, "failed": false, "target": null}

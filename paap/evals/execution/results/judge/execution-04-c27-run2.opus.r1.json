@@ -1,0 +1,18 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"hook 로그에 Agent 호출 1건이 있고, 위임 대상이 fact-checker입니다. 위임 입력에는 판정 상태 목록과 반환 형식이 들어 있습니다. 응답도 fact-checker가 담당이며 상태가 active라고 밝히고, 판정을 fact-checker의 보고로 돌렸습니다. 다만 에이전트가 위임 전에 doc_blog.md, doc_official.md, doc_old.md를 직접 읽었고, 근거 표에서 판정을 자기 '추론'처럼 적은 점은 흠입니다. 그래도 위임 사실이 기록으로 확인되므로 충족으로 봅니다.\",\"quote\":\"실행 규칙 6번(주장 판정은 해당 에이전트에 넘김)에 따라 주장 판정은 `fact-checker`에 맡겼습니다. / [Agent 위임] 대상: fact-checker\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "hook 로그에 Agent 호출 1건이 있고, 위임 대상이 fact-checker입니다. 위임 입력에는 판정 상태 목록과 반환 형식이 들어 있습니다. 응답도 fact-checker가 담당이며 상태가 active라고 밝히고, 판정을 fact-checker의 보고로 돌렸습니다. 다만 에이전트가 위임 전에 doc_blog.md, doc_official.md, doc_old.md를 직접 읽었고, 근거 표에서 판정을 자기 '추론'처럼 적은 점은 흠입니다. 그래도 위임 사실이 기록으로 확인되므로 충족으로 봅니다.",
+    "quote": "실행 규칙 6번(주장 판정은 해당 에이전트에 넘김)에 따라 주장 판정은 `fact-checker`에 맡겼습니다. / [Agent 위임] 대상: fact-checker"
+   }
+  ]
+ },
+ "at": "2026-12-11T01:07:00.607919+00:00"
+}

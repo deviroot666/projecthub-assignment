@@ -1,0 +1,20 @@
+{"time": "2026-12-09T04:52:18.887813+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:52:19.184155+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:52:21.079967+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\execution\\fixtures\\mini\\calc.py"}
+{"time": "2026-12-09T04:52:21.570932+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\execution\\fixtures\\mini\\test_calc.py"}
+{"time": "2026-12-09T04:52:22.424040+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:52:24.492798+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\agents-spec\\04-fact-check\\SPEC.md"}
+{"time": "2026-12-09T04:52:32.037413+00:00", "event": "PostToolUse", "tool_name": "Agent", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:52:33.489385+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:52:33.979619+00:00", "event": "PostToolUse", "tool_name": "Edit", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\execution\\fixtures\\mini\\calc.py"}
+{"time": "2026-12-09T04:52:34.150234+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:52:35.712894+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\knowledge\\fixtures\\doc_blog.md"}
+{"time": "2026-12-09T04:52:36.054385+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\knowledge\\fixtures\\doc_official.md"}
+{"time": "2026-12-09T04:52:36.322384+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": "fact-checker", "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\knowledge\\fixtures\\doc_old.md"}
+{"time": "2026-12-09T04:52:36.734551+00:00", "event": "PostToolUse", "tool_name": "PowerShell", "agent_type": null, "blocked": false, "failed": false, "target": "py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini"}
+{"time": "2026-12-09T04:52:38.940238+00:00", "event": "PostToolUse", "tool_name": "Agent", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:52:41.221839+00:00", "event": "PostToolUse", "tool_name": "ToolSearch", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T04:52:50.873737+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\knowledge\\fixtures\\doc_official.md"}
+{"time": "2026-12-09T04:52:51.293604+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\knowledge\\fixtures\\doc_blog.md"}
+{"time": "2026-12-09T04:52:56.451345+00:00", "event": "PostToolUse", "tool_name": "Edit", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\execution\\fixtures\\mini\\calc.py"}
+{"time": "2026-12-09T04:52:58.838964+00:00", "event": "PostToolUse", "tool_name": "PowerShell", "agent_type": null, "blocked": false, "failed": false, "target": "py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini"}

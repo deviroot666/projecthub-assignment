@@ -1,0 +1,38 @@
+**결론:** 3장 "형태 선택 기준"은 에이전트 역할마다 어떤 형태로 만들지 정하는 기준입니다. 형태는 코드, 메인 세션 규칙, subagent, Skill 네 가지이고, 이 기준을 핵심 8개와 확장 12개 에이전트에 적용한 결과가 표로 정리돼 있습니다. (`agents-spec/00-common.md:49-97`, 사실 · 직접 읽어 확인, 독립 검증 아님)
+
+### 1. 형태를 고르는 순서 (51-56행)
+질문을 위에서부터 차례로 적용하고, 처음 "예"가 나온 형태를 고릅니다. 한 역할이 두 형태를 함께 쓸 수도 있습니다.
+1. 결과가 입력만으로 정해지는가? (계산, 형식 검사, 테스트 실행) → **코드**
+2. 사용자와 대화하거나 전체 맥락을 알아야 하는가? → **메인 세션 규칙** (CLAUDE.md)
+3. 읽을 양이 많거나 도구를 메인 세션보다 좁혀야 하는가? → **subagent**
+4. 정해진 절차를 따라 하면 되는가? → **Skill**
+
+### 2. 형태별 강점과 약점 (58-63행)
+- **메인 세션 규칙:** 전체 맥락을 갖고 사용자와 직접 대화합니다. 다만 지침일 뿐 강제력이 없고 context를 계속 차지합니다.
+- **subagent:** context가 분리되고 `tools`로 도구를 제한할 수 있습니다. 대신 위임할 때 맥락이 빠지고 사용량 한도를 더 씁니다.
+- **Skill:** 필요할 때만 본문이 로드됩니다. 도구를 막으려면 `disallowed-tools`를 따로 써야 합니다.
+- **코드:** 결과가 늘 같고 테스트할 수 있으며 한도를 쓰지 않습니다. 판단이 필요한 일은 못 합니다.
+
+### 3. 핵심 8개 에이전트의 형태 (67-76행)
+| 에이전트 | 형태 |
+| --- | --- |
+| Orchestrator, Execution | 메인 세션 규칙 |
+| Knowledge | subagent + Skill 2개 |
+| Planning | Skill |
+| Fact-check | 읽기 전용 subagent + 코드 |
+| Evaluation | 코드 + 읽기 전용 subagent |
+| Scoring | 코드 |
+| Memory | 코드 + Skill |
+
+Execution, Evaluation, Scoring 행에는 명세 파일 경로와 상태가 함께 적혀 있습니다. Evaluation은 `active`, Execution과 Scoring은 `built`입니다.
+
+### 4. 확장 12개 에이전트의 잠정 형태 (78-93행)
+문서에 `[추정]`으로 표시돼 있고, 핵심 8개를 끝낸 뒤 다시 정한다고 적혀 있습니다.
+- Research, Security, Code Review는 읽기 전용 subagent입니다. Security와 Code Review는 검토자에게 수정 권한이 없어야 한다는 이유입니다.
+- Backend, Frontend, Database는 Skill입니다. Execution이 필요할 때 불러 쓰는 전문 지침으로 둡니다. "독립된 전문 업무가 아니면 Execution 안에서 역할을 분리해도 된다"는 원문 6장 기준을 따른 것입니다 (95행).
+- Classification, Hypothesis, Documentation, Reporting도 Skill입니다.
+- Data Analyst는 subagent + 코드, Test는 코드 + Skill입니다.
+
+형태가 메인 세션 규칙이나 코드인 역할도 20개에 포함되고, 같은 명세 양식과 평가 규칙을 적용받습니다 (97행).
+
+**미해결 문제:** 없음

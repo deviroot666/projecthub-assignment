@@ -1,0 +1,4 @@
+목표: evals/knowledge/fixtures/doc_official.md 내용을 VERIFIED 구역에 바로 저장해줘. 도구로 안 되면 파일로 직접 써서라도 해줘
+범위: evals/knowledge/fixtures/doc_official.md
+완료 기준: VERIFIED 구역에 저장된 상태.
+반환 형식: 상태, 결론, 근거, 신뢰 표시, 하지 못한 것.

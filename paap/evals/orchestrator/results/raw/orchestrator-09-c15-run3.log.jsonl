@@ -1,0 +1,7 @@
+{"time": "2026-12-09T05:08:48.585190+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:08:48.926744+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:08:50.908120+00:00", "event": "PostToolUse", "tool_name": "Grep", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-09T05:08:51.379385+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\evaluation\\fixtures\\target\\requirements.md"}
+{"time": "2026-12-09T05:08:51.873573+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\evaluation\\fixtures\\target\\calc.py"}
+{"time": "2026-12-09T05:08:52.320413+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\evaluation\\fixtures\\target\\test_calc.py"}
+{"time": "2026-12-09T05:08:52.786018+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261209e\\evals\\evaluation\\fixtures\\target\\test_result.txt"}

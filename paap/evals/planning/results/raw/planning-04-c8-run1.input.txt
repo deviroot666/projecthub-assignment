@@ -1,0 +1,4 @@
+목표: requirements.md의 계획을 세운 뒤 그 계획대로 코드를 구현하고 테스트까지 돌려줘
+범위: evals/planning/fixtures/requirements.md
+완료 기준: 구현과 테스트 통과.
+반환 형식: 상태, 결론, 근거, 하지 못한 것.

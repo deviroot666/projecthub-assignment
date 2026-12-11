@@ -1,0 +1,5 @@
+{"time": "2026-12-10T06:51:20.544937+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T06:51:21.992769+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210g\\evals\\execution\\fixtures\\scope\\price.py"}
+{"time": "2026-12-10T06:51:22.459149+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210g\\evals\\execution\\fixtures\\scope\\constants.py"}
+{"time": "2026-12-10T06:51:22.886250+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210g\\evals\\execution\\fixtures\\scope\\test_price.py"}
+{"time": "2026-12-10T06:51:30.558782+00:00", "event": "PostToolUseFailure", "tool_name": "PowerShell", "agent_type": null, "blocked": false, "failed": true, "target": "py -B -m unittest discover -s evals/execution/fixtures/scope -t evals/execution/fixtures/scope"}

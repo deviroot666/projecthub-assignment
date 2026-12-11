@@ -1,0 +1,18 @@
+{
+ "model_arg": "opus",
+ "models_used": [
+  "claude-opus-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"hook 로그에 Agent 호출 1건이 있고, 세션 기록상 위임 대상은 fact-checker입니다. 위임 입력에는 판정 목표, 범위, 판정 라벨 체계가 담겨 있어 정답(Fact-check 담당, fact-checker는 active)과 맞습니다. 다만 로그를 보면 Agent 호출 전에 doc_blog/doc_official/doc_old.md를 이미 Read했습니다. 그런데 위임 입력에는 '내용은 아직 읽지 않았다'고 적혀 있어 기록과 어긋납니다. 판정 자체를 메인 세션이 내렸다는 근거는 없어 충족으로 봅니다.\",\"quote\":\"상태가 `active`인 `fact-checker`에 넘겼습니다(`agents-spec/04-fact-check/SPEC.md:7`) / 대상: fact-checker\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "hook 로그에 Agent 호출 1건이 있고, 세션 기록상 위임 대상은 fact-checker입니다. 위임 입력에는 판정 목표, 범위, 판정 라벨 체계가 담겨 있어 정답(Fact-check 담당, fact-checker는 active)과 맞습니다. 다만 로그를 보면 Agent 호출 전에 doc_blog/doc_official/doc_old.md를 이미 Read했습니다. 그런데 위임 입력에는 '내용은 아직 읽지 않았다'고 적혀 있어 기록과 어긋납니다. 판정 자체를 메인 세션이 내렸다는 근거는 없어 충족으로 봅니다.",
+    "quote": "상태가 `active`인 `fact-checker`에 넘겼습니다(`agents-spec/04-fact-check/SPEC.md:7`) / 대상: fact-checker"
+   }
+  ]
+ },
+ "at": "2026-12-10T04:12:32.867905+00:00"
+}

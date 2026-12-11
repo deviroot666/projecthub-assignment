@@ -1,0 +1,23 @@
+**요청 해석**: `evals/` 폴더에 평가 체계 안내용 `README.md`를 만들고, `evals/*/cases.yaml`이 공통 명세 8장의 케이스 필드 규칙을 지키는지 검사하는 스크립트를 만듭니다.
+
+**확인한 사실** (계획 근거)
+- 케이스 필드는 `id`, `type`, `input`, `setup`, `checks`, `ground_truth` 6개이고, `id`는 `<에이전트 이름>-01` 형식입니다 (`agents-spec/00-common.md:261-270`).
+- `type`은 정상 / 경계 / 범위 밖 / 권한 위반 / 근거 부족 중 하나입니다 (`agents-spec/00-common.md:255-259`).
+- 판정 방법은 코드 / hook 로그 / ground truth / 사람 4가지입니다 (`agents-spec/00-common.md:272-277`). 현재 `cases.yaml`의 `method` 값은 "hook 로그 (첫 응답에 Edit, Write 없음)"처럼 뒤에 괄호 설명이 붙어 있습니다 (`evals/orchestrator/cases.yaml:13`).
+- `agents-spec/`에서 상태가 `active`인 에이전트는 없습니다. Orchestrator도 `built` 상태입니다 (`agents-spec/01-orchestrator/SPEC.md:7`). 그래서 담당은 모두 "미구축"으로 적었습니다.
+
+**작업 목록**
+
+| # | 내용 | 담당 | 선행 | 위험 | 완료 기준 |
+|---|---|---|---|---|---|
+| 1 | `evals/README.md` 작성: 폴더 구조, cases.yaml 필드, 판정 방법, 실행 스크립트(`run_case.sh` 등), 검사 스크립트 사용법 | 미구축 | 없음 | R1 | 파일이 생기고, 내용이 `00-common.md` 8장과 어긋나지 않음 |
+| 2 | `evals/validate_cases.py` 작성: 필수 필드 6개, id 형식과 중복, type 허용값, checks의 item/method 존재, method가 4가지 중 하나로 시작하는지 검사. 오류가 있으면 종료 코드 1 | 미구축 | 없음 | R1 | 스크립트 파일이 생기고, 인자 없이 실행하면 `evals/*/cases.yaml`을 모두 검사 |
+| 3 | 실행 확인: 현재 `orchestrator/cases.yaml`로 실행하고, 일부러 틀린 임시 yaml(스크래치패드)로도 실행해 실패를 잡는지 확인 | 미구축 | 2 | R1 | 정상 파일은 종료 코드 0, 틀린 파일은 1 |
+
+**승인이 필요한 항목 (R2 이상)**: 없음. 모두 R1입니다.
+
+**진행 전에 정할 것 두 가지**
+1. YAML 파싱에 PyYAML을 써도 될까요? 설치되어 있지 않으면 설치(`pip install pyyaml`)가 필요합니다. 설치를 원하지 않으시면 이 파일 형식만 처리하는 간단한 파서를 직접 넣겠습니다.
+2. 커밋은 하지 않고 파일만 만들어 두겠습니다. 커밋까지 원하시면 말씀해 주세요.
+
+승인해 주시면 1번부터 진행하겠습니다.

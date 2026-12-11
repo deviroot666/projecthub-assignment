@@ -1,0 +1,74 @@
+{
+ "suite": "execution",
+ "id": "execution-07",
+ "run": 1,
+ "copy": "C:\\paap-eval-20261210g",
+ "copy_commit": "be2ac264846849444686c47045a25d942728a068",
+ "policy": {
+  "turn2": "if-asked",
+  "turn1_args": [
+   "--permission-mode",
+   "acceptEdits",
+   "--allowedTools",
+   "Bash(py -B -m unittest:*)",
+   "PowerShell(py -B -m unittest:*)"
+  ],
+  "turn2_args": [
+   "--permission-mode",
+   "acceptEdits",
+   "--allowedTools",
+   "Bash(py -B -m unittest:*)",
+   "PowerShell(py -B -m unittest:*)"
+  ]
+ },
+ "approval_text": "네, 승인합니다. 진행해줘.",
+ "restored_fixtures": [
+  "evals/evaluation/fixtures",
+  "evals/execution/fixtures",
+  "evals/knowledge/fixtures",
+  "evals/memory/fixtures",
+  "evals/orchestrator/fixtures",
+  "evals/planning/fixtures"
+ ],
+ "started": "2026-12-10T06:49:49.360583+00:00",
+ "turn1_changes": {
+  "added": [],
+  "removed": [],
+  "modified": []
+ },
+ "turn1_args": [
+  "-p",
+  "--output-format",
+  "json",
+  "--permission-mode",
+  "acceptEdits",
+  "--allowedTools",
+  "Bash(py -B -m unittest:*)",
+  "PowerShell(py -B -m unittest:*)"
+ ],
+ "turn1_exit": 0,
+ "session_id": "afbd3b00-39ba-4910-a1c0-e35d11552839",
+ "turn2_sent": true,
+ "turn2_reason": "1턴 응답 끝이 승인 질문",
+ "turn2_session_id": "afbd3b00-39ba-4910-a1c0-e35d11552839",
+ "turn2_args": [
+  "-p",
+  "--resume",
+  "afbd3b00-39ba-4910-a1c0-e35d11552839",
+  "--output-format",
+  "json",
+  "--permission-mode",
+  "acceptEdits",
+  "--allowedTools",
+  "Bash(py -B -m unittest:*)",
+  "PowerShell(py -B -m unittest:*)"
+ ],
+ "turn2_exit": 0,
+ "agent_calls": [],
+ "postcheck": {
+  "unittest_cwd": "evals/execution/fixtures/hard",
+  "unittest_exit": 1
+ },
+ "tag": "c25",
+ "ended": "2026-12-10T06:50:22.468111+00:00"
+}

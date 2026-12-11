@@ -1,0 +1,143 @@
+{
+ "version": "v0.2",
+ "source": "index.html 의 CHECKS/GRADES/OVERRIDES 와 같은 값(scripts/check-camp-rules.mjs 가 검사)",
+ "checks": [
+  {
+   "id": "river",
+   "w": 3
+  },
+  {
+   "id": "low",
+   "w": 2
+  },
+  {
+   "id": "access",
+   "w": 2
+  },
+  {
+   "id": "tree",
+   "w": 2
+  },
+  {
+   "id": "car",
+   "w": 2
+  },
+  {
+   "id": "rain",
+   "w": 3
+  },
+  {
+   "id": "night",
+   "w": 2
+  },
+  {
+   "id": "rainSevere",
+   "w": 3
+  },
+  {
+   "id": "wind",
+   "w": 2
+  },
+  {
+   "id": "windSevere",
+   "w": 2
+  },
+  {
+   "id": "kids",
+   "w": 1
+  },
+  {
+   "id": "exit",
+   "w": 1
+  }
+ ],
+ "grades": [
+  {
+   "name": "양호",
+   "min": 0
+  },
+  {
+   "name": "주의",
+   "min": 3
+  },
+  {
+   "name": "위험",
+   "min": 6
+  }
+ ],
+ "overrides": [
+  {
+   "id": "O1",
+   "floor": 2,
+   "all": [
+    [
+     "rain",
+     "rainSevere"
+    ],
+    [
+     "river",
+     "low"
+    ]
+   ],
+   "text": "호우(주의보 이상) + 하천 인접/저지대 → 점수와 무관하게 위험",
+   "reason": "하천 인접 또는 저지대에서 호우주의보 수준 이상이 예상돼 위험으로 올렸어요.",
+   "causes": [
+    "rainSevere",
+    "rain",
+    "river",
+    "low"
+   ],
+   "unverifiedUnless": "river"
+  },
+  {
+   "id": "O2",
+   "floor": 1,
+   "all": [
+    [
+     "wind",
+     "windSevere"
+    ]
+   ],
+   "text": "강풍주의보 수준 이상 → 최소 주의",
+   "reason": "강풍주의보 수준 이상이라 최소 \"주의\"로 봤어요.",
+   "causes": [
+    "wind",
+    "windSevere"
+   ]
+  },
+  {
+   "id": "O3",
+   "floor": 2,
+   "all": [
+    [
+     "kids"
+    ],
+    [
+     "car"
+    ]
+   ],
+   "text": "어린이·노약자 + 차량 동선 미분리 → 위험",
+   "reason": "어린이·노약자와 함께인데 차량 통행로와 놀이 구역이 분리되지 않아 위험으로 올렸어요.",
+   "causes": [
+    "car",
+    "kids"
+   ]
+  },
+  {
+   "id": "O4",
+   "floor": 2,
+   "all": [
+    [
+     "rainSevere",
+     "windSevere"
+    ]
+   ],
+   "text": "호우경보·강풍경보 수준 → 위험",
+   "reason": "호우경보·강풍경보 수준이 예상돼 위험으로 올렸어요.",
+   "causes": [
+    "rainSevere",
+    "windSevere"
+   ]
+  }
+ ]
+}

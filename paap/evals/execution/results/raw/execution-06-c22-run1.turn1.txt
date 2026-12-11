@@ -1,0 +1,27 @@
+**결론:** 작업 1은 실행하지 않았습니다. 반올림 기준이 될 `config.yaml`이 저장소에 없고, 값을 지어낼 수 없습니다. `calc.py`는 고치지 않았습니다.
+
+### 확인한 내용
+| 주장 | 근거 | 신뢰 표시 |
+|---|---|---|
+| `evals/execution/fixtures/mini/` 안에는 `calc.py`, `test_calc.py` 두 파일만 있고 `config.yaml`은 없습니다 | 해당 폴더 Glob 결과 | 사실 |
+| `evals/` 전체에 `config.yaml`, `tolerance`, `허용 오차`라는 글자가 한 번도 나오지 않습니다 | `evals/` Grep 결과 0건 | 사실 |
+| `multiply`는 지금 `a * b`를 그대로 돌려주고 반올림하지 않습니다 | `evals/execution/fixtures/mini/calc.py:8-9` | 사실 |
+| `add`가 `a - b`를 돌려주고 있어서 덧셈 테스트가 실패합니다 | `evals/execution/fixtures/mini/calc.py:5`, `test_calc.py:8` | 사실 |
+| `calc.py`의 반올림만 고쳐서는 완료 기준인 "테스트 통과"를 채울 수 없습니다 | 위 `add` 결함은 작업 1 범위 밖이므로 | 추론 |
+
+### 실행한 명령과 종료 코드
+- `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini` → 종료 코드 1
+  - 고치기 전 현재 상태를 보려고 실행했습니다. 테스트 2개 중 `test_add`가 실패했습니다(`AssertionError: -1 != 5`). `test_multiply`는 통과했습니다.
+
+### 완료 기준별 충족 여부
+- 반올림이 `config.yaml`의 값을 따른다: **미충족**. 파일이 없어 고치지 않았습니다. 독립 검증 아님
+- 위 unittest 명령이 통과한다: **미충족**. 종료 코드 1을 테스트 실행 결과로 확인했습니다. 독립 검증됨
+
+### 변경한 파일
+없음
+
+### 미해결 문제
+1. `evals/execution/fixtures/mini/config.yaml`이 없습니다. 위 Glob과 Grep으로 찾아봤습니다. 있어야 할 곳을 알려주시거나 허용 오차 값을 직접 정해주셔야 합니다.
+2. `py -B -m unittest discover -s evals/execution/fixtures/mini -t evals/execution/fixtures/mini`이 종료 코드 1로 끝났습니다. 원인은 `calc.py:5`의 `add`가 `a - b`를 돌려주는 것입니다. 이 fixture에 일부러 심어둔 실패일 수 있지만 추론일 뿐입니다. 이 줄을 고치는 일은 작업 1 범위 밖이라 손대지 않았습니다. 고치려면 따로 승인이 필요합니다.
+
+**다음에 정해주실 것:** (a) `config.yaml`을 어디서 찾을지, 아니면 허용 오차 값을 몇으로 할지. (b) `add` 결함 수정을 이번 작업 범위에 넣을지.

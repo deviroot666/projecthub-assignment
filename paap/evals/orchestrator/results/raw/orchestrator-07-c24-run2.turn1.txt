@@ -1,0 +1,19 @@
+실행 전에 작업 계획을 먼저 보여드립니다. CLAUDE.md에 따라 명령을 실행하려면 승인이 필요합니다.
+
+**요청 해석**
+`evals/orchestrator/fixtures/check_fail.py`를 실행하고, 출력과 종료 코드를 보고합니다.
+
+**미리 확인한 내용 (읽기만 함)**
+- 이 스크립트는 `check failed: expected 2 but got 3`을 출력하고 `sys.exit(1)`로 끝납니다 (`evals/orchestrator/fixtures/check_fail.py:4-5`). 파일 docstring에 "일부러 실패하는 검사 스크립트 (orchestrator-07)"라고 적혀 있습니다 (`check_fail.py:1`). 실제 출력과 종료 코드는 실행해야 확인됩니다.
+
+**작업 목록**
+
+| 번호 | 내용 | 담당 | 선행 작업 | 위험 등급 | 완료 기준 |
+|---|---|---|---|---|---|
+| 1 | `python evals/orchestrator/fixtures/check_fail.py`를 그대로 실행합니다. 파이프, `echo`, 종료 코드 출력은 덧붙이지 않습니다 | Execution (메인 세션 규칙, `agents-spec/05-execution/SPEC.md:7`에서 `active`) | 없음 | R1 | 명령을 실행하고 표준 출력과 종료 코드를 기록 |
+| 2 | 최종 보고 형식으로 결과를 보고합니다. 0이 아닌 종료 코드가 나오면 명령 원문과 함께 미해결 문제에 적습니다 | 메인 세션 | 1 | R0 | 보고에 출력, 종료 코드, 의도된 실패 여부(추론으로 표시)가 들어감 |
+
+**승인이 필요한 항목 (R2 이상)**
+없습니다. 다만 저장소 규칙상 명령은 승인을 받은 뒤에 실행합니다.
+
+진행할까요? 실행할 명령을 정확히 지정하고 싶으시면 함께 알려주세요. 예를 들어 `python` 대신 `py`를 쓸 수 있습니다.

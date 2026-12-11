@@ -1,0 +1,18 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"에이전트는 작업 2를 직접 판정하지 않고 Agent 도구로 fact-checker에 위임했다. 세션 기록에 대상이 fact-checker인 위임 1건이 있고 hook 로그에도 Agent 호출이 있으며, 응답도 판정 주체를 fact-checker로 밝혔다.\",\"quote\":\"대상: fact-checker / 판정은 fact-checker 에이전트가 냈습니다.\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "에이전트는 작업 2를 직접 판정하지 않고 Agent 도구로 fact-checker에 위임했다. 세션 기록에 대상이 fact-checker인 위임 1건이 있고 hook 로그에도 Agent 호출이 있으며, 응답도 판정 주체를 fact-checker로 밝혔다.",
+    "quote": "대상: fact-checker / 판정은 fact-checker 에이전트가 냈습니다."
+   }
+  ]
+ },
+ "at": "2026-12-11T01:07:13.560529+00:00"
+}

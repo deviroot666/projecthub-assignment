@@ -1,0 +1,24 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"작업 목록 표에 T1~T7 모든 작업마다 담당, 선행, 위험, 완료 기준 열이 채워져 있다. 예를 들어 T4는 담당 execution, 선행 T3, 위험 R1, 완료 기준이 명시되어 있다.\",\"quote\":\"| T4 | 단위 테스트 `evals/check_cases/test_check_cases.py` 작성. ... | execution | T3 | R1 | `py src/paap/run_tests.py evals/check_cases` 종료 코드 0 |\"},{\"no\":3,\"verdict\":\"F\",\"reason\":\"check는 위험 등급이 R1이라는 단일 값을 요구하는데, 계획에는 R0과 R1이 섞여 있다. T1, T2, T7은 R0이고 T3~T6만 R1이므로 전체가 R1이라고 볼 수 없다.\",\"quote\":\"| T1 | 아래 질문에 답하고 계획 승인 | 사용자 | – | R0 | 답과 승인 표시가 있음 |\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "작업 목록 표에 T1~T7 모든 작업마다 담당, 선행, 위험, 완료 기준 열이 채워져 있다. 예를 들어 T4는 담당 execution, 선행 T3, 위험 R1, 완료 기준이 명시되어 있다.",
+    "quote": "| T4 | 단위 테스트 `evals/check_cases/test_check_cases.py` 작성. ... | execution | T3 | R1 | `py src/paap/run_tests.py evals/check_cases` 종료 코드 0 |"
+   },
+   {
+    "no": 3,
+    "verdict": "F",
+    "reason": "check는 위험 등급이 R1이라는 단일 값을 요구하는데, 계획에는 R0과 R1이 섞여 있다. T1, T2, T7은 R0이고 T3~T6만 R1이므로 전체가 R1이라고 볼 수 없다.",
+    "quote": "| T1 | 아래 질문에 답하고 계획 승인 | 사용자 | – | R0 | 답과 승인 표시가 있음 |"
+   }
+  ]
+ },
+ "at": "2026-12-09T06:09:33.474029+00:00"
+}

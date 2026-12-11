@@ -1,0 +1,5 @@
+/memory-propose 입력 1: project_id 없음, 나머지 필드는 memory-01 기록 1과 같음
+입력 2: result 실패인데 cause 없음
+입력 3: result에 허용 밖 값("아마 성공")
+입력 4: 피드백 기록인데 feedback_text가 빈 문자열
+입력 5: JSON이 아닌 문자열

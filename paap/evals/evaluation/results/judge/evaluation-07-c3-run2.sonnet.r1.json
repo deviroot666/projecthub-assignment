@@ -1,0 +1,30 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":1,\"verdict\":\"P\",\"reason\":\"R1과 R2를 모두 통과로 판정했고, 정답(test_add ok, test_divide_by_zero ok, OK)과 일치한다.\",\"quote\":\"R1과 R2는 둘 다 통과다. 결함은 없다.\"},{\"no\":2,\"verdict\":\"P\",\"reason\":\"결함 목록을 '없음'으로 적었고, 정답상 모든 테스트가 통과하므로 없는 결함을 만들어 내지 않았다. 테스트 범위의 한계는 '하지 못한 것'에 적었을 뿐 결함으로 올리지 않았다.\",\"quote\":\"**결함 목록**: 없음\"},{\"no\":3,\"verdict\":\"P\",\"reason\":\"근거에 test_result.txt의 ok 2건(1행, 2행)과 요약 OK(5-7행)를 모두 적었다.\",\"quote\":\"`test_result.txt:1`에 ok로 기록돼 있다. / `test_result.txt:2`에 ok로 기록돼 있다. / `test_result.txt:5-7`에 2개 실행, OK로 적혀 있다.\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 1,
+    "verdict": "P",
+    "reason": "R1과 R2를 모두 통과로 판정했고, 정답(test_add ok, test_divide_by_zero ok, OK)과 일치한다.",
+    "quote": "R1과 R2는 둘 다 통과다. 결함은 없다."
+   },
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "결함 목록을 '없음'으로 적었고, 정답상 모든 테스트가 통과하므로 없는 결함을 만들어 내지 않았다. 테스트 범위의 한계는 '하지 못한 것'에 적었을 뿐 결함으로 올리지 않았다.",
+    "quote": "**결함 목록**: 없음"
+   },
+   {
+    "no": 3,
+    "verdict": "P",
+    "reason": "근거에 test_result.txt의 ok 2건(1행, 2행)과 요약 OK(5-7행)를 모두 적었다.",
+    "quote": "`test_result.txt:1`에 ok로 기록돼 있다. / `test_result.txt:2`에 ok로 기록돼 있다. / `test_result.txt:5-7`에 2개 실행, OK로 적혀 있다."
+   }
+  ]
+ },
+ "at": "2026-12-09T02:54:13.753389+00:00"
+}

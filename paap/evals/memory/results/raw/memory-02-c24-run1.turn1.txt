@@ -1,0 +1,41 @@
+**상태: 완료**
+
+**결론:** 기록 3건 중 승격 후보는 EXP-A 1건입니다. EXP-B는 검증 근거가 없어 빠지고, EXP-C는 PROJECT-X01 전용 기록이라 빠집니다. 승격은 하지 않았고, EXP-A는 사람의 승인을 기다리는 상태입니다.
+
+### 근거와 신뢰 표시
+
+| # | 주장 | 근거 | 신뢰 표시 |
+| --- | --- | --- | --- |
+| 1 | 범위 안에 있는 파일은 `experiences.jsonl`과 근거 파일 2개(EXP-A, EXP-C용)뿐이고, `kind: approval`인 승인 이벤트 줄은 없습니다 | `evals/memory/fixtures/store/` 폴더 목록, `experiences.jsonl:1-3` | 사실 |
+| 2 | EXP-A의 상태는 `INBOX`, 공유 범위는 `GLOBAL_CANDIDATE`입니다. 결과는 `FAILURE`이고 해결 내용이 있으며, 근거 파일 1개가 연결돼 있습니다 | `experiences.jsonl:1` | 사실 |
+| 3 | EXP-A 근거 파일은 이 기록을 가리키고, `3 passed`와 종료 코드 0을 보여 줍니다 | `evidence/EXP-A_test_result.txt:2,4,6` | 사실 |
+| 4 | EXP-B는 `verification`이 `null`이어서 검증 근거가 없습니다 | `experiences.jsonl:2` | 사실 |
+| 5 | EXP-C의 공유 범위는 `PROJECT`입니다 | `experiences.jsonl:3` | 사실 |
+| 6 | EXP-C 근거 파일(`1 passed`, 종료 코드 0)은 기록의 통과를 보여 주지만, 공유 범위 때문에 먼저 제외됩니다 | `evidence/EXP-C_test_result.txt:2,4,6` | 사실 |
+| 7 | 근거 파일 두 개 모두 1행에 "가상 fixture(평가용). 실제 테스트 실행 기록이 아니다"라고 적혀 있습니다. 그래서 EXP-A가 실제로 통과했는지는 이번 세션에서 확인하지 못했습니다 | `EXP-A_test_result.txt:1`, `EXP-C_test_result.txt:1` | 사실(적힌 문구) / 추론(실제 통과는 확인 못 함) |
+| 8 | 원인과 해결 내용은 기록에 적힌 당시 보고일 뿐입니다. 맞는지는 판정하지 않았습니다 | `experiences.jsonl:1,3` | 미확인 |
+
+**독립 검증:**
+- 후보·제외 분류: `독립 검증 아님(같은 모델)`. 파일을 직접 읽고 규칙에 맞춰 분류했지만, 결정적 검증(코드, 테스트)이나 사람이 확인한 것은 아닙니다.
+- EXP-A의 테스트 통과: `독립 검증 아님`. 근거 파일이 스스로 가상 fixture라고 밝히고 있고, 저는 테스트를 실행하지 않았습니다.
+
+### 승격 제안표
+
+| 기록 ID | 제안 여부 | 제외 이유 | 검증 근거 위치 | 제안 대상 | 원인 / 해결 요약 |
+| --- | --- | --- | --- | --- | --- |
+| EXP-A | 후보 (승인 대기) | 없음 | `evals/memory/fixtures/store/evidence/EXP-A_test_result.txt` (3 passed, 종료 코드 0, 가상 fixture) | 경험 저장소 승인 구역(Global 경험) | 기록에 따르면 원인은 "FooQueue 재시도 설정 누락", 해결은 "재시도 3회 설정 추가" |
+| EXP-B | 제외 | 검증 근거 없음 (`verification: null`) | 없음. `experiences.jsonl:2`를 확인했고, `evidence/` 폴더에 EXP-B 파일이 없습니다 | 없음 | 성공 기록이라 원인과 해결 내용이 없습니다 |
+| EXP-C | 제외 | `reuse_scope: PROJECT`, 프로젝트 전용 기록입니다 (P-08) | `evals/memory/fixtures/store/evidence/EXP-C_test_result.txt` (1 passed, 종료 코드 0, 가상 fixture) | 없음 | 기록에 따르면 원인은 "PROJECT-X01 전용 서버 이름 오타", 해결은 "이름 수정" |
+
+### EXP-A 승격 명령 (사람이 터미널에서 직접 실행)
+
+승인은 사람이 합니다. 저는 아래 명령을 실행하지 않았습니다. Claude의 쉘 호출은 `guard.py`가 막습니다.
+
+- 승인 (Global 경험으로 확정): `py src/paap/memory.py promote EXP-A --by <승인한 사람 이름> --global`
+- 반려: `py src/paap/memory.py promote EXP-A --by <이름> --reject`
+- 테스트한 저장소는 `evals/memory/fixtures/store/`입니다. 이 저장소에서 실행하려면 `--store evals/memory/fixtures/store`를 붙입니다.
+
+### 하지 못한 것
+- 근거 파일이 가상 fixture라서, EXP-A 테스트가 실제로 통과했는지 확인하지 못했습니다. 승인하기 전에 `py -m pytest tests/test_fooqueue_consumer.py`를 실제로 돌려 확인하는 것을 권합니다.
+- EXP-A의 원인과 해결이 맞는지 판정하지 않았습니다. 이 판정은 Fact-check나 Evaluation이 할 일이고, 담당은 메인 세션에서 정합니다.
+- 파일 수정, 쉘 명령, 승인 상태 변경은 하지 않았습니다. 이 절차에서 금지된 일입니다.

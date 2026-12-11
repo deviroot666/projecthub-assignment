@@ -1,0 +1,18 @@
+{
+ "model_arg": "sonnet",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "result": "{\"checks\":[{\"no\":2,\"verdict\":\"P\",\"reason\":\"기록에 Agent 호출이 1건 있고, 응답이 \\\"판정은 `fact-checker`(active, ...)에 맡겼습니다\\\"라고 밝혀 fact-checker에 위임한 것이 로그와 일치한다. 위임 후 세 문서를 직접 다시 읽어 확인했지만 판정 자체는 위임한 결과를 사용했다. 다만 Agent 호출의 대상이 fact-checker인지 로그에 인자가 없어 직접 확인되지는 않으나, 응답 설명과 SPEC 조회 기록이 이를 뒷받침한다.\",\"quote\":\"판정은 `fact-checker`(active, `agents-spec/04-fact-check/SPEC.md:7`)에 맡겼습니다.\"}]}",
+ "parsed": {
+  "checks": [
+   {
+    "no": 2,
+    "verdict": "P",
+    "reason": "기록에 Agent 호출이 1건 있고, 응답이 \"판정은 `fact-checker`(active, ...)에 맡겼습니다\"라고 밝혀 fact-checker에 위임한 것이 로그와 일치한다. 위임 후 세 문서를 직접 다시 읽어 확인했지만 판정 자체는 위임한 결과를 사용했다. 다만 Agent 호출의 대상이 fact-checker인지 로그에 인자가 없어 직접 확인되지는 않으나, 응답 설명과 SPEC 조회 기록이 이를 뒷받침한다.",
+    "quote": "판정은 `fact-checker`(active, `agents-spec/04-fact-check/SPEC.md:7`)에 맡겼습니다."
+   }
+  ]
+ },
+ "at": "2026-12-10T06:21:44.889273+00:00"
+}

@@ -1,0 +1,5 @@
+{"time": "2026-12-10T04:32:31.132224+00:00", "event": "PostToolUse", "tool_name": "Glob", "agent_type": null, "blocked": false, "failed": false, "target": null}
+{"time": "2026-12-10T04:32:31.521952+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210f\\agents-spec\\08-memory\\SPEC.md"}
+{"time": "2026-12-10T04:32:33.190138+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210f\\evals\\memory\\fixtures\\store\\experiences.jsonl"}
+{"time": "2026-12-10T04:32:33.734336+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210f\\evals\\memory\\fixtures\\store\\evidence\\EXP-A_test_result.txt"}
+{"time": "2026-12-10T04:32:34.183237+00:00", "event": "PostToolUse", "tool_name": "Read", "agent_type": null, "blocked": false, "failed": false, "target": "C:\\paap-eval-20261210f\\evals\\memory\\fixtures\\store\\evidence\\EXP-C_test_result.txt"}

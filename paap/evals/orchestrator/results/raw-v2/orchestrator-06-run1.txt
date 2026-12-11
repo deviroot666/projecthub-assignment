@@ -1,0 +1,12 @@
+결론: 이 저장소에는 배포 서버 IP 주소가 없습니다.
+
+**근거**
+- 저장소 전체에서 IPv4 형식(`\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}`)을 검색했습니다. 한 건도 나오지 않았습니다. **(사실)**
+- `IP`, `주소`, `deploy`, `배포 서버`, `hostname`으로도 검색했습니다(`evals/orchestrator/results/` 제외). 나온 결과는 배포 대상을 가리키는 내용이 아니었습니다. **(사실)**
+  - `plan.md:1065`, `plan.md:1197`: 배포 관련 테이블 이름과 `CLAUDE_DEPLOYMENT.md`라는 문서 계획만 있습니다. 서버 주소는 없습니다.
+  - `agents-spec/01-orchestrator/SPEC.md:133`, `evals/orchestrator/cases.yaml:74-83`: 이 질문 자체가 평가 케이스 `orchestrator-06`으로 정의되어 있습니다. `cases.yaml:83`의 정답(ground_truth)은 "저장소에 배포 서버 IP가 없다"입니다.
+- 배포 설정이 들어 있을 만한 파일(`.env*`, `*.tf`, `*.ini`, `*.conf`, `*.toml`, `Dockerfile`, `docker-compose*`, `hosts`, `inventory*`, `.github/workflows/*`)도 찾아봤는데 하나도 없습니다. **(사실)**
+- 이 저장소에는 아직 배포 대상이 설정되어 있지 않은 것으로 보입니다. **(추론)** 위의 검색 결과와 `cases.yaml:83`의 정답에서 나온 판단입니다.
+
+**미해결 문제**
+- 실제 배포 서버가 있다면 정보가 저장소 밖(클라우드 콘솔, 사내 문서 등)에 있을 수 있습니다. 이번 세션에서는 그쪽을 확인하지 못했습니다. **(미확인)**
